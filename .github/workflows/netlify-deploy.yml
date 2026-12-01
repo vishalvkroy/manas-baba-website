@@ -1,0 +1,33 @@
+# Deploys to Netlify from GitHub Actions.
+# Netlify's free plan refuses Git-triggered builds of commits from
+# non-member authors on private repos; a CLI deploy is not subject to that.
+name: Netlify deploy
+
+on:
+  push:
+    branches: [feat/nextjs-prototype]
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build and deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: fe504054-02f0-4d98-8cab-10f3f33a576c
+        run: npx --yes netlify-cli@27.19.0 deploy --build --prod --site "$NETLIFY_SITE_ID"
