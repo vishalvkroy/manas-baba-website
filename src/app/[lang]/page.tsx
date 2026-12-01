@@ -6,7 +6,7 @@ import { getEventsSplit, getKathas, getProfile, getSeva, getStates, getVideos } 
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { EventCard, KathaCard } from "@/components/Cards";
-import { Lotus } from "@/components/Ornament";
+import { Hero } from "@/components/Hero";
 import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateMetadata() {
@@ -22,37 +22,12 @@ export default async function Home() {
     getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(),
   ]);
   const stateName = (slug: string) => t(states.find((s) => s.slug === slug)?.name ?? { hi: slug }, locale);
-  const words = t(p.name, locale).split(" ");
 
   return (
     <>
-      {/* Hero: full-height on phones, headline revealed word by word with CSS only. */}
-      <section className="grain relative overflow-hidden bg-paper-2">
-        <div className="mx-auto grid md:min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-[1.1fr_.9fr]">
-          <div className="text-center md:text-left">
-            <p className="font-display text-xl text-brand">🙏 {dict.greeting}</p>
-            <h1 className="h-display mt-3 text-accent">
-              {words.map((w, i) => (
-                <span key={i} className="hero-word" style={{ animationDelay: `${i * 90}ms` }}>{w}&nbsp;</span>
-              ))}
-            </h1>
-            <p className="mt-4 text-xl text-ink-soft">{dict.home.heroLine}</p>
-            <p className="mt-2 font-semibold text-gold">{dict.tagline}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-              <Link href={localePath(locale, "/contact#book")} className="btn btn-primary">{dict.cta.book}</Link>
-              <Link href={localePath(locale, "/events")} className="btn btn-ghost">{dict.home.upcoming}</Link>
-            </div>
-          </div>
-          {/* Portrait placeholder: swap for next/image with the real photo (priority, sizes). */}
-          <figure className="relative mx-auto aspect-[4/5] w-full max-w-[15rem] sm:max-w-sm">
-            <div className="absolute inset-0 rotate-3 rounded-[2rem] bg-brand/15" aria-hidden />
-            <div className="relative flex h-full flex-col items-center justify-center rounded-[2rem] border-4 border-gold/60 bg-card text-gold shadow-xl">
-              <Lotus className="h-24 w-40" />
-              <figcaption className="mt-4 px-6 text-center text-ink-soft">{locale === "hi" ? "महाराज जी का चित्र" : "Maharaj ji's portrait"}</figcaption>
-            </div>
-          </figure>
-        </div>
-      </section>
+      <Hero locale={locale} profile={p} next={upcoming[0]} katha={kathas.find((k) => k.slug === upcoming[0]?.katha)} stateName={upcoming[0] && stateName(upcoming[0].state)}
+        ribbon={[...kathas, ...seva].map((x) => t(x.name, locale))}
+      />
 
       <Section id="upcoming" title={dict.home.upcoming}>
         {upcoming.length ? (
@@ -66,7 +41,8 @@ export default async function Home() {
       </Section>
 
       <Section id="katha" title={dict.home.kathaTitle} tone="warm">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Phones: a swipeable horizontal journey with snap points. Larger screens: a grid. */}
+        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&>*]:w-[80%] [&>*]:shrink-0 [&>*]:snap-center sm:[&>*]:w-auto">
           {kathas.map((k) => <KathaCard key={k.slug} k={k} locale={locale} />)}
         </div>
       </Section>

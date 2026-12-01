@@ -13,9 +13,9 @@ export function Lotus({ className = "", title }: { className?: string; title?: s
 export function Divider() {
   return (
     <div className="flex items-center justify-center gap-3 text-gold" aria-hidden>
-      <span className="h-px w-16 bg-current opacity-50" />
+      <span className="reveal-line h-px w-16 origin-right bg-current opacity-50" />
       <Lotus className="h-6 w-10" />
-      <span className="h-px w-16 bg-current opacity-50" />
+      <span className="reveal-line h-px w-16 origin-left bg-current opacity-50" />
     </div>
   );
 }
