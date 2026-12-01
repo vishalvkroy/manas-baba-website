@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { localePath, t, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { getProfile } from "@/lib/content";
+import { navItems } from "./Header";
+import { Lotus } from "./Ornament";
+
+export async function Footer({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const p = await getProfile();
+  return (
+    <footer className="bg-accent pb-24 text-paper md:pb-0">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
+        <div>
+          <Lotus className="h-8 w-12 text-gold" />
+          <p className="mt-3 font-display text-2xl">{dict.siteName}</p>
+          <p className="mt-2 opacity-85">{dict.tagline}</p>
+          <p className="mt-4 font-display text-xl text-gold">{dict.greeting}!</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul className="grid grid-cols-2 gap-2">
+            {navItems.map(([key, path]) => (
+              <li key={key}><Link href={localePath(locale, path)} className="opacity-90 hover:underline">{dict.nav[key]}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <address className="not-italic opacity-90">
+          <p>{t(p.address, locale)}</p>
+          <p className="mt-2"><a href={`tel:${p.phone}`} className="hover:underline">{p.phone}</a></p>
+          <p><a href={`mailto:${p.email}`} className="hover:underline">{p.email}</a></p>
+          <p className="mt-4"><a href="https://manasbhakti.com" rel="noopener" className="underline">{dict.footer.channel}</a></p>
+        </address>
+      </div>
+      <div className="border-t border-white/15 px-4 py-4 text-center text-sm opacity-80">
+        <p>© {dict.siteName}. {dict.footer.rights}.</p>
+        <p className="mt-1">{dict.footer.sample}</p>
+      </div>
+    </footer>
+  );
+}

@@ -16,12 +16,43 @@ Full plan: [Manas Baba Website: Project Plan](https://claude.ai/artifact/PtQddmT
 
 Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Shiv Mahapuran, pravachan) · Events (by state) · Gau Abhiyan · Seva and projects · Media (videos, photos, news) · Contact (booking, donate)
 
-## Planned stack
+## Stack
 
-- Next.js (App Router), TypeScript, Tailwind CSS, Hindi at `/`, English at `/en`
-- Sanity as the content panel
-- Hosting on Vercel, domain on Hostinger
-- Framer Motion for gentle reveals; design guided by `premium-frontend-ui`, softened for low-end phones
+- **Next.js 16** (App Router, Cache Components, Turbopack), TypeScript, Tailwind CSS 4
+- Hindi at `/`, English at `/en` (`src/proxy.ts` rewrites root paths to `app/[lang]`)
+- Content today in `src/content/data.ts`; **Sanity** next (only `src/lib/content.ts` changes)
+- Hosting planned on Vercel, domain on Hostinger (nothing deployed yet)
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env.local   # optional
+npm run dev                   # http://localhost:3000
+npm run build && npm start    # production check
+```
+
+## How it is built
+
+| Concern | Where | Notes |
+| --- | --- | --- |
+| Routing and language | `src/proxy.ts`, `src/i18n/` | Hindi canonical at root, `/hi/*` 308-redirects to root, UI strings in `dictionary.ts` |
+| Content | `src/content/`, `src/lib/content.ts` | Types mirror the planned Sanity schemas; every getter is async so the swap is drop-in |
+| Events | `getEventsSplit()` | `"use cache"` + `cacheLife("hours")`: past events drop off automatically, `cacheTag("events")` for CMS webhooks |
+| SEO | `src/lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `components/JsonLd.tsx` | Canonical + hreflang on every page, sitemap with language pairs, JSON-LD for Person, WebSite, Event, BreadcrumbList, OG image |
+| State pages | `/events/state/[state]` | Real URLs per state (for searches like "भागवत कथा राजस्थान") instead of query filters |
+| Booking | `lib/booking.ts`, `components/BookingForm.tsx` | Server Action, works without JS, honeypot spam check, Indian mobile validation, alerts via webhook or Resend (plain `fetch`, no SDK) |
+| Performance | everywhere | Server Components by default; only 4 tiny client islands (language switch, booking form, video facade, design switch). Mobile menu is a native `<details>`; reveals are CSS scroll-driven animations; YouTube loads only on tap; fonts self-hosted and subset |
+
+All pages are prerendered at build time (68 static pages).
+
+### Design directions
+
+Direction A "Vrindavan Saffron" is the default; Direction B "Temple Ivory" is `[data-theme="ivory"]` in `globals.css`. The floating **Design A / B** button switches between them for the client review. Set `NEXT_PUBLIC_DESIGN_PREVIEW=off` to hide it.
+
+### Placeholders to replace
+
+Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: biography, phone, WhatsApp, email, UPI, events, YouTube video IDs, social links, and the hero portrait (swap the placeholder for `next/image` with `priority`).
 
 ## Timeline (target)
 
@@ -36,4 +67,4 @@ Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Sh
 
 ## Status
 
-Planning. Client answers to the 8-question brief are pending. Nothing is deployed and no domain is registered yet.
+Prototype built with sample content. Client answers to the 8-question brief are pending. Nothing is deployed and no domain is registered yet.

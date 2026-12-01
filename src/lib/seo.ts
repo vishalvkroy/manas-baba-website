@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { localePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { SITE_URL } from "./site";
+
+type PageMeta = { locale: Locale; path: string; title?: string; description: string; image?: string };
+
+/** Per-page metadata with canonical URL and hreflang pairs for Hindi and English. */
+export function pageMetadata({ locale, path, title, description, image }: PageMeta): Metadata {
+  const dict = getDictionary(locale);
+  const url = localePath(locale, path);
+  return {
+    title: title ?? { absolute: `${dict.siteName} | ${dict.tagline}` },
+    description,
+    alternates: {
+      canonical: url,
+      languages: { "hi-IN": localePath("hi", path), "en-IN": localePath("en", path), "x-default": localePath("hi", path) },
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: dict.siteName,
+      locale: locale === "hi" ? "hi_IN" : "en_IN",
+      alternateLocale: locale === "hi" ? "en_IN" : "hi_IN",
+      title: title ?? dict.siteName,
+      description,
+      ...(image && { images: [image] }),
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+export const abs = (path: string) => `${SITE_URL}${path}`;

@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { localePath, t, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { getProfile, getSeva } from "@/lib/content";
+import { PageHeader, Section } from "@/components/Section";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SevaCard } from "@/components/Cards";
+
+/** Shared template for /gau-abhiyan and /seva: one card per project plus a support band. */
+export async function SevaPage({ locale, group, path, title, intro }: {
+  locale: Locale; group: "gau" | "seva"; path: string; title: string; intro: string;
+}) {
+  const dict = getDictionary(locale);
+  const [items, p] = await Promise.all([getSeva(group), getProfile()]);
+  return (
+    <>
+      <PageHeader title={title} intro={intro}>
+        <Breadcrumbs locale={locale} items={[{ name: title, path }]} />
+      </PageHeader>
+      <Section title={title}>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((s) => <SevaCard key={s.slug} s={s} locale={locale} />)}
+        </div>
+      </Section>
+      <section id="support" className="bg-accent text-paper">
+        <div className="mx-auto max-w-3xl px-4 py-14 text-center">
+          <h2 className="h-section text-gold">{dict.contact.donate}</h2>
+          <p className="mt-4 text-lg">UPI: <strong className="select-all">{p.upi}</strong></p>
+          <p className="mt-2 opacity-80">{t({ hi: "रसीद एवं 80G विवरण हेतु कार्यालय से संपर्क करें।", en: "Contact the office for receipts and 80G details." }, locale)}</p>
+          <Link href={localePath(locale, "/contact")} className="btn mt-6 bg-paper text-accent">{dict.nav.contact}</Link>
+        </div>
+      </section>
+    </>
+  );
+}
