@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { VideoFacade } from "@/components/VideoFacade";
-import { Lotus } from "@/components/Ornament";
+import { Gallery } from "@/components/Gallery";
 
 const intro = { hi: "प्रवचन वीडियो, कथा की झलकियाँ एवं समाचार।", en: "Pravachan videos, katha photos and news." };
 
@@ -35,14 +35,7 @@ export default async function Media() {
         </div>
       </Section>
       <Section id="photos" title={dict.media.photos} tone="warm">
-        {/* Placeholder tiles. Real albums come from the CMS via next/image (lazy, AVIF/WebP, responsive sizes). */}
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
-            <li key={i} className="flex aspect-square items-center justify-center rounded-xl border border-line bg-card text-gold/60">
-              <Lotus className="h-10 w-16" />
-            </li>
-          ))}
-        </ul>
+        <Gallery locale={locale} />
       </Section>
     </>
   );

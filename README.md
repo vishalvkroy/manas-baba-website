@@ -21,7 +21,8 @@ Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Sh
 - **Next.js 16** (App Router, Cache Components, Turbopack), TypeScript, Tailwind CSS 4
 - Hindi at `/`, English at `/en` (`src/proxy.ts` rewrites root paths to `app/[lang]`)
 - Content today in `src/content/data.ts`; **Sanity** next (only `src/lib/content.ts` changes)
-- Hosting planned on Vercel, domain on Hostinger (nothing deployed yet)
+- **Neon Postgres** stores booking enquiries (`db/schema.sql`); the site uses an insert-only role
+- Hosted on **Netlify** (preview: https://manas-baba-preview.netlify.app, not indexed); domain later
 
 ## Run it
 
@@ -41,7 +42,8 @@ npm run build && npm start    # production check
 | Events | `getEventsSplit()` | `"use cache"` + `cacheLife("hours")`: past events drop off automatically, `cacheTag("events")` for CMS webhooks |
 | SEO | `src/lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `components/JsonLd.tsx` | Canonical + hreflang on every page, sitemap with language pairs, JSON-LD for Person, WebSite, Event, BreadcrumbList, OG image |
 | State pages | `/events/state/[state]` | Real URLs per state (for searches like "भागवत कथा राजस्थान") instead of query filters |
-| Booking | `lib/booking.ts`, `components/BookingForm.tsx` | Server Action, works without JS, honeypot spam check, Indian mobile validation, alerts via webhook or Resend (plain `fetch`, no SDK) |
+| Booking | `lib/booking.ts`, `components/BookingForm.tsx` | Server Action, works without JS, honeypot spam check, Indian mobile validation, saved to Neon over HTTP (`@neondatabase/serverless`, insert-only role), optional alerts via webhook or Resend (plain `fetch`, no SDK) |
+| Photos | `src/assets/photos/`, `src/content/photos.ts` | Static imports, so `next/image` knows each size, adds a blur placeholder and serves AVIF/WebP at the width the layout needs. Hero portrait is the preloaded LCP image; the gallery is a CSS-columns masonry with no JS |
 | Performance | everywhere | Server Components by default; only 4 tiny client islands (language switch, booking form, video facade, design switch). Mobile menu is a native `<details>`; reveals are CSS scroll-driven animations; YouTube loads only on tap; fonts self-hosted and subset |
 
 All pages are prerendered at build time (68 static pages).
@@ -52,7 +54,7 @@ Direction A "Vrindavan Saffron" is the default; Direction B "Temple Ivory" is `[
 
 ### Placeholders to replace
 
-Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: biography, phone, WhatsApp, email, UPI, events, YouTube video IDs, social links, and the hero portrait (swap the placeholder for `next/image` with `priority`).
+Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: biography, phone, WhatsApp, email, UPI, events, YouTube video IDs, and social links. Photos are real (from the client) and live in `src/assets/photos/`.
 
 ## Timeline (target)
 

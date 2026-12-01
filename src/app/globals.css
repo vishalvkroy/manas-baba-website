@@ -118,6 +118,7 @@ body {
     radial-gradient(120% 80% at 50% 110%, var(--hero-2), transparent 60%),
     linear-gradient(var(--hero-1), var(--hero-2));
 }
+.hero-photo-fade { background: linear-gradient(to top, var(--hero-1), color-mix(in oklab, var(--hero-1) 55%, transparent) 45%, transparent); }
 .hero-photo { background: radial-gradient(80% 60% at 50% 35%, color-mix(in oklab, var(--hero-glow) 35%, var(--hero-2)), var(--hero-1)); }
 .hero-verse { font-size: clamp(1rem, .9rem + .5vw, 1.25rem); word-spacing: .3em; } /* no letter-spacing: it breaks Devanagari conjuncts */
 .hero-name {

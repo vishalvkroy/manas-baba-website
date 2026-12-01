@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { gallery } from "@/content/photos";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
@@ -101,6 +103,22 @@ export default async function Home() {
           <VideoFacade id={videos[0]?.youtubeId ?? ""} title={videos[0] ? t(videos[0].title, locale) : ""} soon={dict.media.soon} />
         </div>
         <p className="mt-8 text-center"><Link href={localePath(locale, "/media")} className="btn border-[1.5px] border-gold/70 text-paper hover:bg-white/10">{dict.media.videos} →</Link></p>
+      </Section>
+
+      <Section id="glimpses" eyebrow={locale === "hi" ? "झलकियाँ" : "Glimpses"} title={locale === "hi" ? "कथा एवं सत्संग के क्षण" : "Moments from katha and satsang"}>
+        {/* Bento: one tall feature photo and four smaller ones. Two columns on phones. */}
+        <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
+          {gallery.slice(0, 5).map((ph, i) => (
+            <li key={ph.src.src} className={`reveal overflow-hidden rounded-2xl ${i === 0 ? "col-span-2 row-span-2 md:col-span-2" : ""}`}>
+              <Image
+                src={ph.src} alt={t(ph.alt, locale)} placeholder="blur"
+                sizes={i === 0 ? "(min-width: 768px) 512px, 100vw" : "(min-width: 768px) 256px, 50vw"}
+                className={`h-full w-full object-cover ${i === 0 ? "aspect-square object-[50%_70%]" : "aspect-[4/5] object-top"}`}
+              />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center"><Link href={`${localePath(locale, "/media")}#photos`} className="btn btn-ghost">{locale === "hi" ? "सभी चित्र देखें" : "See all photos"} →</Link></p>
       </Section>
 
       <section className="grain relative isolate overflow-hidden bg-paper-2">

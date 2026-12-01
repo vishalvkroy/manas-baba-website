@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
+import { photos } from "@/content/photos";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import type { Katha, KathaEvent, Profile } from "@/content/types";
 import { dateRange, dayMonth } from "@/lib/format";
-import { ARCH, ARCH_MASK as MASK, Lotus, Mandala } from "./Ornament";
+import { ARCH, ARCH_MASK as MASK, Mandala } from "./Ornament";
 
 export function Hero({ locale, profile, next, katha, stateName, ribbon }: {
   locale: Locale; profile: Profile; next?: KathaEvent; katha?: Katha; stateName?: string; ribbon: string[];
@@ -26,13 +28,16 @@ export function Hero({ locale, profile, next, katha, stateName, ribbon }: {
           <div className="hero-mandala absolute left-1/2 top-[42%] -z-10 w-[190%] -translate-x-1/2 -translate-y-1/2">
             <Mandala className="mandala-spin w-full text-gold/35" />
           </div>
-          {/* Portrait slot: replace the inner div with <Image priority sizes="330px" className="object-cover"> */}
           <div className="relative aspect-[300/380]">
-            <div className="hero-photo absolute inset-[6%_6%_0]" style={{ maskImage: MASK, WebkitMaskImage: MASK }}>
-              <div className="flex h-full flex-col items-center justify-center gap-3 text-gold">
-                <Lotus className="h-20 w-32" />
-                <span className="px-8 text-sm text-paper/70">{locale === "hi" ? "महाराज जी का चित्र" : "Maharaj ji's portrait"}</span>
-              </div>
+            <div className="hero-photo absolute inset-[6%_6%_0] overflow-hidden" style={{ maskImage: MASK, WebkitMaskImage: MASK }}>
+              {/* The LCP element: preloaded, sized to the arch, served as AVIF/WebP. */}
+              <Image
+                src={photos.hero.src} alt={t(photos.hero.alt, locale)} priority fetchPriority="high"
+                placeholder="blur" sizes="(min-width: 640px) 300px, 58vw"
+                className="h-full w-full object-cover object-[50%_18%]"
+              />
+              {/* Dusk fade at the base so the name stays readable over the photo. */}
+              <div className="hero-photo-fade absolute inset-x-0 bottom-0 h-2/5" aria-hidden />
             </div>
             <svg viewBox="0 0 300 380" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-gold" fill="none" stroke="currentColor" aria-hidden>
               <path d={ARCH} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />

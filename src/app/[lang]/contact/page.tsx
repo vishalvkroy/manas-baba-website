@@ -27,6 +27,7 @@ export default async function Contact() {
           <h2 id="book-h" className="mb-5 font-display text-3xl text-accent">{dict.form.title}</h2>
           <BookingForm
             f={dict.form}
+            locale={locale}
             whatsapp={p.whatsapp}
             kathas={kathas.map((k) => ({ value: k.slug, label: t(k.name, locale) }))}
             states={[...states.map((s) => ({ value: s.slug, label: t(s.name, locale) })), { value: "other", label: locale === "hi" ? "अन्य" : "Other" }]}

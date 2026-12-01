@@ -1,0 +1,28 @@
+-- Neon Postgres (project "manas-baba-website", region ap-southeast-1, Postgres 17).
+-- Booking enquiries from the website. Already applied; kept here so the schema lives with the code.
+
+CREATE TABLE IF NOT EXISTS booking_requests (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  ref        text NOT NULL UNIQUE,                 -- shown to the organiser, e.g. MJ-1A2B3C
+  katha      text NOT NULL,
+  date1      date NOT NULL,
+  date2      date,
+  state      text NOT NULL,
+  city       text NOT NULL,
+  venue      text,
+  audience   text,
+  name       text NOT NULL,
+  phone      varchar(10) NOT NULL CHECK (phone ~ '^[6-9][0-9]{9}$'),
+  email      text,
+  org        text,
+  message    text,
+  locale     varchar(2) NOT NULL DEFAULT 'hi',
+  status     text NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','confirmed','declined')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS booking_requests_status_created_idx ON booking_requests (status, created_at DESC);
+
+-- The website connects as site_writer, which can only add rows: it cannot read, change or delete them.
+-- (Role created in the Neon console/API; then:)
+GRANT INSERT ON booking_requests TO site_writer;
+REVOKE SELECT ON booking_requests FROM site_writer;

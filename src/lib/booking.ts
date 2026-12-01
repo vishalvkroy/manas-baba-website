@@ -1,9 +1,12 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
+import { neon } from "@neondatabase/serverless";
 
 export type BookingState = {
   ok: boolean;
+  /** The request was valid but could not be saved; the form offers WhatsApp/phone instead. */
+  failed?: boolean;
   ref?: string;
   errors?: Partial<Record<"katha" | "date1" | "state" | "city" | "name" | "phone", "required" | "phone">>;
 };
@@ -33,11 +36,35 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
   const errors: BookingState["errors"] = {};
   for (const k of ["katha", "date1", "state", "city", "name"] as const) if (!data[k]) errors[k] = "required";
   if (!/^[6-9]\d{9}$/.test(data.phone)) errors.phone = "phone";
+  const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+  if (data.date1 && !isDate(data.date1)) errors.date1 = "required";
+  if (data.date2 && !isDate(data.date2)) data.date2 = "";
   if (Object.keys(errors).length) return { ok: false, errors };
 
   const ref = `MJ-${randomBytes(3).toString("hex").toUpperCase()}`;
-  await notifyOffice(ref, data);
+  const locale = str(form, "locale", 2) === "en" ? "en" : "hi";
+  // Saving is the source of truth; alerts are best-effort and never block the visitor.
+  const [saved] = await Promise.allSettled([saveBooking(ref, locale, data), notifyOffice(ref, data)]);
+  if (saved.status === "rejected") {
+    console.error("[booking] save failed", ref, saved.reason);
+    return { ok: false, failed: true };
+  }
   return { ok: true, ref };
+}
+
+/**
+ * Stores the request in Neon Postgres over HTTP (one round trip, no pool to manage).
+ * DATABASE_URL uses an insert-only role, so a leaked key can't read anyone's details.
+ */
+async function saveBooking(ref: string, locale: string, d: Record<string, string>) {
+  const url = process.env.DATABASE_URL;
+  if (!url) return; // local dev without a database: fall back to the log in notifyOffice
+  const sql = neon(url);
+  const opt = (v: string) => v || null;
+  await sql`
+    INSERT INTO booking_requests (ref, katha, date1, date2, state, city, venue, audience, name, phone, email, org, message, locale)
+    VALUES (${ref}, ${d.katha}, ${d.date1}, ${opt(d.date2)}, ${d.state}, ${d.city}, ${opt(d.venue)}, ${opt(d.audience)},
+            ${d.name}, ${d.phone}, ${opt(d.email)}, ${opt(d.org)}, ${opt(d.message)}, ${locale})`;
 }
 
 /**
@@ -62,7 +89,7 @@ async function notifyOffice(ref: string, data: Record<string, string>) {
       }),
     );
   }
-  if (!jobs.length) console.info(`[booking] ${ref}\n${lines}`);
+  if (!jobs.length && !process.env.DATABASE_URL) console.info(`[booking] ${ref}\n${lines}`);
   const results = await Promise.allSettled(jobs);
   for (const r of results) if (r.status === "rejected") console.error("[booking] notify failed", r.reason);
 }

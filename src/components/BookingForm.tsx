@@ -6,8 +6,8 @@ import type { Dictionary } from "@/i18n/dictionary";
 
 type Option = { value: string; label: string };
 
-export function BookingForm({ f, kathas, states, whatsapp, defaultKatha }: {
-  f: Dictionary["form"]; kathas: Option[]; states: Option[]; whatsapp: string; defaultKatha?: string;
+export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, locale }: {
+  f: Dictionary["form"]; kathas: Option[]; states: Option[]; whatsapp: string; defaultKatha?: string; locale: string;
 }) {
   const [state, action, pending] = useActionState<BookingState, FormData>(submitBooking, { ok: false });
   const err = (k: keyof NonNullable<BookingState["errors"]>) => state.errors?.[k];
@@ -28,7 +28,13 @@ export function BookingForm({ f, kathas, states, whatsapp, defaultKatha }: {
 
   return (
     <form action={action} noValidate className="grid gap-5 rounded-2xl border border-line bg-card p-5 shadow-sm sm:grid-cols-2 sm:p-8">
+      <input type="hidden" name="locale" value={locale} />
       {state.errors && <p role="alert" className="err sm:col-span-2">{f.error}</p>}
+      {state.failed && (
+        <p role="alert" className="err sm:col-span-2">
+          {f.failed} <a href={`https://wa.me/${whatsapp}`} rel="noopener" className="underline">WhatsApp</a>
+        </p>
+      )}
       <div className="field sm:col-span-2">
         <label htmlFor="katha">{f.kathaType} *</label>
         <select id="katha" name="katha" required defaultValue={defaultKatha ?? ""} {...aria("katha")}>
