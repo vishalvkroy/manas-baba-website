@@ -28,6 +28,6 @@ jobs:
       - run: npm ci
       - name: Build and deploy
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.GITHUB }}  # repo secret holding the Netlify personal access token
           NETLIFY_SITE_ID: fe504054-02f0-4d98-8cab-10f3f33a576c
         run: npx --yes netlify-cli@27.19.0 deploy --build --prod --site "$NETLIFY_SITE_ID"
