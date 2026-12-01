@@ -19,3 +19,34 @@ export function Divider() {
     </div>
   );
 }
+
+/** Ogee arch of a temple jharokha. One path drives the frame, the inner rule and the photo mask. */
+export const ARCH = "M0 380V150C0 72 88 44 150 0C212 44 300 72 300 150V380Z";
+export const ARCH_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' preserveAspectRatio='none'><path d='${ARCH}'/></svg>`)}")`;
+
+/** 24-petal mandala, drawn once on the server. */
+export function Mandala({ className }: { className: string }) {
+  const petals = Array.from({ length: 24 }, (_, i) => i * 15);
+  return (
+    <svg viewBox="-100 -100 200 200" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth=".5">
+      <circle r="98" /><circle r="92" strokeDasharray="1 3" /><circle r="62" /><circle r="40" strokeDasharray="2 2" />
+      {petals.map((a) => (
+        <g key={a} transform={`rotate(${a})`}>
+          <path d="M0-62C8-72 8-84 0-92C-8-84-8-72 0-62Z" />
+          <path d="M0-40C5-46 5-54 0-60C-5-54-5-46 0-40Z" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Small gold label above section titles: ◆ text ◆ */
+export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`flex items-center justify-center gap-3 text-sm font-semibold text-gold ${className}`}>
+      <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden />
+      {children}
+      <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden />
+    </p>
+  );
+}

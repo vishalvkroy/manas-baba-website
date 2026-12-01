@@ -18,11 +18,11 @@ export async function SevaPage({ locale, group, path, title, intro }: {
         <Breadcrumbs locale={locale} items={[{ name: title, path }]} />
       </PageHeader>
       <Section title={title}>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((s) => <SevaCard key={s.slug} s={s} locale={locale} />)}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((s, i) => <SevaCard key={s.slug} s={s} locale={locale} index={i} />)}
         </div>
       </Section>
-      <section id="support" className="bg-accent text-paper">
+      <section id="support" className="section-dark scroll-mt-16 text-paper">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center">
           <h2 className="h-section text-gold">{dict.contact.donate}</h2>
           <p className="mt-4 text-lg">UPI: <strong className="select-all">{p.upi}</strong></p>

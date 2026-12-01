@@ -166,3 +166,24 @@ body {
 @keyframes title-drift { to { transform: translateY(-40%); opacity: .2; } }
 @keyframes glow-dim { to { opacity: .35; } }
 @keyframes line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Shared temple language for sections ---------- */
+.section-dark {
+  background:
+    radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--hero-glow) 28%, transparent), transparent 70%),
+    linear-gradient(var(--hero-1), var(--hero-2));
+}
+/* Scalloped toran edge hanging below a dark band: semicircles from one radial gradient, no images. */
+.toran-down { height: 8px; background: radial-gradient(circle at 50% 0, var(--hero-2) 7.5px, transparent 8px) 0 0 / 16px 16px repeat-x; }
+
+/* Arch-topped card used for katha. */
+.arch-card { border-radius: 999px 999px 1.25rem 1.25rem; }
+
+/* Gold hairline that grows on hover, for editorial rows. */
+.row-link { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; transition: background-size .4s ease; }
+.row-link:hover { background-size: 100% 1px; }
+
+/* Diya-flicker glow on primary buttons (desktop pointer only). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent), 0 8px 30px color-mix(in oklab, var(--hero-glow) 45%, transparent); }
+}

@@ -7,7 +7,7 @@ import { getEventsSplit, getKatha, getKathas, getStates } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { EventCard } from "@/components/Cards";
+import { EventRow } from "@/components/Cards";
 
 export async function generateStaticParams() {
   return (await getKathas()).map((k) => ({ slug: k.slug }));
@@ -42,7 +42,7 @@ export default async function KathaPage({ params }: PageProps<"/[lang]/katha/[sl
             {k.arrangements.map((a) => <li key={a.hi} className="flex gap-2"><span className="text-gold" aria-hidden>✦</span>{t(a, locale)}</li>)}
           </ul>
         </div>
-        <aside className="h-fit rounded-2xl border border-line bg-card p-6 md:sticky md:top-24">
+        <aside className="h-fit rounded-2xl border border-gold/40 bg-card p-6 shadow-lg md:sticky md:top-24">
           <dl className="space-y-3">
             <div><dt className="text-sm text-ink-soft">{dict.katha.duration}</dt><dd className="text-xl font-semibold">{k.days} {dict.katha.days}</dd></div>
             <div><dt className="text-sm text-ink-soft">{dict.events.dates}</dt><dd>{t(k.schedule, locale)}</dd></div>
@@ -52,9 +52,9 @@ export default async function KathaPage({ params }: PageProps<"/[lang]/katha/[sl
       </div>
       {next.length > 0 && (
         <Section title={dict.events.upcoming} tone="warm">
-          <div className="grid gap-4 md:grid-cols-3">
-            {next.map((e) => <EventCard key={e.slug} e={e} locale={locale} stateName={stateName(e.state)} />)}
-          </div>
+          <ul className="mx-auto max-w-4xl">
+            {next.map((e) => <EventRow key={e.slug} e={e} locale={locale} stateName={stateName(e.state)} />)}
+          </ul>
         </Section>
       )}
     </>

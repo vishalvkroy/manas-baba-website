@@ -3,17 +3,19 @@ import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getProfile } from "@/lib/content";
 import { navItems } from "./Header";
-import { Lotus } from "./Ornament";
+import { Lotus, Mandala } from "./Ornament";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const p = await getProfile();
   return (
-    <footer className="bg-accent pb-24 text-paper md:pb-0">
+    <footer className="relative isolate overflow-hidden pb-24 text-paper md:pb-0">
+      <div className="section-dark absolute inset-0 -z-20 border-t-2 border-gold/50" aria-hidden />
+      <Mandala className="pointer-events-none absolute -bottom-48 -left-48 -z-10 w-[34rem] text-gold/10" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <Lotus className="h-8 w-12 text-gold" />
-          <p className="mt-3 font-display text-2xl">{dict.siteName}</p>
+          <p className="mt-3 font-display text-3xl">{dict.siteName}</p>
           <p className="mt-2 opacity-85">{dict.tagline}</p>
           <p className="mt-4 font-display text-xl text-gold">{dict.greeting}!</p>
         </div>

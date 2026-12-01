@@ -3,27 +3,7 @@ import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import type { Katha, KathaEvent, Profile } from "@/content/types";
 import { dateRange, dayMonth } from "@/lib/format";
-import { Lotus } from "./Ornament";
-
-/** Ogee arch of a temple jharokha. One path drives the frame, the inner rule and the photo mask. */
-const ARCH = "M0 380V150C0 72 88 44 150 0C212 44 300 72 300 150V380Z";
-const MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' preserveAspectRatio='none'><path d='${ARCH}'/></svg>`)}")`;
-
-/** 24-petal mandala, drawn once on the server. */
-function Mandala({ className }: { className: string }) {
-  const petals = Array.from({ length: 24 }, (_, i) => i * 15);
-  return (
-    <svg viewBox="-100 -100 200 200" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth=".5">
-      <circle r="98" /><circle r="92" strokeDasharray="1 3" /><circle r="62" /><circle r="40" strokeDasharray="2 2" />
-      {petals.map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <path d="M0-62C8-72 8-84 0-92C-8-84-8-72 0-62Z" />
-          <path d="M0-40C5-46 5-54 0-60C-5-54-5-46 0-40Z" />
-        </g>
-      ))}
-    </svg>
-  );
-}
+import { ARCH, ARCH_MASK as MASK, Lotus, Mandala } from "./Ornament";
 
 export function Hero({ locale, profile, next, katha, stateName, ribbon }: {
   locale: Locale; profile: Profile; next?: KathaEvent; katha?: Katha; stateName?: string; ribbon: string[];

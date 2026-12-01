@@ -26,8 +26,8 @@ export default async function KathaList() {
         <Breadcrumbs locale={locale} items={[{ name: dict.nav.katha, path: "/katha" }]} />
       </PageHeader>
       <Section title={dict.cta.allKatha}>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {kathas.map((k) => <KathaCard key={k.slug} k={k} locale={locale} />)}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {kathas.map((k, i) => <KathaCard key={k.slug} k={k} locale={locale} index={i} />)}
         </div>
       </Section>
     </>
