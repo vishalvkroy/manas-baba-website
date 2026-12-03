@@ -1,8 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { LangSwitch } from "./LangSwitch";
-import { Lotus } from "./Ornament";
+import logo from "@/assets/logo.jpg";
 
 export const navItems = [
   ["about", "/about"],
@@ -22,7 +23,7 @@ export function Header({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
         <Link href={localePath(locale)} className="flex min-w-0 items-center gap-2 text-accent">
-          <Lotus className="h-7 w-11 shrink-0 text-brand" />
+          <Image src={logo} alt="" width={44} height={44} priority className="h-10 w-10 shrink-0 rounded-xl shadow-sm ring-1 ring-gold/40 sm:h-11 sm:w-11" />
           <span className="truncate font-display text-lg leading-tight sm:text-xl"><span className="sm:hidden">{dict.siteShort}</span><span className="hidden sm:inline">{dict.siteName}</span></span>
         </Link>
         <nav aria-label="Main" className="ml-auto hidden lg:block">

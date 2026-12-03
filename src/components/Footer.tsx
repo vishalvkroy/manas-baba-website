@@ -1,10 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getProfile } from "@/lib/content";
 import { prettyPhone } from "@/lib/format";
+import logo from "@/assets/logo.jpg";
 import { navItems } from "./Header";
-import { Lotus, Mandala } from "./Ornament";
+import { Mandala } from "./Ornament";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -15,7 +17,7 @@ export async function Footer({ locale }: { locale: Locale }) {
       <Mandala className="pointer-events-none absolute -bottom-48 -left-48 -z-10 w-[34rem] text-gold/10" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <Lotus className="h-8 w-12 text-gold" />
+          <Image src={logo} alt="" width={96} height={96} className="h-24 w-24 rounded-2xl ring-1 ring-gold/50 shadow-xl" />
           <p className="mt-3 font-display text-3xl">{dict.siteName}</p>
           <p className="mt-2 opacity-85">{dict.tagline}</p>
           <p className="mt-4 font-display text-xl text-gold">{dict.greeting}!</p>
