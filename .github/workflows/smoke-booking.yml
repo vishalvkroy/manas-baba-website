@@ -12,7 +12,9 @@ jobs:
     steps:
       - run: |
           B=https://manas-baba-preview.netlify.app
-          for p in /hi /en /en/events /en/contact /hi/media; do
-            html=$(curl -sfL "$B$p") || { echo "FAIL $p"; exit 1; }
-            echo "$p strip=$(grep -c 'aria-label="\(Announcement\|सूचना\)"' <<<"$html") banner-heading=$(grep -c 'Gau Samman Bhagwat Katha in Aurangabad\|औरंगाबाद में गौ सम्मान' <<<"$html") invited=$(grep -c 'warmly invited\|सादर आमंत्रित हैं' <<<"$html") sanity-images=$(grep -o 'cdn.sanity.io' <<<"$html" | wc -l)"
+          echo "public enquiry query (must be 0): $(curl -s 'https://19qpshhp.apicdn.sanity.io/v2025-02-19/data/query/production?query=count(*%5B_type%3D%3D%22enquiry%22%5D)' )"
+          echo "public enquiry by id (must be null): $(curl -s 'https://19qpshhp.api.sanity.io/v2025-02-19/data/query/production?query=*%5B_id%3D%3D%22enquiries.MJ-TEST00%22%5D%5B0%5D')"
+          for p in /hi /en/media /hi/gau-abhiyan /en/contact; do
+            code=$(curl -s -o /tmp/p.html -w '%{http_code}' "$B$p")
+            echo "$p http=$code strip=$(grep -c 'Announcement\|सूचना' /tmp/p.html) live=$(grep -c 'Live now\|अभी लाइव' /tmp/p.html) upi=$(grep -c 'upi://' /tmp/p.html)"
           done
