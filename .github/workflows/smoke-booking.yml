@@ -12,8 +12,7 @@ jobs:
     steps:
       - run: |
           B=https://manas-baba-preview.netlify.app
-          for p in /hi /en/media /hi/events/2026-12-aurangabad-gau-samman-bhagwat-katha /en/contact; do
+          for p in /hi /en /en/events /en/contact /hi/media; do
             html=$(curl -sfL "$B$p") || { echo "FAIL $p"; exit 1; }
-            echo "$p sanity-images=$(grep -o 'cdn.sanity.io' <<<"$html" | wc -l) phone=$(grep -c '62027 21229' <<<"$html")"
+            echo "$p strip=$(grep -c 'aria-label="\(Announcement\|सूचना\)"' <<<"$html") banner-heading=$(grep -c 'Gau Samman Bhagwat Katha in Aurangabad\|औरंगाबाद में गौ सम्मान' <<<"$html") invited=$(grep -c 'warmly invited\|सादर आमंत्रित हैं' <<<"$html") sanity-images=$(grep -o 'cdn.sanity.io' <<<"$html" | wc -l)"
           done
-          echo "media photo tiles: $(curl -sfL $B/en/media | grep -o 'break-inside-avoid' | wc -l)"
