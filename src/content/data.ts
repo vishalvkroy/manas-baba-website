@@ -31,11 +31,10 @@ export const profile: Profile = {
     { hi: "युवाओं और बच्चों में शिक्षा, संस्कार एवं संस्कृति का संचार", en: "Education, sanskar and culture for children and youth" },
     { hi: "गौ सेवा एवं मानव सेवा के प्रकल्प", en: "Gau seva and service to people in need" },
   ],
-  phone: "+910000000000",
-  whatsapp: "910000000000",
-  email: "office@example.com",
+  // From the Dec 2026 Aurangabad poster (vishal, 2026-12-03). Email and UPI stay unset until the office confirms them.
+  phone: "+916202721229",
+  whatsapp: "916202721229",
   address: { hi: "कार्यालय: सेक्टर 3, ग्रेटर नोएडा, उत्तर प्रदेश (पुष्टि हेतु)", en: "Office: Sector 3, Greater Noida, Uttar Pradesh (to confirm)" },
-  upi: "example@upi",
   social: {},
 };
 
@@ -150,9 +149,9 @@ export const events: KathaEvent[] = [
     startTime: "09:00",
     time: { hi: "प्रतिदिन संध्या 3 बजे से कथा", en: "Katha daily from 3 pm" },
     programme: [
-      { when: { hi: "10 दिसम्बर", en: "10 December" }, what: { hi: "कलश यात्रा", en: "Kalash Yatra" } },
-      { when: { hi: "प्रतिदिन प्रातः 9 बजे से", en: "Daily from 9 am" }, what: { hi: "काले कम्बल वाले बाबा द्वारा स्वास्थ्य शिविर", en: "Health camp by Kale Kambal Wale Baba" } },
-      { when: { hi: "प्रतिदिन संध्या 3 बजे से", en: "Daily from 3 pm" }, what: { hi: "श्रीमद्भागवत कथा", en: "Shrimad Bhagwat Katha" } },
+      { when: { hi: "10 दिसम्बर", en: "10 December" }, what: { hi: "कलश यात्रा", en: "Kalash Yatra" }, on: "2026-12-10" },
+      { when: { hi: "प्रतिदिन प्रातः 9 बजे से", en: "Daily from 9 am" }, what: { hi: "काले कम्बल वाले बाबा द्वारा स्वास्थ्य शिविर", en: "Health camp by Kale Kambal Wale Baba" }, at: "09:00" },
+      { when: { hi: "प्रतिदिन संध्या 3 बजे से", en: "Daily from 3 pm" }, what: { hi: "श्रीमद्भागवत कथा", en: "Shrimad Bhagwat Katha" }, at: "15:00" },
     ],
     guests: [{ name: { hi: "काले कम्बल वाले बाबा", en: "Kale Kambal Wale Baba" }, role: { hi: "स्वास्थ्य शिविर", en: "Health camp" } }],
     organiser: { hi: "समस्त गौ भक्त सनातन परिवार, औरंगाबाद (बिहार)", en: "Samast Gau Bhakt Sanatan Parivar, Aurangabad (Bihar)" },

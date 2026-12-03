@@ -36,7 +36,14 @@ export type KathaEvent = {
   /** The organiser's printed poster, statically imported so Next sizes and optimises it. */
   poster?: { src: StaticImageData; alt: L10n };
   /** Programme in order: special days first, then the daily routine. */
-  programme?: { when: L10n; what: L10n }[];
+  programme?: {
+    when: L10n;
+    what: L10n;
+    /** ISO date when this happens on one day only; omit for every day of the event. */
+    on?: string;
+    /** IST "HH:MM", used to order the day-by-day schedule. */
+    at?: string;
+  }[];
   /** Other saints or guests on the programme besides Maharaj ji. */
   guests?: { name: L10n; role: L10n }[];
   /** Organiser's mobile for local enquiries, digits with country code (e.g. 916202721229). */
@@ -56,8 +63,9 @@ export type Profile = {
   mission: L10n[];
   phone: string;
   whatsapp: string;
-  email: string;
+  /** Optional until the office confirms; hidden when unset. */
+  email?: string;
   address: L10n;
-  upi: string;
+  upi?: string;
   social: { youtube?: string; facebook?: string; instagram?: string };
 };

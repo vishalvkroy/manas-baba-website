@@ -3,11 +3,8 @@ import Link from "next/link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import type { KathaEvent } from "@/content/types";
-import { dateRange, dayMonth } from "@/lib/format";
+import { dateRange, dayMonth, prettyPhone } from "@/lib/format";
 import { Eyebrow, Mandala } from "./Ornament";
-
-/** "916202721229" → "62027 21229" for reading aloud; tel: keeps the full number. */
-const prettyPhone = (digits: string) => digits.replace(/^91/, "").replace(/^(\d{5})(\d{5})$/, "$1 $2");
 
 /**
  * Spotlight for an upcoming event with a poster: the poster beside the dates, programme

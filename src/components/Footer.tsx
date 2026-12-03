@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getProfile } from "@/lib/content";
+import { prettyPhone } from "@/lib/format";
 import { navItems } from "./Header";
 import { Lotus, Mandala } from "./Ornament";
 
@@ -28,8 +29,8 @@ export async function Footer({ locale }: { locale: Locale }) {
         </nav>
         <address className="not-italic opacity-90">
           <p>{t(p.address, locale)}</p>
-          <p className="mt-2"><a href={`tel:${p.phone}`} className="hover:underline">{p.phone}</a></p>
-          <p><a href={`mailto:${p.email}`} className="hover:underline">{p.email}</a></p>
+          <p className="mt-2"><a href={`tel:${p.phone}`} className="hover:underline">{prettyPhone(p.phone)}</a></p>
+          {p.email && <p><a href={`mailto:${p.email}`} className="hover:underline">{p.email}</a></p>}
           <p className="mt-4"><a href="https://manasbhakti.com" rel="noopener" className="underline">{dict.footer.channel}</a></p>
         </address>
       </div>

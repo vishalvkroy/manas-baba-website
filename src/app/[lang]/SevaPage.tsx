@@ -25,7 +25,7 @@ export async function SevaPage({ locale, group, path, title, intro }: {
       <section id="support" className="section-dark scroll-mt-16 text-paper">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center">
           <h2 className="h-section text-gold">{dict.contact.donate}</h2>
-          <p className="mt-4 text-lg">UPI: <strong className="select-all">{p.upi}</strong></p>
+          {p.upi && <p className="mt-4 text-lg">UPI: <strong className="select-all">{p.upi}</strong></p>}
           <p className="mt-2 opacity-80">{t({ hi: "रसीद एवं 80G विवरण हेतु कार्यालय से संपर्क करें।", en: "Contact the office for receipts and 80G details." }, locale)}</p>
           <Link href={localePath(locale, "/contact")} className="btn mt-6 bg-paper text-accent">{dict.nav.contact}</Link>
         </div>
