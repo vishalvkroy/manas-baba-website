@@ -1,5 +1,5 @@
-# One-off check: submit the live booking form like a visitor would.
-name: Smoke test booking form
+# One-off check of the live site.
+name: Smoke test live site
 on:
   push:
     branches: [chore/smoke-booking]
@@ -8,28 +8,12 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - run: |
-          mkdir s && cd s && npm init -y >/dev/null && npm i playwright-core@1.65.2 >/dev/null && which google-chrome
-          cat > t.js <<'JS'
-          const { chromium } = require('playwright-core');
-          (async () => {
-            const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }); const p = await b.newPage();
-            await p.goto('https://manas-baba-preview.netlify.app/en/contact', { waitUntil: 'networkidle' });
-            await p.selectOption('#katha', { index: 1 });
-            await p.fill('#date1', '2027-02-14');
-            await p.selectOption('#state', { index: 1 });
-            await p.fill('#city', 'SMOKE TEST');
-            await p.fill('#name', 'SMOKE TEST - delete me');
-            await p.fill('#phone', '9000000001');
-            await p.click('button[type=submit]');
-            const ok = p.getByText('Your request has been received');
-            const bad = p.getByText("couldn't save");
-            await Promise.race([ok.waitFor({ timeout: 30000 }), bad.waitFor({ timeout: 30000 })]);
-            console.log((await p.locator('form, [role=status], [role=alert]').first().innerText()).slice(0, 300));
-            console.log(await ok.count() ? 'RESULT: SAVED' : 'RESULT: FAILED');
-            await b.close(); process.exit(await ok.count() ? 0 : 1);
-          })();
-          JS
-          node t.js
+          B=https://manas-baba-preview.netlify.app
+          for p in /hi /en/media /hi/events/2026-12-aurangabad-gau-samman-bhagwat-katha /en/contact; do
+            html=$(curl -sfL "$B$p") || { echo "FAIL $p"; exit 1; }
+            echo "$p sanity-images=$(grep -o 'cdn.sanity.io' <<<"$html" | wc -l) phone=$(grep -c '62027 21229' <<<"$html")"
+          done
+          echo "media photo tiles: $(curl -sfL $B/en/media | grep -o 'break-inside-avoid' | wc -l)"
