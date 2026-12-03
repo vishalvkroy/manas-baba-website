@@ -3,6 +3,7 @@
  * until Maharaj ji's office supplies the real content (see README → Content needed).
  */
 import type { Katha, KathaEvent, Profile, Seva, State, Video } from "./types";
+import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangabad-2026.jpg";
 
 export const profile: Profile = {
   name: { hi: "बाल व्यास मानस जी महाराज", en: "Bal Vyas Manas Ji Maharaj" },
@@ -129,18 +130,40 @@ export const states: State[] = [
   { slug: "delhi", name: { hi: "दिल्ली", en: "Delhi" } },
 ];
 
-/** Sample events. Replace with the real six-month calendar from the office. */
+/** Events. All but the first are samples; replace them with the real calendar from the office. */
 export const events: KathaEvent[] = [
+  // REAL EVENT, from the organiser's poster (Dec 2026). Not a sample.
   {
-    slug: "2026-12-vrindavan-bhagwat",
+    slug: "2026-12-aurangabad-gau-samman-bhagwat-katha",
     katha: "shrimad-bhagwat-katha",
-    title: { hi: "श्रीमद्भागवत कथा, वृंदावन", en: "Shrimad Bhagwat Katha, Vrindavan" },
-    state: "uttar-pradesh",
-    city: { hi: "वृंदावन, मथुरा", en: "Vrindavan, Mathura" },
-    venue: { hi: "नमूना स्थान, परिक्रमा मार्ग", en: "Sample venue, Parikrama Marg" },
-    start: "2026-12-14",
-    end: "2026-12-20",
-    time: { hi: "दोपहर 1 बजे से", en: "From 1 pm" },
+    featured: true,
+    title: { hi: "गौ सम्मान श्रीमद्भागवत कथा एवं स्वास्थ्य शिविर", en: "Gau Samman Shrimad Bhagwat Katha and Health Camp" },
+    summary: {
+      hi: "बाल व्यास मानस जी महाराज के श्रीमुख से सात दिवसीय गौ सम्मान श्रीमद्भागवत कथा, साथ में काले कम्बल वाले बाबा द्वारा प्रतिदिन स्वास्थ्य शिविर।",
+      en: "Seven days of Gau Samman Shrimad Bhagwat Katha by Bal Vyas Manas Ji Maharaj, with a health camp every morning by Kale Kambal Wale Baba.",
+    },
+    state: "bihar",
+    city: { hi: "औरंगाबाद", en: "Aurangabad" },
+    venue: { hi: "गेट स्कूल खेल मैदान", en: "Gate School Khel Maidan" },
+    start: "2026-12-10",
+    end: "2026-12-16",
+    startTime: "09:00",
+    time: { hi: "प्रतिदिन संध्या 3 बजे से कथा", en: "Katha daily from 3 pm" },
+    programme: [
+      { when: { hi: "10 दिसम्बर", en: "10 December" }, what: { hi: "कलश यात्रा", en: "Kalash Yatra" } },
+      { when: { hi: "प्रतिदिन प्रातः 9 बजे से", en: "Daily from 9 am" }, what: { hi: "काले कम्बल वाले बाबा द्वारा स्वास्थ्य शिविर", en: "Health camp by Kale Kambal Wale Baba" } },
+      { when: { hi: "प्रतिदिन संध्या 3 बजे से", en: "Daily from 3 pm" }, what: { hi: "श्रीमद्भागवत कथा", en: "Shrimad Bhagwat Katha" } },
+    ],
+    guests: [{ name: { hi: "काले कम्बल वाले बाबा", en: "Kale Kambal Wale Baba" }, role: { hi: "स्वास्थ्य शिविर", en: "Health camp" } }],
+    organiser: { hi: "समस्त गौ भक्त सनातन परिवार, औरंगाबाद (बिहार)", en: "Samast Gau Bhakt Sanatan Parivar, Aurangabad (Bihar)" },
+    contact: "916202721229",
+    poster: {
+      src: aurangabadPoster,
+      alt: {
+        hi: "गौ सम्मान श्रीमद्भागवत कथा एवं स्वास्थ्य शिविर का पोस्टर: 10 से 16 दिसम्बर 2026, गेट स्कूल खेल मैदान, औरंगाबाद (बिहार), बाल व्यास मानस जी महाराज एवं काले कम्बल वाले बाबा",
+        en: "Poster for the Gau Samman Shrimad Bhagwat Katha and Health Camp: 10 to 16 December 2026, Gate School Khel Maidan, Aurangabad (Bihar), with Bal Vyas Manas Ji Maharaj and Kale Kambal Wale Baba",
+      },
+    },
   },
   {
     slug: "2027-01-jaipur-ram-katha",

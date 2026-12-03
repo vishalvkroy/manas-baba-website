@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { getEventsSplit, getKathas, getStates } from "@/lib/content";
 import { EventRow } from "@/components/Cards";
 import { Section } from "@/components/Section";
+import { FeaturedEvent } from "@/components/FeaturedEvent";
 
 /** Shared by /events and /events/state/[state]. State filters are real URLs, so each is indexable. */
 export async function EventsView({ locale, state }: { locale: Locale; state?: string }) {
@@ -12,6 +13,7 @@ export async function EventsView({ locale, state }: { locale: Locale; state?: st
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (s: string) => t(states.find((x) => x.slug === s)?.name ?? { hi: s }, locale);
   const chip = "rounded-full border px-4 py-2 text-sm font-semibold";
+  const featured = upcoming.find((e) => e.featured);
 
   return (
     <>
@@ -27,6 +29,7 @@ export async function EventsView({ locale, state }: { locale: Locale; state?: st
           ))}
         </ul>
       </nav>
+      {featured && <div className="mt-8"><FeaturedEvent e={featured} locale={locale} stateName={stateName(featured.state)} /></div>}
       <Section title={dict.events.upcoming}>
         {upcoming.length ? (
           <ul className="mx-auto max-w-4xl">{upcoming.map((e) => <EventRow key={e.slug} e={e} locale={locale} stateName={stateName(e.state)} katha={kathaName(e.katha)} />)}</ul>

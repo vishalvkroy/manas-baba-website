@@ -18,7 +18,10 @@ export function EventRow({ e, locale, stateName, katha }: { e: KathaEvent; local
           <span className="mt-1 block text-sm font-semibold text-ink-soft">{month}</span>
         </span>
         <span className="min-w-0">
-          {katha && <span className="block text-sm font-semibold text-gold">{katha}</span>}
+          <span className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+            {e.featured && <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs text-brand-ink">{getDictionary(locale).events.featured}</span>}
+            {katha && <span className="text-gold">{katha}</span>}
+          </span>
           <span className="row-link font-display text-xl leading-snug sm:text-2xl">{t(e.title, locale)}</span>
           <span className="mt-1 block text-ink-soft sm:hidden">{dateRange(e.start, e.end, locale)}</span>
         </span>
