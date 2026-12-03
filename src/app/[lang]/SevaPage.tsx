@@ -5,6 +5,7 @@ import { getProfile, getSeva } from "@/lib/content";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SevaCard } from "@/components/Cards";
+import { UpiDonate } from "@/components/UpiDonate";
 
 /** Shared template for /gau-abhiyan and /seva: one card per project plus a support band. */
 export async function SevaPage({ locale, group, path, title, intro }: {
@@ -25,8 +26,8 @@ export async function SevaPage({ locale, group, path, title, intro }: {
       <section id="support" className="section-dark scroll-mt-16 text-paper">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center">
           <h2 className="h-section text-gold">{dict.contact.donate}</h2>
-          {p.upi && <p className="mt-4 text-lg">UPI: <strong className="select-all">{p.upi}</strong></p>}
-          <p className="mt-2 opacity-80">{t({ hi: "रसीद एवं 80G विवरण हेतु कार्यालय से संपर्क करें।", en: "Contact the office for receipts and 80G details." }, locale)}</p>
+          {p.upi && <div className="mt-8"><UpiDonate upi={p.upi} name={p.upiName} locale={locale} id={`upi-${group}`} /></div>}
+          <p className="mt-6 opacity-80">{t({ hi: "रसीद एवं 80G विवरण हेतु कार्यालय से संपर्क करें।", en: "Contact the office for receipts and 80G details." }, locale)}</p>
           <Link href={localePath(locale, "/contact")} className="btn mt-6 bg-paper text-accent">{dict.nav.contact}</Link>
         </div>
       </section>

@@ -62,11 +62,24 @@ Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/conten
 - Editable there: **Katha events** (poster, programme, guests, organiser mobile), **Gallery photos**, **Videos** (paste a YouTube link), **Banners / ads** and **Contact and donation details**.
 - **Banner / ad / विज्ञापन** controls what is promoted and when: pick where it shows (home page big banner, events page big banner, thin strip on every page), set *Show from* / *Show until*, switch it off at any time, and use *Priority* when several are live in one place. Pick an event to get its poster, dates, programme and call button automatically; banners about an event stop after its last day.
 - Without a live home banner, the home page spotlights the next event ticked *Feature on home page* (optionally limited by *Feature from* / *Feature until*).
+- **Booking enquiries** from the site appear under *Katha booking enquiry* with a status (new, called, confirmed, declined) and office notes. They are also kept in Neon as a permanent record. Their ids start with `enquiries.`, which keeps them private even though the dataset is publicly readable.
+- **Videos**: set the YouTube channel link in *Contact and donation details* and the latest uploads appear by themselves (public RSS feed, no API key). Videos added by hand come first.
+- **Live now**: give an event a *Live stream link* and a red bar shows across the site on each katha day, from the first session time for 4 hours.
+- **Donations**: set the UPI ID (and the account name) and a scan-to-pay QR with amount buttons appears on the seva, gau abhiyan and contact pages. Phones get a button that opens the UPI app with the amount filled in.
 - Hindi fields are required; English falls back to Hindi when left empty.
 - Publish, and the site shows the change within about 5 minutes. No deploy needed.
 - If a type has nothing published in Sanity, the site uses the built-in content for it (`src/content`), so the samples stay until real items are added.
 - Schema source: `sanity/schema.js`. It is deployed to the Sanity-hosted Studio (no Studio code in this repo); change it there and redeploy the schema.
 - Invite the office at https://www.sanity.io/manage → project → Members (free plan).
+
+## Environment variables (Netlify)
+
+| Name | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon, insert-only `site_writer` role (booking records) |
+| `SANITY_WRITE_TOKEN` | Sanity Editor token, so enquiries appear in the Studio |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Instant Telegram alert per enquiry (several chat ids, comma-separated) |
+| `NEXT_PUBLIC_NOINDEX` | `1` on the preview so search engines skip it |
 
 ## Timeline (target)
 

@@ -95,7 +95,7 @@ export async function sanityVideos(): Promise<Video[] | null> {
 
 type RawSettings = {
   phone?: string; whatsapp?: string; email?: string; addressHi?: string; addressEn?: string;
-  upi?: string; youtube?: string; facebook?: string; instagram?: string;
+  upi?: string; upiName?: string; youtube?: string; facebook?: string; instagram?: string;
 };
 
 /** Contact details edited in the Studio, layered over the built-in profile. */
@@ -107,6 +107,7 @@ export async function sanitySettings(): Promise<Partial<Profile> | null> {
     whatsapp: `91${s.whatsapp || s.phone}`,
     email: s.email || undefined,
     upi: s.upi || undefined,
+    upiName: s.upiName || undefined,
     ...(s.addressHi && { address: l(s.addressHi, s.addressEn) }),
     social: { youtube: s.youtube, facebook: s.facebook, instagram: s.instagram },
   };

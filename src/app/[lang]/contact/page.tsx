@@ -3,6 +3,7 @@ import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
+import { UpiDonate } from "@/components/UpiDonate";
 import { getKathas, getProfile, getSpotlight, getStates } from "@/lib/content";
 import { dateRange, prettyPhone } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -70,7 +71,7 @@ export default async function Contact() {
           {p.upi && (
             <div id="donate" className="rounded-2xl border border-line bg-card p-6">
               <h2 className="font-display text-2xl text-accent">{dict.contact.donate}</h2>
-              <p className="mt-3">UPI: <strong className="select-all">{p.upi}</strong></p>
+              <div className="mt-4"><UpiDonate upi={p.upi} name={p.upiName} locale={locale} id="upi-contact" compact /></div>
             </div>
           )}
         </aside>

@@ -87,5 +87,7 @@ export type Profile = {
   email?: string;
   address: L10n;
   upi?: string;
+  /** Name the payment app shows for the UPI ID. */
+  upiName?: string;
   social: { youtube?: string; facebook?: string; instagram?: string };
 };

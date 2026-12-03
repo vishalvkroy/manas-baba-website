@@ -1,7 +1,7 @@
 import { t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getGallery, getVideos } from "@/lib/content";
+import { getGallery, getProfile, getVideos } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -18,7 +18,7 @@ export async function generateMetadata() {
 export default async function Media() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const [videos, gallery] = await Promise.all([getVideos(), getGallery()]);
+  const [videos, gallery, p] = await Promise.all([getVideos(), getGallery(), getProfile()]);
   return (
     <>
       <PageHeader title={dict.media.title} intro={intro[locale]}>
@@ -33,6 +33,13 @@ export default async function Media() {
             </figure>
           ))}
         </div>
+        {p.social.youtube && (
+          <p className="mt-10 text-center">
+            <a href={`${p.social.youtube.replace(/\/$/, "")}?sub_confirmation=1`} rel="noopener" className="btn btn-primary">
+              {locale === "hi" ? "YouTube चैनल सब्सक्राइब करें" : "Subscribe on YouTube"}
+            </a>
+          </p>
+        )}
       </Section>
       <Section id="photos" title={dict.media.photos} tone="warm">
         <Gallery locale={locale} items={gallery} />

@@ -3,12 +3,12 @@ import { Mukta, Tiro_Devanagari_Hindi } from "next/font/google";
 import { locales, localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getProfile, getPromos } from "@/lib/content";
+import { getLiveEvent, getProfile, getPromos } from "@/lib/content";
 import { abs } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AnnouncementBar } from "@/components/Promo";
+import { AnnouncementBar, LiveBar } from "@/components/Promo";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -36,14 +36,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
-  const [p, [strip]] = await Promise.all([getProfile(), getPromos("strip")]);
+  const [p, [strip], live] = await Promise.all([getProfile(), getPromos("strip"), getLiveEvent()]);
   return (
     <html lang={locale === "hi" ? "hi-IN" : "en-IN"} className={`${body.variable} ${display.variable}`}>
       <body className="font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:px-4 focus:py-2">
           Skip to content
         </a>
-        <AnnouncementBar promo={strip} locale={locale} />
+        {live ? <LiveBar e={live} locale={locale} /> : <AnnouncementBar promo={strip} locale={locale} />}
         <Header locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />
