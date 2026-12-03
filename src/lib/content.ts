@@ -2,13 +2,14 @@
  * The only module that knows where content comes from. Events, gallery photos, videos and
  * contact details come from Sanity when it has any; otherwise the built-in content in
  * src/content is used, so the site never breaks if Sanity is empty or unreachable.
- * Sanity reads are cached and refreshed every 5 minutes, so Studio edits go live by themselves.
+ * Sanity reads are cached and refreshed every 5 minutes, so Studio edits (and banner schedules)
+ * go live by themselves within about 5 minutes.
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
-import type { KathaEvent } from "@/content/types";
-import { sanityEvents, sanityGallery, sanitySettings, sanityVideos } from "./sanity";
+import type { KathaEvent, Promo, PromoPlace } from "@/content/types";
+import { sanityEvents, sanityGallery, sanityPromos, sanitySettings, sanityVideos } from "./sanity";
 
 const CMS = { stale: 60, revalidate: 300, expire: 86400 };
 
@@ -16,6 +17,10 @@ const byStart = (a: KathaEvent, b: KathaEvent) => a.start.localeCompare(b.start)
 
 /** Today's date in India (YYYY-MM-DD), so an event stays "upcoming" through its last day. */
 const todayIST = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+
+/** True when `now` falls inside an optional [from, until) window of ISO datetimes. */
+const inWindow = (now: number, from?: string, until?: string) =>
+  (!from || Date.parse(from) <= now) && (!until || Date.parse(until) > now);
 
 export async function getProfile() {
   "use cache";
@@ -63,4 +68,36 @@ export async function getEventsSplit(state?: string) {
     upcoming: list.filter((e) => e.end >= today).sort(byStart),
     past: list.filter((e) => e.end < today).sort(byStart).reverse(),
   };
+}
+
+/**
+ * Banners scheduled for one place, highest priority first. A banner about an event also
+ * stops after the event's last day, and one whose event was unpublished is skipped.
+ */
+export async function getPromos(place: PromoPlace): Promise<Promo[]> {
+  "use cache";
+  cacheLife(CMS);
+  cacheTag("promos", "events");
+  const [promos, events] = await Promise.all([sanityPromos(), getAllEvents()]);
+  const now = Date.now();
+  const today = todayIST();
+  const endOf = (slug: string) => events.find((e) => e.slug === slug)?.end ?? "";
+  return (promos ?? [])
+    .filter((p) => p.placement.includes(place) && inWindow(now, p.showFrom, p.showUntil) && (!p.eventSlug || endOf(p.eventSlug) >= today))
+    .sort((a, b) => b.priority - a.priority);
+}
+
+/**
+ * The big spotlight on the home or events page: the top live banner for that place, or
+ * else the first upcoming event ticked "Feature on home page" whose feature window is open.
+ */
+export async function getSpotlight(place: "home" | "events"): Promise<{ promo?: Promo; event?: KathaEvent } | null> {
+  "use cache";
+  cacheLife(CMS);
+  cacheTag("promos", "events");
+  const [[promo], { upcoming }] = await Promise.all([getPromos(place), getEventsSplit()]);
+  if (promo) return { promo, event: promo.eventSlug ? upcoming.find((e) => e.slug === promo.eventSlug) : undefined };
+  const now = Date.now();
+  const event = upcoming.find((e) => e.featured && inWindow(now, e.featureFrom, e.featureUntil));
+  return event ? { event } : null;
 }

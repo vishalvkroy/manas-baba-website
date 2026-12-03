@@ -5,22 +5,30 @@
 
 {
   name: 'event',
-  title: 'Katha event',
+  title: 'Katha event / कथा आयोजन',
   type: 'document',
+  groups: [
+    { name: 'basic', title: 'Basics', default: true },
+    { name: 'place', title: 'Place and time' },
+    { name: 'poster', title: 'Poster and programme' },
+    { name: 'home', title: 'Home page' },
+  ],
   fields: [
-    { name: 'titleHi', title: 'Title (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
-    { name: 'titleEn', title: 'Title (English)', type: 'string' },
-    { name: 'slug', title: 'Web address', type: 'slug', description: 'Click Generate. Used in the page link, e.g. 2027-01-jaipur-ram-katha', options: { source: 'titleEn', maxLength: 80 }, validation: (Rule) => Rule.required() },
-    { name: 'featured', title: 'Feature on home page', type: 'boolean', description: 'Shows a large spotlight with the poster while the event is upcoming.', initialValue: false },
-    { name: 'start', title: 'First day', type: 'date', validation: (Rule) => Rule.required() },
-    { name: 'end', title: 'Last day', type: 'date', validation: (Rule) => Rule.required() },
-    { name: 'katha', type: 'string', options: { list: [
+    { name: 'titleHi', group: 'basic', title: 'Title (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'titleEn', group: 'basic', title: 'Title (English)', type: 'string' },
+    { name: 'slug', group: 'basic', title: 'Web address', type: 'slug', description: 'Click Generate. Used in the page link, e.g. 2027-01-jaipur-ram-katha', options: { source: 'titleEn', maxLength: 80 }, validation: (Rule) => Rule.required() },
+    { name: 'featured', group: 'home', title: 'Feature on home page', type: 'boolean', description: 'Shows a large spotlight with the poster on the home and events pages while the event is upcoming. A banner placed on the home page takes priority over this.', initialValue: false },
+    { name: 'featureFrom', group: 'home', title: 'Feature from', type: 'datetime', description: 'Optional. Leave empty to start featuring right away.', hidden: ({ document }) => !document?.featured },
+    { name: 'featureUntil', group: 'home', title: 'Feature until', type: 'datetime', description: 'Optional. Leave empty to feature until the last day of the event.', hidden: ({ document }) => !document?.featured },
+    { name: 'start', group: 'place', title: 'First day', type: 'date', validation: (Rule) => Rule.required() },
+    { name: 'end', group: 'place', title: 'Last day', type: 'date', validation: (Rule) => Rule.required() },
+    { name: 'katha', group: 'basic', type: 'string', options: { list: [
       { title: 'श्रीराम कथा / Shri Ram Katha', value: 'shri-ram-katha' },
       { title: 'श्रीमद्भागवत कथा / Shrimad Bhagwat Katha', value: 'shrimad-bhagwat-katha' },
       { title: 'शिव महापुराण कथा / Shiv Mahapuran Katha', value: 'shiv-mahapuran-katha' },
       { title: 'प्रवचन एवं सत्संग / Pravachan and Satsang', value: 'pravachan-satsang' },
     ] }, validation: (Rule) => Rule.required() },
-    { name: 'state', type: 'string', options: { list: [
+    { name: 'state', group: 'place', type: 'string', options: { list: [
       { title: 'उत्तर प्रदेश', value: 'uttar-pradesh' }, { title: 'बिहार', value: 'bihar' },
       { title: 'राजस्थान', value: 'rajasthan' }, { title: 'मध्य प्रदेश', value: 'madhya-pradesh' },
       { title: 'हरियाणा', value: 'haryana' }, { title: 'दिल्ली', value: 'delhi' },
@@ -29,20 +37,20 @@
       { title: 'महाराष्ट्र', value: 'maharashtra' }, { title: 'पंजाब', value: 'punjab' },
       { title: 'पश्चिम बंगाल', value: 'west-bengal' },
     ] }, validation: (Rule) => Rule.required() },
-    { name: 'cityHi', title: 'City (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
-    { name: 'cityEn', title: 'City (English)', type: 'string' },
-    { name: 'venueHi', title: 'Venue (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
-    { name: 'venueEn', title: 'Venue (English)', type: 'string' },
-    { name: 'timeHi', title: 'Timing line (Hindi)', type: 'string', description: 'e.g. प्रतिदिन संध्या 3 बजे से कथा', validation: (Rule) => Rule.required() },
-    { name: 'timeEn', title: 'Timing line (English)', type: 'string', description: 'e.g. Katha daily from 3 pm' },
-    { name: 'startTime', title: 'First session time', type: 'string', description: '24-hour HH:MM, e.g. 15:00. Used for the countdown and Google.', validation: (Rule) => Rule.regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/) },
-    { name: 'summaryHi', title: 'Short description (Hindi)', type: 'text', rows: 3 },
-    { name: 'summaryEn', title: 'Short description (English)', type: 'text', rows: 3 },
-    { name: 'poster', type: 'image', options: { hotspot: true }, fields: [
+    { name: 'cityHi', group: 'place', title: 'City (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'cityEn', group: 'place', title: 'City (English)', type: 'string' },
+    { name: 'venueHi', group: 'place', title: 'Venue (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'venueEn', group: 'place', title: 'Venue (English)', type: 'string' },
+    { name: 'timeHi', group: 'place', title: 'Timing line (Hindi)', type: 'string', description: 'e.g. प्रतिदिन संध्या 3 बजे से कथा', validation: (Rule) => Rule.required() },
+    { name: 'timeEn', group: 'place', title: 'Timing line (English)', type: 'string', description: 'e.g. Katha daily from 3 pm' },
+    { name: 'startTime', group: 'place', title: 'First session time', type: 'string', description: '24-hour HH:MM, e.g. 15:00. Used for the countdown and Google.', validation: (Rule) => Rule.regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/) },
+    { name: 'summaryHi', group: 'basic', title: 'Short description (Hindi)', type: 'text', rows: 3 },
+    { name: 'summaryEn', group: 'basic', title: 'Short description (English)', type: 'text', rows: 3 },
+    { name: 'poster', group: 'poster', type: 'image', options: { hotspot: true }, fields: [
       { name: 'altHi', title: 'What the poster says (Hindi)', type: 'string' },
       { name: 'altEn', title: 'What the poster says (English)', type: 'string' },
     ] },
-    { name: 'programme', title: 'Programme', type: 'array', description: 'One row per activity. Set a date for one-day items such as the kalash yatra; leave it empty for daily items.', of: [{
+    { name: 'programme', group: 'poster', title: 'Programme', type: 'array', description: 'One row per activity. Set a date for one-day items such as the kalash yatra; leave it empty for daily items.', of: [{
       type: 'object', name: 'programmeItem', fields: [
         { name: 'whatHi', title: 'Activity (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
         { name: 'whatEn', title: 'Activity (English)', type: 'string' },
@@ -52,7 +60,7 @@
         { name: 'at', title: 'Start time (HH:MM)', type: 'string', validation: (Rule) => Rule.regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/) },
       ],
     }] },
-    { name: 'guests', title: 'Other saints or guests', type: 'array', of: [{
+    { name: 'guests', group: 'poster', title: 'Other saints or guests', type: 'array', of: [{
       type: 'object', name: 'guest', fields: [
         { name: 'nameHi', title: 'Name (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
         { name: 'nameEn', title: 'Name (English)', type: 'string' },
@@ -60,10 +68,10 @@
         { name: 'roleEn', title: 'Role (English)', type: 'string' },
       ],
     }] },
-    { name: 'organiserHi', title: 'Organiser (Hindi)', type: 'string' },
-    { name: 'organiserEn', title: 'Organiser (English)', type: 'string' },
-    { name: 'contact', title: 'Organiser mobile', type: 'string', description: '10 digits, without +91', validation: (Rule) => Rule.regex(/^[6-9][0-9]{9}$/) },
-    { name: 'liveUrl', title: 'Live stream link', type: 'url' },
+    { name: 'organiserHi', group: 'basic', title: 'Organiser (Hindi)', type: 'string' },
+    { name: 'organiserEn', group: 'basic', title: 'Organiser (English)', type: 'string' },
+    { name: 'contact', group: 'basic', title: 'Organiser mobile', type: 'string', description: '10 digits, without +91', validation: (Rule) => Rule.regex(/^[6-9][0-9]{9}$/) },
+    { name: 'liveUrl', group: 'basic', title: 'Live stream link', type: 'url' },
   ],
   orderings: [{ title: 'First day, newest', name: 'startDesc', by: [{ field: 'start', direction: 'desc' }] }],
 }
@@ -115,5 +123,33 @@
     { name: 'youtube', title: 'YouTube channel link', type: 'url' },
     { name: 'facebook', title: 'Facebook page link', type: 'url' },
     { name: 'instagram', title: 'Instagram link', type: 'url' },
+  ],
+}
+
+{
+  name: 'promo',
+  title: 'Banner / ad / विज्ञापन',
+  type: 'document',
+  groups: [
+    { name: 'content', title: 'What it says', default: true },
+    { name: 'where', title: 'Where and when' },
+  ],
+  fields: [
+    { name: 'titleHi', group: 'content', title: 'Heading (Hindi)', type: 'string', validation: (Rule) => Rule.required().max(90) },
+    { name: 'titleEn', group: 'content', title: 'Heading (English)', type: 'string', validation: (Rule) => Rule.max(90) },
+    { name: 'textHi', group: 'content', title: 'One line (Hindi)', type: 'string', description: 'Shown under the heading. On the thin strip only the heading is shown.' },
+    { name: 'textEn', group: 'content', title: 'One line (English)', type: 'string' },
+    { name: 'image', group: 'content', title: 'Poster or banner image', type: 'image', description: 'Needed for the home and events page banners. Any size; posters look best.', options: { hotspot: true } },
+    { name: 'event', group: 'content', title: 'About a katha event?', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the banner shows its dates, venue, programme and a call button, and links to its page.' },
+    { name: 'link', group: 'content', title: 'Or link to', type: 'url', description: 'Any web page, or tel:+91XXXXXXXXXX to call. Ignored when an event is picked.', validation: (Rule) => Rule.uri({ allowRelative: true, scheme: ['http', 'https', 'tel'] }) },
+    { name: 'active', group: 'where', title: 'Show this banner', type: 'boolean', initialValue: true, description: 'Switch off to hide it at once without deleting it.' },
+    { name: 'placement', group: 'where', title: 'Where to show', type: 'array', of: [{ type: 'string' }], options: { list: [
+      { title: 'Home page: big banner below the top', value: 'home' },
+      { title: 'Events page: big banner at the top', value: 'events' },
+      { title: 'Thin announcement strip on every page', value: 'strip' },
+    ] }, validation: (Rule) => Rule.required().min(1) },
+    { name: 'showFrom', group: 'where', title: 'Show from', type: 'datetime', description: 'Leave empty to show right away.' },
+    { name: 'showUntil', group: 'where', title: 'Show until', type: 'datetime', description: 'Leave empty to keep showing. Banners about an event stop by themselves after its last day.' },
+    { name: 'priority', group: 'where', title: 'Priority', type: 'number', initialValue: 0, description: 'When several banners are live in the same place, the highest number shows first.' },
   ],
 }

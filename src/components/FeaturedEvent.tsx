@@ -10,8 +10,10 @@ import { Eyebrow, Mandala } from "./Ornament";
  * Spotlight for an upcoming event with a poster: the poster beside the dates, programme
  * and one-tap call. Server-rendered, no client JS.
  */
-export function FeaturedEvent({ e, locale, stateName, headingLevel = "h2" }: {
+export function FeaturedEvent({ e, locale, stateName, headingLevel = "h2", eyebrow, note }: {
   e: KathaEvent; locale: Locale; stateName: string; headingLevel?: "h2" | "h3";
+  /** Banner heading and line from the Studio, shown in place of "Featured event" and the summary. */
+  eyebrow?: string; note?: string;
 }) {
   const dict = getDictionary(locale);
   const H = headingLevel;
@@ -34,9 +36,9 @@ export function FeaturedEvent({ e, locale, stateName, headingLevel = "h2" }: {
         )}
 
         <div className="reveal">
-          <Eyebrow className="lg:justify-start">{dict.events.featured}</Eyebrow>
+          <Eyebrow className="lg:justify-start">{eyebrow ?? dict.events.featured}</Eyebrow>
           <H id={`${e.slug}-h`} className="h-section mt-3 text-center text-paper lg:text-left">{t(e.title, locale)}</H>
-          {e.summary && <p className="mt-4 text-center text-lg text-paper/80 lg:text-left">{t(e.summary, locale)}</p>}
+          {(note ?? e.summary) && <p className="mt-4 text-center text-lg text-paper/80 lg:text-left">{note ?? t(e.summary!, locale)}</p>}
 
           <div className="mt-6 flex items-stretch overflow-hidden rounded-2xl border border-gold/40 bg-white/5">
             <span className="flex w-20 shrink-0 flex-col items-center justify-center bg-brand text-brand-ink">

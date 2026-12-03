@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { L10n } from "@/i18n/config";
-import type { KathaEvent, Profile, Video } from "@/content/types";
+import type { KathaEvent, Profile, Promo, PromoPlace, Video } from "@/content/types";
 import type { Photo } from "@/content/photos";
 
 /**
@@ -36,7 +36,7 @@ const img = (r: RawImage): StaticImageData | undefined =>
 const IMG = `"url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip`;
 
 type RawEvent = {
-  slug: string; katha: string; state: string; featured?: boolean; start: string; end: string;
+  slug: string; katha: string; state: string; featured?: boolean; featureFrom?: string; featureUntil?: string; start: string; end: string;
   startTime?: string; contact?: string; liveUrl?: string;
   titleHi: string; titleEn?: string; cityHi: string; cityEn?: string; venueHi: string; venueEn?: string;
   timeHi: string; timeEn?: string; summaryHi?: string; summaryEn?: string; organiserHi?: string; organiserEn?: string;
@@ -47,7 +47,7 @@ type RawEvent = {
 
 export async function sanityEvents(): Promise<KathaEvent[] | null> {
   const rows = await query<RawEvent[]>(`*[_type == "event" && defined(slug.current) && defined(start) && defined(end)] | order(start asc) {
-    "slug": slug.current, katha, state, featured, start, end, startTime, contact, liveUrl,
+    "slug": slug.current, katha, state, featured, featureFrom, featureUntil, start, end, startTime, contact, liveUrl,
     titleHi, titleEn, cityHi, cityEn, venueHi, venueEn, timeHi, timeEn, summaryHi, summaryEn, organiserHi, organiserEn,
     "poster": poster{altHi, altEn, ${IMG}},
     programme[]{whatHi, whatEn, whenHi, whenEn, on, at},
@@ -57,7 +57,7 @@ export async function sanityEvents(): Promise<KathaEvent[] | null> {
   return rows.map((e) => {
     const poster = img(e.poster);
     return {
-      slug: e.slug, katha: e.katha, state: e.state, featured: !!e.featured, start: e.start, end: e.end,
+      slug: e.slug, katha: e.katha, state: e.state, featured: !!e.featured, featureFrom: e.featureFrom, featureUntil: e.featureUntil, start: e.start, end: e.end,
       startTime: e.startTime, liveUrl: e.liveUrl,
       contact: e.contact ? `91${e.contact}` : undefined,
       title: l(e.titleHi, e.titleEn), city: l(e.cityHi, e.cityEn), venue: l(e.venueHi, e.venueEn), time: l(e.timeHi, e.timeEn),
@@ -110,4 +110,22 @@ export async function sanitySettings(): Promise<Partial<Profile> | null> {
     ...(s.addressHi && { address: l(s.addressHi, s.addressEn) }),
     social: { youtube: s.youtube, facebook: s.facebook, instagram: s.instagram },
   };
+}
+
+type RawPromo = {
+  _id: string; titleHi: string; titleEn?: string; textHi?: string; textEn?: string; image: RawImage;
+  eventSlug?: string; link?: string; placement?: PromoPlace[]; showFrom?: string; showUntil?: string; priority?: number;
+};
+
+/** Every switched-on banner; scheduling is applied by the caller so the cached list stays reusable. */
+export async function sanityPromos(): Promise<Promo[] | null> {
+  const rows = await query<RawPromo[]>(`*[_type == "promo" && active != false && count(placement) > 0] {
+    _id, titleHi, titleEn, textHi, textEn, "image": image{${IMG}}, "eventSlug": event->slug.current,
+    link, placement, showFrom, showUntil, priority
+  }`);
+  return rows?.map((r) => ({
+    id: r._id, title: l(r.titleHi, r.titleEn), text: opt(r.textHi, r.textEn), image: img(r.image),
+    eventSlug: r.eventSlug, link: r.link, placement: r.placement ?? [],
+    showFrom: r.showFrom, showUntil: r.showUntil, priority: r.priority ?? 0,
+  })) ?? null;
 }

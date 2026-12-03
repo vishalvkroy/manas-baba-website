@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
-import { getEventsSplit, getKathas, getStates } from "@/lib/content";
+import { getEventsSplit, getKathas, getSpotlight, getStates } from "@/lib/content";
 import { EventRow } from "@/components/Cards";
 import { Section } from "@/components/Section";
-import { FeaturedEvent } from "@/components/FeaturedEvent";
+import { Spotlight } from "@/components/Promo";
 
 /** Shared by /events and /events/state/[state]. State filters are real URLs, so each is indexable. */
 export async function EventsView({ locale, state }: { locale: Locale; state?: string }) {
   const dict = getDictionary(locale);
-  const [{ upcoming, past }, states, kathas] = await Promise.all([getEventsSplit(state), getStates(), getKathas()]);
+  const [{ upcoming, past }, states, kathas, spot] = await Promise.all([getEventsSplit(state), getStates(), getKathas(), getSpotlight("events")]);
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (s: string) => t(states.find((x) => x.slug === s)?.name ?? { hi: s }, locale);
   const chip = "rounded-full border px-4 py-2 text-sm font-semibold";
-  const featured = upcoming.find((e) => e.featured);
 
   return (
     <>
@@ -29,7 +28,8 @@ export async function EventsView({ locale, state }: { locale: Locale; state?: st
           ))}
         </ul>
       </nav>
-      {featured && <div className="mt-8"><FeaturedEvent e={featured} locale={locale} stateName={stateName(featured.state)} /></div>}
+      {/* On a state page, an event spotlight shows only for that state; a general banner shows everywhere. */}
+      {spot && (!state || !spot.event || spot.event.state === state) && <div className="mt-8"><Spotlight spot={spot} locale={locale} stateName={stateName} /></div>}
       <Section title={dict.events.upcoming}>
         {upcoming.length ? (
           <ul className="mx-auto max-w-4xl">{upcoming.map((e) => <EventRow key={e.slug} e={e} locale={locale} stateName={stateName(e.state)} katha={kathaName(e.katha)} />)}</ul>

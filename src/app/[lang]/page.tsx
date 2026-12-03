@@ -3,13 +3,13 @@ import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getEventsSplit, getGallery, getKathas, getProfile, getSeva, getStates, getVideos } from "@/lib/content";
+import { getEventsSplit, getGallery, getKathas, getProfile, getSeva, getSpotlight, getStates, getVideos } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { EventRow, KathaCard } from "@/components/Cards";
 import { Eyebrow, Lotus, Mandala } from "@/components/Ornament";
 import { Hero } from "@/components/Hero";
-import { FeaturedEvent } from "@/components/FeaturedEvent";
+import { Spotlight } from "@/components/Promo";
 import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateMetadata() {
@@ -21,12 +21,11 @@ export async function generateMetadata() {
 export default async function Home() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const [p, kathas, { upcoming }, states, seva, videos, gallery] = await Promise.all([
-    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(), getGallery(),
+  const [p, kathas, { upcoming }, states, seva, videos, gallery, spot] = await Promise.all([
+    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(), getGallery(), getSpotlight("home"),
   ]);
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (slug: string) => t(states.find((s) => s.slug === slug)?.name ?? { hi: slug }, locale);
-  const featured = upcoming.find((e) => e.featured);
 
   return (
     <>
@@ -34,7 +33,7 @@ export default async function Home() {
         ribbon={[...kathas, ...seva].map((x) => t(x.name, locale))}
       />
 
-      {featured && <FeaturedEvent e={featured} locale={locale} stateName={stateName(featured.state)} />}
+      {spot && <Spotlight spot={spot} locale={locale} stateName={stateName} />}
 
       <Section id="upcoming" eyebrow={locale === "hi" ? "कथा यात्रा" : "Katha yatra"} title={dict.home.upcoming}>
         {upcoming.length ? (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getEventsSplit, getKathas, getProfile, getStates } from "@/lib/content";
+import { getKathas, getProfile, getSpotlight, getStates } from "@/lib/content";
 import { dateRange, prettyPhone } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/Section";
@@ -19,8 +19,8 @@ export async function generateMetadata() {
 export default async function Contact() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const [p, kathas, states, { upcoming }] = await Promise.all([getProfile(), getKathas(), getStates(), getEventsSplit()]);
-  const featured = upcoming.find((e) => e.featured);
+  const [p, kathas, states, spot] = await Promise.all([getProfile(), getKathas(), getStates(), getSpotlight("home")]);
+  const featured = spot?.event;
   return (
     <>
       <PageHeader title={dict.contact.title} intro={dict.form.intro}>

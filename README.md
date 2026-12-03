@@ -59,7 +59,9 @@ Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/conten
 ## Editing content (Sanity)
 
 - Studio: https://manas-baba.sanity.studio (project `19qpshhp`, dataset `production`, public read)
-- Editable there: **Katha events** (poster, programme, guests, organiser mobile), **Gallery photos**, **Videos** (paste a YouTube link) and **Contact and donation details**.
+- Editable there: **Katha events** (poster, programme, guests, organiser mobile), **Gallery photos**, **Videos** (paste a YouTube link), **Banners / ads** and **Contact and donation details**.
+- **Banner / ad / विज्ञापन** controls what is promoted and when: pick where it shows (home page big banner, events page big banner, thin strip on every page), set *Show from* / *Show until*, switch it off at any time, and use *Priority* when several are live in one place. Pick an event to get its poster, dates, programme and call button automatically; banners about an event stop after its last day.
+- Without a live home banner, the home page spotlights the next event ticked *Feature on home page* (optionally limited by *Feature from* / *Feature until*).
 - Hindi fields are required; English falls back to Hindi when left empty.
 - Publish, and the site shows the change within about 5 minutes. No deploy needed.
 - If a type has nothing published in Sanity, the site uses the built-in content for it (`src/content`), so the samples stay until real items are added.

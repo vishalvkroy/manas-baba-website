@@ -31,6 +31,9 @@ export type KathaEvent = {
   liveUrl?: string;
   /** Shown first on the home and events pages while it is upcoming. */
   featured?: boolean;
+  /** Optional window (ISO datetimes) for the home-page spotlight; defaults to "now until the last day". */
+  featureFrom?: string;
+  featureUntil?: string;
   /** One or two lines about this particular event. */
   summary?: L10n;
   /** The organiser's printed poster, statically imported so Next sizes and optimises it. */
@@ -50,6 +53,23 @@ export type KathaEvent = {
   contact?: string;
   /** First session of the day, IST "HH:MM", for calendar and search data. */
   startTime?: string;
+};
+
+/** A banner or ad scheduled from the Studio ("Banner / ad"). */
+export type PromoPlace = "home" | "events" | "strip";
+export type Promo = {
+  id: string;
+  title: L10n;
+  text?: L10n;
+  image?: StaticImageData;
+  /** When set, the banner is about this event and links to its page. */
+  eventSlug?: string;
+  /** Any URL or tel: link, used when no event is picked. */
+  link?: string;
+  placement: PromoPlace[];
+  showFrom?: string;
+  showUntil?: string;
+  priority: number;
 };
 
 export type Seva = { slug: string; group: "gau" | "seva"; name: L10n; summary: L10n; points: L10n[] };
