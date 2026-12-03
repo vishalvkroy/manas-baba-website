@@ -1,7 +1,7 @@
 import { t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getVideos } from "@/lib/content";
+import { getGallery, getVideos } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -18,7 +18,7 @@ export async function generateMetadata() {
 export default async function Media() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const videos = await getVideos();
+  const [videos, gallery] = await Promise.all([getVideos(), getGallery()]);
   return (
     <>
       <PageHeader title={dict.media.title} intro={intro[locale]}>
@@ -27,7 +27,7 @@ export default async function Media() {
       <Section id="videos" title={dict.media.videos}>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {videos.map((v, i) => (
-            <figure key={i} className="reveal">
+            <figure key={v.youtubeId || i} className="reveal">
               <VideoFacade id={v.youtubeId} title={t(v.title, locale)} soon={dict.media.soon} />
               <figcaption className="mt-2 font-semibold">{t(v.title, locale)}</figcaption>
             </figure>
@@ -35,7 +35,7 @@ export default async function Media() {
         </div>
       </Section>
       <Section id="photos" title={dict.media.photos} tone="warm">
-        <Gallery locale={locale} />
+        <Gallery locale={locale} items={gallery} />
       </Section>
     </>
   );

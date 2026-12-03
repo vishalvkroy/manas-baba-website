@@ -1,0 +1,113 @@
+import type { StaticImageData } from "next/image";
+import type { L10n } from "@/i18n/config";
+import type { KathaEvent, Profile, Video } from "@/content/types";
+import type { Photo } from "@/content/photos";
+
+/**
+ * Reads published content from Sanity (Studio: https://manas-baba.sanity.studio).
+ * The dataset is public, so no token is needed; plain fetch keeps the client bundle and
+ * dependency list unchanged. Every reader returns null on any failure so the site falls
+ * back to the built-in content instead of breaking.
+ */
+export const SANITY = { projectId: "19qpshhp", dataset: "production", apiVersion: "2025-02-19" } as const;
+const ENDPOINT = `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}`;
+
+async function query<T>(groq: string): Promise<T | null> {
+  try {
+    const url = `${ENDPOINT}?query=${encodeURIComponent(groq)}&perspective=published`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return ((await res.json()) as { result: T }).result;
+  } catch (err) {
+    console.warn("[sanity] falling back to built-in content:", (err as Error).message);
+    return null;
+  }
+}
+
+type Str = string | null | undefined;
+const l = (hi: Str, en?: Str): L10n => ({ hi: hi ?? "", ...(en ? { en } : {}) });
+const opt = (hi: Str, en?: Str) => (hi ? l(hi, en) : undefined);
+
+type RawImage = { url: string; w: number; h: number; lqip?: string } | null;
+// A neutral 1px placeholder when an asset has no LQIP, so placeholder="blur" stays valid everywhere.
+const GREY = "data:image/gif;base64,R0lGODlhAQABAIAAAOzVtQAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
+const img = (r: RawImage): StaticImageData | undefined =>
+  r?.url ? { src: r.url, width: r.w, height: r.h, blurDataURL: r.lqip ?? GREY } : undefined;
+const IMG = `"url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip`;
+
+type RawEvent = {
+  slug: string; katha: string; state: string; featured?: boolean; start: string; end: string;
+  startTime?: string; contact?: string; liveUrl?: string;
+  titleHi: string; titleEn?: string; cityHi: string; cityEn?: string; venueHi: string; venueEn?: string;
+  timeHi: string; timeEn?: string; summaryHi?: string; summaryEn?: string; organiserHi?: string; organiserEn?: string;
+  poster: (RawImage & { altHi?: string; altEn?: string }) | null;
+  programme?: { whatHi: string; whatEn?: string; whenHi?: string; whenEn?: string; on?: string; at?: string }[] | null;
+  guests?: { nameHi: string; nameEn?: string; roleHi?: string; roleEn?: string }[] | null;
+};
+
+export async function sanityEvents(): Promise<KathaEvent[] | null> {
+  const rows = await query<RawEvent[]>(`*[_type == "event" && defined(slug.current) && defined(start) && defined(end)] | order(start asc) {
+    "slug": slug.current, katha, state, featured, start, end, startTime, contact, liveUrl,
+    titleHi, titleEn, cityHi, cityEn, venueHi, venueEn, timeHi, timeEn, summaryHi, summaryEn, organiserHi, organiserEn,
+    "poster": poster{altHi, altEn, ${IMG}},
+    programme[]{whatHi, whatEn, whenHi, whenEn, on, at},
+    guests[]{nameHi, nameEn, roleHi, roleEn}
+  }`);
+  if (!rows?.length) return null;
+  return rows.map((e) => {
+    const poster = img(e.poster);
+    return {
+      slug: e.slug, katha: e.katha, state: e.state, featured: !!e.featured, start: e.start, end: e.end,
+      startTime: e.startTime, liveUrl: e.liveUrl,
+      contact: e.contact ? `91${e.contact}` : undefined,
+      title: l(e.titleHi, e.titleEn), city: l(e.cityHi, e.cityEn), venue: l(e.venueHi, e.venueEn), time: l(e.timeHi, e.timeEn),
+      summary: opt(e.summaryHi, e.summaryEn), organiser: opt(e.organiserHi, e.organiserEn),
+      poster: poster && { src: poster, alt: l(e.poster?.altHi ?? e.titleHi, e.poster?.altEn ?? e.titleEn) },
+      programme: e.programme?.length
+        ? e.programme.map((p) => ({ what: l(p.whatHi, p.whatEn), when: l(p.whenHi ?? p.at ?? p.on, p.whenEn), on: p.on, at: p.at }))
+        : undefined,
+      guests: e.guests?.length ? e.guests.map((g) => ({ name: l(g.nameHi, g.nameEn), role: l(g.roleHi, g.roleEn) })) : undefined,
+    };
+  });
+}
+
+export async function sanityGallery(): Promise<Photo[] | null> {
+  const rows = await query<{ altHi: string; altEn?: string; kind?: Photo["kind"]; image: RawImage }[]>(
+    `*[_type == "photo" && defined(image.asset)] | order(coalesce(order, 9999) asc, _createdAt desc) {altHi, altEn, kind, "image": image{${IMG}}}`,
+  );
+  if (!rows?.length) return null;
+  return rows.flatMap((r) => {
+    const src = img(r.image);
+    return src ? [{ src, alt: l(r.altHi, r.altEn), kind: r.kind ?? "katha" }] : [];
+  });
+}
+
+/** "https://youtu.be/ID", ".../watch?v=ID", ".../shorts/ID", ".../live/ID" → "ID". */
+const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/)?.[1] ?? "";
+
+export async function sanityVideos(): Promise<Video[] | null> {
+  const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string }[]>(
+    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha}`,
+  );
+  const list = rows?.map((v) => ({ youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha })).filter((v) => v.youtubeId);
+  return list?.length ? list : null;
+}
+
+type RawSettings = {
+  phone?: string; whatsapp?: string; email?: string; addressHi?: string; addressEn?: string;
+  upi?: string; youtube?: string; facebook?: string; instagram?: string;
+};
+
+/** Contact details edited in the Studio, layered over the built-in profile. */
+export async function sanitySettings(): Promise<Partial<Profile> | null> {
+  const s = await query<RawSettings | null>(`*[_type == "settings"] | order(_updatedAt desc)[0]`);
+  if (!s?.phone) return null;
+  return {
+    phone: `+91${s.phone}`,
+    whatsapp: `91${s.whatsapp || s.phone}`,
+    email: s.email || undefined,
+    upi: s.upi || undefined,
+    ...(s.addressHi && { address: l(s.addressHi, s.addressEn) }),
+    social: { youtube: s.youtube, facebook: s.facebook, instagram: s.instagram },
+  };
+}

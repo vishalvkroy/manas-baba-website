@@ -20,7 +20,7 @@ Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Sh
 
 - **Next.js 16** (App Router, Cache Components, Turbopack), TypeScript, Tailwind CSS 4
 - Hindi at `/`, English at `/en` (`src/proxy.ts` rewrites root paths to `app/[lang]`)
-- Content today in `src/content/data.ts`; **Sanity** next (only `src/lib/content.ts` changes)
+- **Sanity** (free plan) for events, gallery photos, videos and contact details; everything else in `src/content/data.ts`
 - **Neon Postgres** stores booking enquiries (`db/schema.sql`); the site uses an insert-only role
 - Hosted on **Netlify** (preview: https://manas-baba-preview.netlify.app, not indexed); domain later
 
@@ -38,7 +38,7 @@ npm run build && npm start    # production check
 | Concern | Where | Notes |
 | --- | --- | --- |
 | Routing and language | `src/proxy.ts`, `src/i18n/` | Hindi canonical at root, `/hi/*` 308-redirects to root, UI strings in `dictionary.ts` |
-| Content | `src/content/`, `src/lib/content.ts` | Types mirror the planned Sanity schemas; every getter is async so the swap is drop-in |
+| Content | `src/lib/content.ts`, `src/lib/sanity.ts`, `src/content/` | Sanity first, built-in content as fallback; cached and refreshed every 5 minutes |
 | Events | `getEventsSplit()` | `"use cache"` + `cacheLife("hours")`: past events drop off automatically, `cacheTag("events")` for CMS webhooks |
 | SEO | `src/lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, `components/JsonLd.tsx` | Canonical + hreflang on every page, sitemap with language pairs, JSON-LD for Person, WebSite, Event, BreadcrumbList, OG image |
 | State pages | `/events/state/[state]` | Real URLs per state (for searches like "भागवत कथा राजस्थान") instead of query filters |
@@ -55,6 +55,16 @@ Direction A "Vrindavan Saffron" is the default; Direction B "Temple Ivory" is `[
 ### Placeholders to replace
 
 Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: biography, phone, WhatsApp, email, UPI, events, YouTube video IDs, and social links. Photos are real (from the client) and live in `src/assets/photos/`.
+
+## Editing content (Sanity)
+
+- Studio: https://manas-baba.sanity.studio (project `19qpshhp`, dataset `production`, public read)
+- Editable there: **Katha events** (poster, programme, guests, organiser mobile), **Gallery photos**, **Videos** (paste a YouTube link) and **Contact and donation details**.
+- Hindi fields are required; English falls back to Hindi when left empty.
+- Publish, and the site shows the change within about 5 minutes. No deploy needed.
+- If a type has nothing published in Sanity, the site uses the built-in content for it (`src/content`), so the samples stay until real items are added.
+- Schema source: `sanity/schema.js`. It is deployed to the Sanity-hosted Studio (no Studio code in this repo); change it there and redeploy the schema.
+- Invite the office at https://www.sanity.io/manage → project → Members (free plan).
 
 ## Timeline (target)
 

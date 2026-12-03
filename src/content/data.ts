@@ -127,6 +127,13 @@ export const states: State[] = [
   { slug: "bihar", name: { hi: "बिहार", en: "Bihar" } },
   { slug: "haryana", name: { hi: "हरियाणा", en: "Haryana" } },
   { slug: "delhi", name: { hi: "दिल्ली", en: "Delhi" } },
+  { slug: "jharkhand", name: { hi: "झारखंड", en: "Jharkhand" } },
+  { slug: "uttarakhand", name: { hi: "उत्तराखंड", en: "Uttarakhand" } },
+  { slug: "chhattisgarh", name: { hi: "छत्तीसगढ़", en: "Chhattisgarh" } },
+  { slug: "gujarat", name: { hi: "गुजरात", en: "Gujarat" } },
+  { slug: "maharashtra", name: { hi: "महाराष्ट्र", en: "Maharashtra" } },
+  { slug: "punjab", name: { hi: "पंजाब", en: "Punjab" } },
+  { slug: "west-bengal", name: { hi: "पश्चिम बंगाल", en: "West Bengal" } },
 ];
 
 /** Events. All but the first are samples; replace them with the real calendar from the office. */

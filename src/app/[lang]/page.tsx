@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { gallery } from "@/content/photos";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getEventsSplit, getKathas, getProfile, getSeva, getStates, getVideos } from "@/lib/content";
+import { getEventsSplit, getGallery, getKathas, getProfile, getSeva, getStates, getVideos } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { EventRow, KathaCard } from "@/components/Cards";
@@ -22,8 +21,8 @@ export async function generateMetadata() {
 export default async function Home() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const [p, kathas, { upcoming }, states, seva, videos] = await Promise.all([
-    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(),
+  const [p, kathas, { upcoming }, states, seva, videos, gallery] = await Promise.all([
+    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(), getGallery(),
   ]);
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (slug: string) => t(states.find((s) => s.slug === slug)?.name ?? { hi: slug }, locale);

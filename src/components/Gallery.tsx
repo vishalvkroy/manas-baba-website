@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { t, type Locale } from "@/i18n/config";
-import { gallery, type Photo } from "@/content/photos";
+import type { Photo } from "@/content/photos";
 
 /**
  * Masonry via CSS columns: no JS, no layout library, and each photo keeps its own shape.
  * Every tile links to the full image, so tapping works with JS off and on any phone.
  */
-export function Gallery({ locale, items = gallery }: { locale: Locale; items?: Photo[] }) {
+export function Gallery({ locale, items }: { locale: Locale; items: Photo[] }) {
   return (
     <ul className="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>li]:mb-3">
       {items.map((ph, i) => (
