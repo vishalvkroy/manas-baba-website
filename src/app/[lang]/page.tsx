@@ -10,6 +10,7 @@ import { Section } from "@/components/Section";
 import { EventRow, KathaCard } from "@/components/Cards";
 import { Eyebrow, Lotus, Mandala } from "@/components/Ornament";
 import { Hero } from "@/components/Hero";
+import { FeaturedEvent } from "@/components/FeaturedEvent";
 import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateMetadata() {
@@ -26,12 +27,15 @@ export default async function Home() {
   ]);
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (slug: string) => t(states.find((s) => s.slug === slug)?.name ?? { hi: slug }, locale);
+  const featured = upcoming.find((e) => e.featured);
 
   return (
     <>
       <Hero locale={locale} profile={p} next={upcoming[0]} katha={kathas.find((k) => k.slug === upcoming[0]?.katha)} stateName={upcoming[0] && stateName(upcoming[0].state)}
         ribbon={[...kathas, ...seva].map((x) => t(x.name, locale))}
       />
+
+      {featured && <FeaturedEvent e={featured} locale={locale} stateName={stateName(featured.state)} />}
 
       <Section id="upcoming" eyebrow={locale === "hi" ? "कथा यात्रा" : "Katha yatra"} title={dict.home.upcoming}>
         {upcoming.length ? (
