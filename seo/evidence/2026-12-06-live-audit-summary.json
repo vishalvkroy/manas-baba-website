@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-06T15:37:28Z",
+ "production": {
+  "manasjimaharaj.com": {
+   "dns": [
+    "15.197.148.33",
+    "3.33.130.190"
+   ],
+   "status": null,
+   "final": "https://manasjimaharaj.com/",
+   "server": null,
+   "title": null,
+   "err": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+  },
+  "www.manasjimaharaj.com": {
+   "dns": [
+    "15.197.148.33",
+    "3.33.130.190"
+   ],
+   "status": null,
+   "final": "https://www.manasjimaharaj.com/",
+   "server": null,
+   "title": null,
+   "err": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+  }
+ },
+ "robots": {
+  "status": 200,
+  "body": "User-Agent: *\nDisallow: /\n\n"
+ },
+ "sitemap": {
+  "status": 200,
+  "urls": 27,
+  "alternates": 54,
+  "sample": [
+   "https://manas-baba-preview.netlify.app/",
+   "https://manas-baba-preview.netlify.app/about",
+   "https://manas-baba-preview.netlify.app/katha",
+   "https://manas-baba-preview.netlify.app/events",
+   "https://manas-baba-preview.netlify.app/gau-abhiyan"
+  ],
+  "hosts": [
+   "manas-baba-preview.netlify.app"
+  ]
+ },
+ "internal_links": {
+  "unique": 78,
+  "non_200": {
+   "/en/hi/about": 404,
+   "/en/hi/contact": 404,
+   "/en/hi/events": 404,
+   "/en/hi/events/2026-12-aurangabad-gau-samman-bhagwat-katha": 404,
+   "/en/hi/events/state/bihar": 404,
+   "/en/hi/events/state/chhattisgarh": 404,
+   "/en/hi/events/state/delhi": 404,
+   "/en/hi/events/state/gujarat": 404,
+   "/en/hi/events/state/haryana": 404,
+   "/en/hi/events/state/jharkhand": 404,
+   "/en/hi/events/state/madhya-pradesh": 404,
+   "/en/hi/events/state/punjab": 404,
+   "/en/hi/events/state/rajasthan": 404,
+   "/en/hi/events/state/uttar-pradesh": 404,
+   "/en/hi/events/state/uttarakhand": 404,
+   "/en/hi/events/state/west-bengal": 404,
+   "/en/hi/gau-abhiyan": 404,
+   "/en/hi/katha": 404,
+   "/en/hi/katha/pravachan-satsang": 404,
+   "/en/hi/katha/shiv-mahapuran-katha": 404,
+   "/en/hi/katha/shri-ram-katha": 404,
+   "/en/hi/katha/shrimad-bhagwat-katha": 404,
+   "/en/hi/media": 404,
+   "/en/hi/seva": 404
+  }
+ },
+ "orphans_in_sitemap": [],
+ "redirects": {
+  "http://manas-baba-preview.netlify.app/": {
+   "status": 301,
+   "location": "https://manas-baba-preview.netlify.app/"
+  },
+  "/hi": {
+   "status": 308,
+   "location": "/"
+  },
+  "/hi/events": {
+   "status": 308,
+   "location": "/events"
+  },
+  "/en/": {
+   "status": 308,
+   "location": "/en"
+  },
+  "/events/": {
+   "status": 200,
+   "location": null
+  },
+  "/this-page-does-not-exist": {
+   "status": 404,
+   "location": null
+  },
+  "/en/this-does-not-exist": {
+   "status": 404,
+   "location": null
+  },
+  "/events/no-such-event": {
+   "status": 500,
+   "location": null
+  },
+  "/?utm_source=x": {
+   "status": 200,
+   "location": null
+  }
+ },
+ "headers_en": {
+  "Cache-Control": "public,max-age=0,must-revalidate",
+  "Cache-Status": "\"Netlify Durable\"; hit; ttl=82, \"Next.js\"; hit, \"Netlify Edge\"; fwd=miss; fwd-status=200; stored",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cd",
+  "Netlify-Vary": "query=__nextDataReq|_rsc, header=x-nextjs-data|x-next-debug-logging|next-router-prefetch|next-router-segment-prefetch|next-router-state-tree|next-url|rsc|accept",
+  "Server": "Netlify",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+  "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "bot_access": {
+  "Googlebot": 200,
+  "OAI-SearchBot": 200,
+  "PerplexityBot": 200,
+  "Claude-SearchBot": 200,
+  "bingbot": 200
+ },
+ "pagespeed": {
+  "/ mobile": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/ desktop": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en mobile": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en desktop": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en/events mobile": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en/events desktop": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en/contact mobile": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of",
+  "/en/contact desktop": "unavailable (HTTP 429) {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of"
+ }
+}
