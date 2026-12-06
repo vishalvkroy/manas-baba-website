@@ -5,7 +5,7 @@ import type { Video } from "@/content/types";
  * Accepts any channel link (…/channel/UC…, …/@handle, …/c/name); handles are resolved once
  * from the channel page. Returns null on any failure so the caller can fall back.
  */
-const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(8000), headers: { "accept-language": "en" } });
+const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 900 }, headers: { "accept-language": "en" } });
 
 async function channelId(link: string): Promise<string | null> {
   const direct = link.match(/\/channel\/(UC[\w-]{22})/)?.[1];

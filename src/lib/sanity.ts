@@ -15,7 +15,7 @@ const ENDPOINT = `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVers
 async function query<T>(groq: string): Promise<T | null> {
   try {
     const url = `${ENDPOINT}?query=${encodeURIComponent(groq)}&perspective=published`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 300 } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return ((await res.json()) as { result: T }).result;
   } catch (err) {

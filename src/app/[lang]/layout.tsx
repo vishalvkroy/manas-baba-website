@@ -20,6 +20,9 @@ const deva = Mukta({ subsets: ["devanagari"], weight: ["400", "600"], variable: 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", variable: "--font-display-deva", display: "swap" });
 
+/** Pages rebuild in the background at most every five minutes, picking up Studio edits. */
+export const revalidate = 300;
+
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
 export const viewport: Viewport = { themeColor: "#542b2a", width: "device-width", initialScale: 1 };

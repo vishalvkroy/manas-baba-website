@@ -43,3 +43,8 @@ next-env.d.ts
 
 # netlify
 .netlify
+
+# Cloudflare build
+.open-next
+.wrangler
+.dev.vars

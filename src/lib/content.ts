@@ -5,7 +5,6 @@
  * Sanity reads are cached and refreshed every 5 minutes, so Studio edits (and banner schedules)
  * go live by themselves within about 5 minutes.
  */
-import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
 import { archive, kathaNames, type PastKatha } from "@/content/archive";
@@ -14,7 +13,6 @@ import type { KathaEvent, Message, Promo, PromoPlace, Teaching } from "@/content
 import { channelVideos } from "./youtube";
 import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityTeachings, sanityVideos } from "./sanity";
 
-const CMS = { stale: 60, revalidate: 300, expire: 86400 };
 
 const byStart = (a: KathaEvent, b: KathaEvent) => a.start.localeCompare(b.start);
 
@@ -26,9 +24,6 @@ const inWindow = (now: number, from?: string, until?: string) =>
   (!from || Date.parse(from) <= now) && (!until || Date.parse(until) > now);
 
 export async function getProfile() {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("settings");
   return { ...profile, ...(await sanitySettings()) };
 }
 export const getKathas = async () => kathas;
@@ -37,9 +32,6 @@ export const getStates = async () => states;
 export const getState = async (slug: string) => states.find((s) => s.slug === slug);
 export const getSeva = async (group?: "gau" | "seva") => (group ? seva.filter((s) => s.group === group) : seva);
 export async function getVideos() {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("videos", "settings");
   // Videos picked in the Studio come first, then the channel's latest uploads, without repeats.
   const [picked, { social }] = await Promise.all([sanityVideos(), getProfile()]);
   const feed = social.youtube ? await channelVideos(social.youtube) : null;
@@ -49,9 +41,6 @@ export async function getVideos() {
 }
 
 export async function getGallery() {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("photos");
   return (await sanityGallery()) ?? localGallery;
 }
 
@@ -71,9 +60,6 @@ const fromArchive = (a: PastKatha): KathaEvent => {
 };
 
 export async function getAllEvents(): Promise<KathaEvent[]> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("events");
   const calendar = (await sanityEvents()) ?? localEvents;
   const known = new Set(calendar.map((e) => e.slug));
   return [...calendar, ...archive.filter((a) => !known.has(a.slug)).map(fromArchive)];
@@ -83,9 +69,6 @@ export const getEvent = async (slug: string) => (await getAllEvents()).find((e) 
 
 /** Upcoming and past events, recomputed at most every hour. */
 export async function getEventsSplit(state?: string) {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("events");
   const today = todayIST();
   const events = await getAllEvents();
   const list = state ? events.filter((e) => e.state === state) : events;
@@ -100,9 +83,6 @@ export async function getEventsSplit(state?: string) {
  * stops after the event's last day, and one whose event was unpublished is skipped.
  */
 export async function getPromos(place: PromoPlace): Promise<Promo[]> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("promos", "events");
   const [promos, events] = await Promise.all([sanityPromos(), getAllEvents()]);
   const now = Date.now();
   const today = todayIST();
@@ -117,9 +97,6 @@ export async function getPromos(place: PromoPlace): Promise<Promo[]> {
  * else the first upcoming event ticked "Feature on home page" whose feature window is open.
  */
 export async function getSpotlight(place: "home" | "events"): Promise<{ promo?: Promo; event?: KathaEvent } | null> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("promos", "events");
   const [[promo], { upcoming }] = await Promise.all([getPromos(place), getEventsSplit()]);
   if (promo) return { promo, event: promo.eventSlug ? upcoming.find((e) => e.slug === promo.eventSlug) : undefined };
   const now = Date.now();
@@ -135,9 +112,6 @@ const SESSION_HOURS = 4;
  * of its first session time (IST). Rechecked with the rest of the content every few minutes.
  */
 export async function getLiveEvent(): Promise<KathaEvent | null> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 120, expire: 3600 });
-  cacheTag("events");
   const { upcoming } = await getEventsSplit();
   const now = Date.now();
   const today = todayIST();
@@ -150,33 +124,22 @@ export async function getLiveEvent(): Promise<KathaEvent | null> {
 
 /** All published messages from Maharaj ji, newest first. */
 export async function getMessages(): Promise<Message[]> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("messages");
   return (await sanityMessages()) ?? [];
 }
 
 /** The newest message marked for the home page whose "until" time has not passed. */
 export async function getHomeMessage(): Promise<Message | null> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("messages");
   const now = Date.now();
   return (await getMessages()).find((m) => m.pinHome && inWindow(now, undefined, m.showUntil)) ?? null;
 }
 
 /** Today's IST date for render-time status labels, cached so prerendering stays deterministic. */
 export async function getToday(): Promise<string> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
   return todayIST();
 }
 
 /** Teachings from the Studio, newest first. None are built in: nothing is published until the office writes it. */
 export async function getTeachings(): Promise<Teaching[]> {
-  "use cache";
-  cacheLife(CMS);
-  cacheTag("teachings");
   return (await sanityTeachings()) ?? [];
 }
 export const getTeaching = async (slug: string) => (await getTeachings()).find((x) => x.slug === slug);

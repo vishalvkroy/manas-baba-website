@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "manas-ji-maharaj",
+	"compatibility_date": "2026-11-20",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+	"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "manas-ji-maharaj" }],
+	// Free tiers: R2 10 GB for the page cache, Images 5,000 unique transformations a month.
+	"r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "manas-ji-maharaj-cache" }],
+	"images": { "binding": "IMAGES" }
+}
