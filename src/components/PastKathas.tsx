@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { kathaNames, type PastKatha } from "@/content/archive";
 import { states } from "@/content/data";
+import { dateRange } from "@/lib/format";
 import { VideoFacade } from "./VideoFacade";
 
 const copy = {
@@ -26,8 +27,8 @@ export function PastKathas({ items, locale, districtLinks = [] }: { items: PastK
         return (
           <li key={a.slug} id={a.slug} className="scroll-mt-24 rounded-2xl border border-line bg-card p-4">
             <VideoFacade id={a.videos[0]} title={title} soon="" />
-            <h3 className="mt-4 font-display text-2xl text-accent">{title}</h3>
-            <p className="text-ink-soft">{state && t(state.name, locale)}{a.year && ` · ${a.year}`}</p>
+            <h3 className="mt-4 font-display text-2xl text-accent"><Link href={localePath(locale, `/events/${a.slug}`)} className="hover:text-brand">{title}</Link></h3>
+            <p className="text-ink-soft"><time dateTime={a.start}>{dateRange(a.start, a.end, locale)}</time>{state && ` · ${t(state.name, locale)}`}</p>
             {a.videos.length > 1 && (
               <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
                 <span className="text-ink-soft">{c.watch}:</span>

@@ -8,7 +8,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
-import { archive, type PastKatha } from "@/content/archive";
+import { archive, kathaNames, type PastKatha } from "@/content/archive";
 import type { L10n } from "@/i18n/config";
 import type { KathaEvent, Message, Promo, PromoPlace, Teaching } from "@/content/types";
 import { channelVideos } from "./youtube";
@@ -55,11 +55,28 @@ export async function getGallery() {
   return (await sanityGallery()) ?? localGallery;
 }
 
+/** A past katha from the YouTube archive as a calendar event, so it gets its own page and Event data. */
+const fromArchive = (a: PastKatha): KathaEvent => {
+  const name = kathaNames[a.katha];
+  return {
+    slug: a.slug, katha: a.katha, state: a.state, start: a.start, end: a.end, startTime: a.startTime, recordings: a.videos,
+    // "Shrimad Bhagwat Katha, Amroli Basti, Singrauli": the district is what people search for.
+    title: {
+      hi: [name.hi, a.place.hi, a.district && a.district.name.hi !== a.place.hi ? a.district.name.hi : ""].filter(Boolean).join(", "),
+      en: [name.en, a.place.en, a.district && a.district.name.en !== a.place.en ? a.district.name.en : ""].filter(Boolean).join(", "),
+    },
+    city: a.district?.name ?? a.place, venue: a.place,
+    time: { hi: `प्रतिदिन लगभग ${a.startTime} बजे से (लाइव प्रसारण के अनुसार)`, en: `Daily from about ${a.startTime} (as streamed live)` },
+  };
+};
+
 export async function getAllEvents(): Promise<KathaEvent[]> {
   "use cache";
   cacheLife(CMS);
   cacheTag("events");
-  return (await sanityEvents()) ?? localEvents;
+  const calendar = (await sanityEvents()) ?? localEvents;
+  const known = new Set(calendar.map((e) => e.slug));
+  return [...calendar, ...archive.filter((a) => !known.has(a.slug)).map(fromArchive)];
 }
 
 export const getEvent = async (slug: string) => (await getAllEvents()).find((e) => e.slug === slug);

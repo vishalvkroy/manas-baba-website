@@ -58,7 +58,10 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
   const [k, s, p, allMessages, gallery, videos] = await Promise.all([getKatha(e.katha), getState(e.state), getProfile(), getMessages(), getGallery(), getVideos()]);
   const messages = allMessages.filter((m) => m.eventSlug === e.slug);
   const eventPhotos = gallery.filter((ph) => ph.eventSlug === e.slug);
-  const recordings = videos.filter((v) => v.eventSlug === e.slug);
+  const recordings = [
+    ...(e.recordings ?? []).map((id, i) => ({ youtubeId: id, title: { hi: `${t(e.title, "hi")} · भाग ${i + 1}`, en: `${t(e.title, "en")} · Part ${i + 1}` } })),
+    ...videos.filter((v) => v.eventSlug === e.slug && !e.recordings?.includes(v.youtubeId)),
+  ];
   const lx = locale === "hi"
     ? { photos: "आयोजन की झलकियाँ", recordings: "कथा की रिकॉर्डिंग", travel: "यात्रा एवं ठहराव", live: "लाइव प्रसारण", liveText: "कथा का सीधा प्रसारण यहाँ देखें।" }
     : { photos: "Photos from this katha", recordings: "Recordings", travel: "Travel and stay", live: "Live stream", liveText: "Watch the katha live online." };
@@ -120,7 +123,7 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href={calUrl} rel="noopener" className={`${cta} btn-primary`}><Icon name="plus" />{d.addCalendar}</a>
+              {!e.recordings && <a href={calUrl} rel="noopener" className={`${cta} btn-primary`}><Icon name="plus" />{d.addCalendar}</a>}
               <a href={mapUrl} rel="noopener" className={`${cta} border-[1.5px] border-gold/70 text-paper hover:bg-white/10`}><Icon name="route" />{d.directions}</a>
               {e.liveUrl && <a href={e.liveUrl} rel="noopener" className={`${cta} btn-primary`}>{dict.cta.watch}</a>}
             </div>

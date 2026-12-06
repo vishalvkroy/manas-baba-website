@@ -17,6 +17,8 @@ const fixed = {
   state: new Set(states.map((s) => s.slug)),
 };
 
+const archiveSlugs = new Set(archive.map((a) => a.slug));
+
 let eventCache: { at: number; slugs: Set<string> } | null = null;
 async function eventSlugs(): Promise<Set<string> | null> {
   if (eventCache && Date.now() - eventCache.at < 300_000) return eventCache.slugs;
@@ -26,7 +28,7 @@ async function eventSlugs(): Promise<Set<string> | null> {
     if (!res.ok) return null;
     const list = ((await res.json()) as { result: string[] }).result;
     // Same rule as the site: Sanity events when there are any, otherwise the built-in ones.
-    eventCache = { at: Date.now(), slugs: new Set(list.length ? list : events.map((e) => e.slug)) };
+    eventCache = { at: Date.now(), slugs: new Set([...(list.length ? list : events.map((e) => e.slug)), ...archive.map((a) => a.slug)]) };
     return eventCache.slugs;
   } catch {
     return null; // Unknown: let the page decide rather than 404 a real event.
@@ -42,6 +44,6 @@ export async function exists(path: string): Promise<boolean> {
     if (seg.length === 3) return fixed.state.has(seg[2]);
     if (seg.length === 4) return districts.has(`${seg[2]}/${seg[3]}`);
   }
-  if (seg[0] === "events" && seg.length === 2) return (await eventSlugs())?.has(seg[1]) ?? true;
+  if (seg[0] === "events" && seg.length === 2) return archiveSlugs.has(seg[1]) || ((await eventSlugs())?.has(seg[1]) ?? true);
   return true;
 }

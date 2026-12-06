@@ -55,6 +55,8 @@ export type KathaEvent = {
   travel?: L10n;
   /** First session of the day, IST "HH:MM", for calendar and search data. */
   startTime?: string;
+  /** YouTube ids of the day-wise live streams, day 1 first (past kathas from the channel archive). */
+  recordings?: string[];
 };
 
 /** A banner or ad scheduled from the Studio ("Banner / ad"). */
