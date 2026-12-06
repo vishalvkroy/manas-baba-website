@@ -1,4 +1,4 @@
-# One-off read-only SEO audit of the live site.
+# One-off read-only keyword data collection (autocomplete + trends).
 name: Smoke test live site
 on:
   push:
@@ -6,17 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
+  keywords:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/seo_audit.py
-      - uses: actions/upload-artifact@v4
-        with: { name: seo-audit, path: seo-audit.json, retention-days: 30 }
-      - name: Lighthouse (mobile, lab data)
-        run: |
-          for p in / /en /en/events /en/contact /en/media; do
-            npx --yes lighthouse@12.6.1 "https://manas-baba-preview.netlify.app$p" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lh.json >/dev/null 2>&1 || { echo "LH $p failed"; continue; }
-            node -e 'const j=require("./lh.json"),a=j.audits,c=j.categories;console.log("LH",process.argv[1],JSON.stringify({perf:Math.round(c.performance.score*100),a11y:Math.round(c.accessibility.score*100),bp:Math.round(c["best-practices"].score*100),seo:Math.round(c.seo.score*100),LCP:a["largest-contentful-paint"].displayValue,CLS:a["cumulative-layout-shift"].displayValue,TBT:a["total-blocking-time"].displayValue,FCP:a["first-contentful-paint"].displayValue,TTFB:a["server-response-time"].displayValue,seoFails:Object.values(c.seo.auditRefs).map(r=>a[r.id]).filter(x=>x.score===0).map(x=>x.id),a11yFails:Object.values(c.accessibility.auditRefs).map(r=>a[r.id]).filter(x=>x.score===0).map(x=>x.id)}))' "$p"
-          done
+      - run: pip install -q pytrends==4.9.2 "urllib3<2" pandas
+      - run: python3 .github/scripts/kw_suggest.py
