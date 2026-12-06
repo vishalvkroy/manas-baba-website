@@ -12,8 +12,8 @@ jobs:
     steps:
       - run: |
           B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          for u in / /en /about /en/about /media /en/events /events /katha/shri-ram-katha /seva /contact /events/2027-01-jaipur-ram-katha /events/2026-12-aurangabad-gau-samman-bhagwat-katha; do
-            curl -s -o p.html -w "%{http_code} %{time_total}s $u " "$B$u"
-            echo "samples=$(grep -oiE '\[sample\]|\(sample\)|नमूना|Sample (ground|pandal|venue)|prototype' p.html | wc -l) yt=$(grep -o 'i.ytimg.com/vi/[^/]*' p.html | sort -u | wc -l) jaipur=$(grep -c 'jaipur-ram-katha' p.html)"
+          for u in / /en /katha-aayojan /events /media /admin /admin/login /admin/export /robots.txt; do
+            printf "%s %s\n" "$(curl -s -o p.html -w '%{http_code}' -H 'Cookie: _ga=GA1.1.1; theme=dark' "$B$u")" "$u (with cookie) $(grep -o 'ADMIN_PASSWORD\|लॉग इन करें' p.html | head -1)"
           done
-          curl -s $B/media | grep -o 'i.ytimg.com/vi/[^/]*' | sort -u | head -5
+          curl -s -o /dev/null -w "%{http_code} %{redirect_url} /admin no cookie\n" $B/admin
+          curl -s $B/robots.txt
