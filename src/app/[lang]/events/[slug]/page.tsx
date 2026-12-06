@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getAllEvents, getEvent, getKatha, getProfile, getState } from "@/lib/content";
+import { getAllEvents, getEvent, getKatha, getMessages, getProfile, getState } from "@/lib/content";
 import { clock, dateRange, daysBetween, prettyPhone, weekday } from "@/lib/format";
 import { photos } from "@/content/photos";
 import { abs, pageMetadata } from "@/lib/seo";
@@ -13,6 +13,7 @@ import { Divider, Eyebrow, Mandala } from "@/components/Ornament";
 import { EventCountdown } from "@/components/EventCountdown";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { MessageBlock } from "@/components/MessageBlock";
 
 export async function generateStaticParams() {
   return (await getAllEvents()).map((e) => ({ slug: e.slug }));
@@ -53,7 +54,8 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
   if (!e) notFound();
   const dict = getDictionary(locale);
   const d = dict.events;
-  const [k, s, p] = await Promise.all([getKatha(e.katha), getState(e.state), getProfile()]);
+  const [k, s, p, allMessages] = await Promise.all([getKatha(e.katha), getState(e.state), getProfile(), getMessages()]);
+  const messages = allMessages.filter((m) => m.eventSlug === e.slug);
   const stateName = s ? t(s.name, locale) : e.state;
   const title = t(e.title, locale);
   const where = `${t(e.venue, locale)}, ${t(e.city, locale)}`;
@@ -134,6 +136,8 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-16">
+          {messages.map((m) => <MessageBlock key={m.id} m={m} locale={locale} eventLink={false} />)}
+
           {/* Schedule */}
           {days.length > 0 && (
             <section aria-labelledby="schedule-h">

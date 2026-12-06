@@ -72,6 +72,21 @@ export type Promo = {
   priority: number;
 };
 
+/** A video or written message from Maharaj ji, published from the Studio ("Message / update"). */
+export type Message = {
+  id: string;
+  title: L10n;
+  text?: L10n;
+  /** Self-hosted video (Sanity CDN) or a YouTube video; at most one is used. */
+  videoUrl?: string;
+  youtubeId?: string;
+  cover?: StaticImageData;
+  eventSlug?: string;
+  date: string;
+  pinHome: boolean;
+  showUntil?: string;
+};
+
 export type Seva = { slug: string; group: "gau" | "seva"; name: L10n; summary: L10n; points: L10n[] };
 
 export type Video = { youtubeId: string; title: L10n; katha?: Katha["slug"] };

@@ -64,6 +64,7 @@ Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/conten
 - Without a live home banner, the home page spotlights the next event ticked *Feature on home page* (optionally limited by *Feature from* / *Feature until*).
 - **Booking enquiries** from the site appear under *Katha booking enquiry* with a status (new, called, confirmed, declined) and office notes. They are also kept in Neon as a permanent record. Their ids start with `enquiries.`, which keeps them private even though the dataset is publicly readable.
 - **Videos**: set the YouTube channel link in *Contact and donation details* and the latest uploads appear by themselves (public RSS feed, no API key). Videos added by hand come first.
+- **Messages / संदेश**: upload a phone video (or paste a YouTube link) with a heading and a few lines. The newest one marked *Show on home page* appears on the home page; all appear on the media page, and on the linked event's page. Short clips are served from Sanity's CDN; long videos belong on YouTube.
 - **Live now**: give an event a *Live stream link* and a red bar shows across the site on each katha day, from the first session time for 4 hours.
 - **Donations**: set the UPI ID (and the account name) and a scan-to-pay QR with amount buttons appears on the seva, gau abhiyan and contact pages. Phones get a button that opens the UPI app with the amount filled in.
 - Hindi fields are required; English falls back to Hindi when left empty.

@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { L10n } from "@/i18n/config";
-import type { KathaEvent, Profile, Promo, PromoPlace, Video } from "@/content/types";
+import type { KathaEvent, Message, Profile, Promo, PromoPlace, Video } from "@/content/types";
 import type { Photo } from "@/content/photos";
 
 /**
@@ -128,5 +128,23 @@ export async function sanityPromos(): Promise<Promo[] | null> {
     id: r._id, title: l(r.titleHi, r.titleEn), text: opt(r.textHi, r.textEn), image: img(r.image),
     eventSlug: r.eventSlug, link: r.link, placement: r.placement ?? [],
     showFrom: r.showFrom, showUntil: r.showUntil, priority: r.priority ?? 0,
+  })) ?? null;
+}
+
+type RawMessage = {
+  _id: string; titleHi: string; titleEn?: string; textHi?: string; textEn?: string; videoUrl?: string;
+  youtubeUrl?: string; cover: RawImage; eventSlug?: string; date: string; pinHome?: boolean; showUntil?: string;
+};
+
+/** Messages newest first; a message needs a video, a YouTube link or some text to be shown. */
+export async function sanityMessages(): Promise<Message[] | null> {
+  const rows = await query<RawMessage[]>(`*[_type == "message" && defined(date) && (defined(video.asset) || defined(youtubeUrl) || defined(textHi))] | order(date desc) {
+    _id, titleHi, titleEn, textHi, textEn, "videoUrl": video.asset->url, youtubeUrl, "cover": cover{${IMG}},
+    "eventSlug": event->slug.current, date, pinHome, showUntil
+  }`);
+  return rows?.map((r) => ({
+    id: r._id, title: l(r.titleHi, r.titleEn), text: opt(r.textHi, r.textEn), videoUrl: r.videoUrl,
+    youtubeId: r.videoUrl || !r.youtubeUrl ? undefined : youtubeId(r.youtubeUrl) || undefined,
+    cover: img(r.cover), eventSlug: r.eventSlug, date: r.date, pinHome: r.pinHome !== false, showUntil: r.showUntil,
   })) ?? null;
 }

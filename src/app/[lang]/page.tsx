@@ -3,13 +3,14 @@ import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getEventsSplit, getGallery, getKathas, getProfile, getSeva, getSpotlight, getStates, getVideos } from "@/lib/content";
+import { getEventsSplit, getGallery, getKathas, getProfile, getHomeMessage, getSeva, getSpotlight, getStates, getVideos } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { EventRow, KathaCard } from "@/components/Cards";
 import { Eyebrow, Lotus, Mandala } from "@/components/Ornament";
 import { Hero } from "@/components/Hero";
 import { Spotlight } from "@/components/Promo";
+import { MessageBlock } from "@/components/MessageBlock";
 import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateMetadata() {
@@ -21,8 +22,8 @@ export async function generateMetadata() {
 export default async function Home() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const [p, kathas, { upcoming }, states, seva, videos, gallery, spot] = await Promise.all([
-    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(), getGallery(), getSpotlight("home"),
+  const [p, kathas, { upcoming }, states, seva, videos, gallery, spot, message] = await Promise.all([
+    getProfile(), getKathas(), getEventsSplit(), getStates(), getSeva("gau"), getVideos(), getGallery(), getSpotlight("home"), getHomeMessage(),
   ]);
   const kathaName = (slug: string) => { const k = kathas.find((x) => x.slug === slug); return k ? t(k.name, locale) : undefined; };
   const stateName = (slug: string) => t(states.find((s) => s.slug === slug)?.name ?? { hi: slug }, locale);
@@ -34,6 +35,12 @@ export default async function Home() {
       />
 
       {spot && <Spotlight spot={spot} locale={locale} stateName={stateName} />}
+
+      {message && (
+        <section className="grain relative isolate overflow-hidden bg-paper-2">
+          <div className="px-4 py-16 sm:py-20"><MessageBlock m={message} locale={locale} /></div>
+        </section>
+      )}
 
       <Section id="upcoming" eyebrow={locale === "hi" ? "कथा यात्रा" : "Katha yatra"} title={dict.home.upcoming}>
         {upcoming.length ? (

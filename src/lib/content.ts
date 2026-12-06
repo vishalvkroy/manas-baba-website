@@ -8,9 +8,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
-import type { KathaEvent, Promo, PromoPlace } from "@/content/types";
+import type { KathaEvent, Message, Promo, PromoPlace } from "@/content/types";
 import { channelVideos } from "./youtube";
-import { sanityEvents, sanityGallery, sanityPromos, sanitySettings, sanityVideos } from "./sanity";
+import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityVideos } from "./sanity";
 
 const CMS = { stale: 60, revalidate: 300, expire: 86400 };
 
@@ -127,4 +127,21 @@ export async function getLiveEvent(): Promise<KathaEvent | null> {
     const from = Date.parse(`${today}T${e.startTime ?? "13:00"}:00+05:30`);
     return now >= from && now < from + SESSION_HOURS * 36e5;
   }) ?? null;
+}
+
+/** All published messages from Maharaj ji, newest first. */
+export async function getMessages(): Promise<Message[]> {
+  "use cache";
+  cacheLife(CMS);
+  cacheTag("messages");
+  return (await sanityMessages()) ?? [];
+}
+
+/** The newest message marked for the home page whose "until" time has not passed. */
+export async function getHomeMessage(): Promise<Message | null> {
+  "use cache";
+  cacheLife(CMS);
+  cacheTag("messages");
+  const now = Date.now();
+  return (await getMessages()).find((m) => m.pinHome && inWindow(now, undefined, m.showUntil)) ?? null;
 }

@@ -184,3 +184,23 @@
   ],
   orderings: [{ title: 'Newest first', name: 'receivedDesc', by: [{ field: 'receivedAt', direction: 'desc' }] }],
 }
+
+{
+  name: 'message',
+  title: 'Message / update — संदेश',
+  type: 'document',
+  fields: [
+    { name: 'titleHi', title: 'Heading (Hindi)', type: 'string', validation: (Rule) => Rule.required().max(120) },
+    { name: 'titleEn', title: 'Heading (English)', type: 'string', validation: (Rule) => Rule.max(120) },
+    { name: 'video', title: 'Video', type: 'file', options: { accept: 'video/mp4,video/quicktime,video/webm' }, description: 'Upload straight from the phone (MP4 or MOV, best under 2 minutes and 50 MB). For long videos use a YouTube link instead.' },
+    { name: 'youtubeUrl', title: 'Or a YouTube link', type: 'url', description: 'Used when no video is uploaded.' },
+    { name: 'cover', title: 'Cover picture (optional)', type: 'image', description: 'Shown before the video plays. Leave empty to use the first frame.' },
+    { name: 'textHi', title: 'Message text (Hindi)', type: 'text', rows: 4, description: 'A few lines of what Maharaj ji says, or the update itself if there is no video.' },
+    { name: 'textEn', title: 'Message text (English)', type: 'text', rows: 4 },
+    { name: 'event', title: 'About a katha event?', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the message also shows on its page.' },
+    { name: 'date', title: 'Date', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (Rule) => Rule.required() },
+    { name: 'pinHome', title: 'Show on home page', type: 'boolean', initialValue: true, description: 'The newest message with this on shows on the home page.' },
+    { name: 'showUntil', title: 'Show on home page until', type: 'datetime', description: 'Optional. It stays on the media page and event page after this.', hidden: ({ document }) => !document?.pinHome },
+  ],
+  orderings: [{ title: 'Newest first', name: 'dateDesc', by: [{ field: 'date', direction: 'desc' }] }],
+}
