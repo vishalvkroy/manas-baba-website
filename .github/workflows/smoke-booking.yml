@@ -1,4 +1,4 @@
-# One-off read-only keyword data collection (autocomplete + trends).
+# One-off read-only data collection: public YouTube channel snapshot.
 name: Smoke test live site
 on:
   push:
@@ -6,10 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  keywords:
+  youtube:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pytrends==4.9.2 "urllib3<2" pandas
-      - run: python3 .github/scripts/kw_suggest.py
+      - run: pip install -q yt-dlp==2025.11.12
+      - run: python3 .github/scripts/yt_channel.py
