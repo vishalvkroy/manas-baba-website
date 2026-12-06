@@ -115,6 +115,7 @@ const hi = {
   contact: { title: "संपर्क एवं बुकिंग", office: "कार्यालय", donate: "सहयोग / दान" },
   footer: {
     rights: "सर्वाधिकार सुरक्षित",
+    credit: "डिज़ाइन एवं विकास:",
     channel: "मानस भक्ति (टीवी एवं पूजा सामग्री)",
   },
   lang: { switch: "English", label: "Read in English" },
@@ -240,6 +241,7 @@ const en: Dictionary = {
   contact: { title: "Contact and booking", office: "Office", donate: "Support / donate" },
   footer: {
     rights: "All rights reserved",
+    credit: "Designed and developed by",
     channel: "Manas Bhakti (TV and pooja store)",
   },
   lang: { switch: "हिंदी", label: "हिंदी में पढ़ें" },
