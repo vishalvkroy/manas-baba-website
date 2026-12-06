@@ -43,9 +43,6 @@ jobs:
           cache: npm
       - if: steps.gate.outputs.ok == 'true'
         run: npm ci
-      - name: Create the R2 cache bucket once
-        if: steps.gate.outputs.ok == 'true'
-        run: npx wrangler r2 bucket create manas-ji-maharaj-cache || echo "bucket exists or R2 not enabled yet"
       - name: Build and deploy
         if: steps.gate.outputs.ok == 'true'
         run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy
