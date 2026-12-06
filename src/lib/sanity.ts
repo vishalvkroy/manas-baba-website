@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { L10n } from "@/i18n/config";
-import type { KathaEvent, Message, Profile, Promo, PromoPlace, Video } from "@/content/types";
+import type { KathaEvent, Message, Profile, Promo, PromoPlace, Scripture, Teaching, Video, VideoKind } from "@/content/types";
 import type { Photo } from "@/content/photos";
 
 /**
@@ -86,10 +86,13 @@ export async function sanityGallery(): Promise<Photo[] | null> {
 const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/)?.[1] ?? "";
 
 export async function sanityVideos(): Promise<Video[] | null> {
-  const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string; eventSlug?: string }[]>(
-    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha, "eventSlug": event->slug.current}`,
+  const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string; eventSlug?: string; kind?: VideoKind }[]>(
+    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha, kind, "eventSlug": event->slug.current}`,
   );
-  const list = rows?.map((v) => ({ youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha, eventSlug: v.eventSlug })).filter((v) => v.youtubeId);
+  const list = rows?.map((v) => ({
+    youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha, eventSlug: v.eventSlug,
+    kind: v.kind ?? (/\/shorts\//.test(v.youtubeUrl) ? "short" as const : undefined),
+  })).filter((v) => v.youtubeId);
   return list?.length ? list : null;
 }
 
@@ -147,4 +150,28 @@ export async function sanityMessages(): Promise<Message[] | null> {
     youtubeId: r.videoUrl || !r.youtubeUrl ? undefined : youtubeId(r.youtubeUrl) || undefined,
     cover: img(r.cover), eventSlug: r.eventSlug, date: r.date, pinHome: r.pinHome !== false, showUntil: r.showUntil,
   })) ?? null;
+}
+
+type RawTeaching = {
+  slug: string; titleHi: string; titleEn?: string; scripture: Scripture; verse?: string;
+  summaryHi: string; summaryEn?: string; bodyHi: string; bodyEn?: string; youtubeUrl?: string; publishedAt?: string;
+};
+
+/** Teachings written in the Studio, newest first. Paragraphs are separated by a blank line. */
+export async function sanityTeachings(): Promise<Teaching[] | null> {
+  const rows = await query<RawTeaching[]>(
+    `*[_type == "teaching" && defined(slug.current) && defined(bodyHi)] | order(coalesce(publishedAt, _createdAt) desc) {"slug": slug.current, titleHi, titleEn, scripture, verse, summaryHi, summaryEn, bodyHi, bodyEn, youtubeUrl, publishedAt}`,
+  );
+  if (!rows) return null;
+  const paras = (s?: string) => (s ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  return rows.map((r) => {
+    const hi = paras(r.bodyHi), en = paras(r.bodyEn);
+    return {
+      slug: r.slug, title: l(r.titleHi, r.titleEn), scripture: r.scripture ?? "life", verse: r.verse || undefined,
+      summary: l(r.summaryHi, r.summaryEn), date: r.publishedAt,
+      // English paragraphs pair with Hindi ones only when the counts match; otherwise Hindi is shown.
+      body: hi.map((p, i) => l(p, en.length === hi.length ? en[i] : undefined)),
+      youtubeId: r.youtubeUrl ? youtubeId(r.youtubeUrl) || undefined : undefined,
+    };
+  });
 }

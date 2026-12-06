@@ -24,7 +24,7 @@ const copy = {
   hi: {
     intro: "परिचय", introTitle: "कथा के माध्यम से भक्ति, संस्कार और सेवा", areas: "कथा एवं प्रवचन के विषय", readMore: "पूरा परिचय पढ़ें",
     events: "कथा यात्रा", allEvents: "सभी आयोजन",
-    teach: "आध्यात्मिक शिक्षाएँ", teachTitle: "शास्त्रों से जीवन तक", teachIntro: "भागवत, रामचरितमानस और सनातन परम्परा के प्रसंग, सरल भाषा में, हर पीढ़ी के लिए।",
+    teach: "आध्यात्मिक शिक्षाएँ", teachTitle: "शास्त्रों से जीवन तक", teachIntro: "भागवत, रामचरितमानस और सनातन परम्परा के प्रसंग, सरल भाषा में, हर पीढ़ी के लिए।", allTeach: "सभी शिक्षाएँ पढ़ें",
     media: "मीडिया", mediaTitle: "प्रवचन एवं झलकियाँ", allMedia: "सभी वीडियो एवं चित्र",
     close: "आइए, इस यात्रा से जुड़ें", closeText: "आगामी कथाएँ, शिक्षाएँ और आधिकारिक सूचनाएँ, एक ही स्थान पर।",
     closeLinks: [["/events", "आगामी आयोजन"], ["/katha", "कथा एवं प्रवचन"], ["/media", "संदेश एवं वीडियो"]] as const,
@@ -33,7 +33,7 @@ const copy = {
   en: {
     intro: "Introduction", introTitle: "Devotion, values and service through katha", areas: "Areas of discourse", readMore: "Read his full story",
     events: "Katha yatra", allEvents: "All events",
-    teach: "Spiritual teachings", teachTitle: "From scripture to everyday life", teachIntro: "Stories from the Bhagwat, the Ramcharitmanas and Sanatan tradition, told simply, for every generation.",
+    teach: "Spiritual teachings", teachTitle: "From scripture to everyday life", teachIntro: "Stories from the Bhagwat, the Ramcharitmanas and Sanatan tradition, told simply, for every generation.", allTeach: "Read all teachings",
     media: "Media", mediaTitle: "Pravachan and glimpses", allMedia: "All videos and photos",
     close: "Walk this path with us", closeText: "Upcoming kathas, teachings and official updates, all in one place.",
     closeLinks: [["/events", "Upcoming events"], ["/katha", "Katha and pravachan"], ["/media", "Messages and videos"]] as const,
@@ -113,6 +113,7 @@ export default async function Home() {
 
       {/* Teachings: an index of scriptures, numbered like the contents page of a book. */}
       <Section id="teachings" eyebrow={c.teach} title={c.teachTitle} intro={c.teachIntro}>
+        <p className="-mt-6 mb-10 text-center"><Link href={localePath(locale, "/teachings")} className="link-arrow">{c.allTeach} <span className="arr" aria-hidden>→</span></Link></p>
         <ol className="mx-auto max-w-4xl border-t border-gold/40">
           {kathas.map((k, i) => (
             <li key={k.slug} className="reveal border-b border-gold/40">

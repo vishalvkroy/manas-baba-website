@@ -91,7 +91,14 @@ export type Message = {
 
 export type Seva = { slug: string; group: "gau" | "seva"; name: L10n; summary: L10n; points: L10n[] };
 
-export type Video = { youtubeId: string; title: L10n; katha?: Katha["slug"]; eventSlug?: string };
+export type VideoKind = "katha" | "pravachan" | "bhajan" | "short";
+export type Video = { youtubeId: string; title: L10n; katha?: Katha["slug"]; eventSlug?: string; kind?: VideoKind };
+
+export type Scripture = "bhagwat" | "manas" | "gita" | "shiv" | "life";
+/** A teaching written in the Studio: a verse, its meaning, and how it applies to life. */
+export type Teaching = {
+  slug: string; title: L10n; scripture: Scripture; verse?: string; summary: L10n; body: L10n[]; youtubeId?: string; date?: string;
+};
 
 export type Profile = {
   name: L10n;

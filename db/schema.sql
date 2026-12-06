@@ -26,3 +26,6 @@ CREATE INDEX IF NOT EXISTS booking_requests_status_created_idx ON booking_reques
 -- (Role created in the Neon console/API; then:)
 GRANT INSERT ON booking_requests TO site_writer;
 REVOKE SELECT ON booking_requests FROM site_writer;
+
+-- 2026-12-06: booking form upgrade (applied).
+ALTER TABLE booking_requests ADD COLUMN IF NOT EXISTS days smallint CHECK (days BETWEEN 1 AND 30), ADD COLUMN IF NOT EXISTS stay text, ADD COLUMN IF NOT EXISTS travel text, ADD COLUMN IF NOT EXISTS consent_at timestamptz;

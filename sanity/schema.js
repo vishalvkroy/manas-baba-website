@@ -107,6 +107,7 @@
       { title: 'श्रीराम कथा', value: 'shri-ram-katha' }, { title: 'श्रीमद्भागवत कथा', value: 'shrimad-bhagwat-katha' },
       { title: 'शिव महापुराण कथा', value: 'shiv-mahapuran-katha' }, { title: 'प्रवचन एवं सत्संग', value: 'pravachan-satsang' },
     ] } },
+    { name: 'kind', title: 'Type of video', type: 'string', options: { list: [ { title: 'कथा / Katha', value: 'katha' }, { title: 'प्रवचन / Pravachan', value: 'pravachan' }, { title: 'भजन / Bhajan', value: 'bhajan' }, { title: 'छोटी क्लिप / Short clip', value: 'short' } ], layout: 'radio', direction: 'horizontal' }, description: 'Used for the category filters in the media library.' },
     { name: 'order', title: 'Position', type: 'number', description: 'Lower numbers show first.' },
     { name: 'event', title: 'Recording of which katha? (optional)', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the video shows under Recordings on the event page.' },
   ],
@@ -185,6 +186,10 @@
     { name: 'message', title: 'Message', type: 'text', readOnly: true },
     { name: 'locale', title: 'Site language', type: 'string', readOnly: true },
     { name: 'receivedAt', title: 'Received', type: 'datetime', readOnly: true },
+    { name: 'days', type: 'number', title: 'Number of days', readOnly: true },
+    { name: 'stay', type: 'string', title: 'Accommodation', readOnly: true },
+    { name: 'travel', type: 'string', title: 'Travel', readOnly: true },
+    { name: 'consentAt', type: 'datetime', title: 'Consent given', readOnly: true },
   ],
   orderings: [{ title: 'Newest first', name: 'receivedDesc', by: [{ field: 'receivedAt', direction: 'desc' }] }],
 }
@@ -207,4 +212,28 @@
     { name: 'showUntil', title: 'Show on home page until', type: 'datetime', description: 'Optional. It stays on the media page and event page after this.', hidden: ({ document }) => !document?.pinHome },
   ],
   orderings: [{ title: 'Newest first', name: 'dateDesc', by: [{ field: 'date', direction: 'desc' }] }],
+}
+
+{
+  name: 'teaching',
+  title: 'Teaching / शिक्षा',
+  type: 'document',
+  fields: [
+    { name: 'titleHi', title: 'Title (Hindi)', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'titleEn', title: 'Title (English)', type: 'string' },
+    { name: 'slug', title: 'Web address', type: 'slug', options: { source: 'titleEn', maxLength: 80 }, description: 'Click Generate after writing the English title.', validation: (Rule) => Rule.required() },
+    { name: 'scripture', title: 'From which scripture?', type: 'string', options: { list: [
+      { title: 'श्रीमद्भागवत / Bhagwat', value: 'bhagwat' }, { title: 'श्रीरामचरितमानस / Ramcharitmanas', value: 'manas' },
+      { title: 'श्रीमद्भगवद्गीता / Bhagavad Gita', value: 'gita' }, { title: 'शिव महापुराण / Shiv Mahapuran', value: 'shiv' },
+      { title: 'जीवन एवं संस्कार / Life and values', value: 'life' },
+    ], layout: 'radio' }, validation: (Rule) => Rule.required() },
+    { name: 'verse', title: 'Verse or chaupai (optional)', type: 'text', rows: 3, description: 'The original line in Sanskrit or Awadhi, exactly as in the scripture.' },
+    { name: 'summaryHi', title: 'One-line summary (Hindi)', type: 'string', validation: (Rule) => Rule.required().max(160) },
+    { name: 'summaryEn', title: 'One-line summary (English)', type: 'string' },
+    { name: 'bodyHi', title: 'Teaching (Hindi)', type: 'text', rows: 12, description: 'Leave an empty line between paragraphs.', validation: (Rule) => Rule.required() },
+    { name: 'bodyEn', title: 'Teaching (English)', type: 'text', rows: 12 },
+    { name: 'youtubeUrl', title: 'Video of this pravachan (optional)', type: 'url' },
+    { name: 'publishedAt', title: 'Date', type: 'date', initialValue: '2026-12-06' },
+  ],
+  orderings: [{ title: 'Newest first', name: 'dateDesc', by: [{ field: 'publishedAt', direction: 'desc' }] }],
 }

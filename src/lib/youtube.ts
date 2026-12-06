@@ -29,7 +29,9 @@ export async function channelVideos(link: string): Promise<Video[] | null> {
     const list = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(([, e]) => {
       const youtubeId = e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
       const title = e.match(/<title>([\s\S]*?)<\/title>/)?.[1];
-      return youtubeId && title ? [{ youtubeId, title: { hi: decode(title) } }] : [];
+      // The feed links Shorts as /shorts/ID, so those can be filtered as short clips.
+      const kind = /href="[^"]*\/shorts\//.test(e) ? ("short" as const) : undefined;
+      return youtubeId && title ? [{ youtubeId, title: { hi: decode(title) }, kind }] : [];
     });
     return list.length ? list : null;
   } catch (err) {

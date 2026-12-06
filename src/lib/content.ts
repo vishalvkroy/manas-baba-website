@@ -8,9 +8,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
-import type { KathaEvent, Message, Promo, PromoPlace } from "@/content/types";
+import type { KathaEvent, Message, Promo, PromoPlace, Teaching } from "@/content/types";
 import { channelVideos } from "./youtube";
-import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityVideos } from "./sanity";
+import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityTeachings, sanityVideos } from "./sanity";
 
 const CMS = { stale: 60, revalidate: 300, expire: 86400 };
 
@@ -152,3 +152,12 @@ export async function getToday(): Promise<string> {
   cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
   return todayIST();
 }
+
+/** Teachings from the Studio, newest first. None are built in: nothing is published until the office writes it. */
+export async function getTeachings(): Promise<Teaching[]> {
+  "use cache";
+  cacheLife(CMS);
+  cacheTag("teachings");
+  return (await sanityTeachings()) ?? [];
+}
+export const getTeaching = async (slug: string) => (await getTeachings()).find((x) => x.slug === slug);
