@@ -11,8 +11,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - run: |
-          B=https://manas-baba-preview.netlify.app
-          for u in /events/2026-04-amroli-singrauli-bhagwat-katha /en/events/2025-06-maner-patna-ram-katha /events/2022-12-hanuman-mandir-patna-ram-katha /events/state/bihar/patna /events /events/2099-01-nope /events/2026-12-aurangabad-gau-samman-bhagwat-katha; do
-            curl -s -o p.html -w "%{http_code} $u " "$B$u"; grep -o '<title>[^<]*' p.html | head -1 | tr -d '\n'; echo " $(grep -o '"startDate":"[^"]*"' p.html | head -1)"
+          B=https://manas-ji-maharaj.astrastudio-in.workers.dev
+          for round in 1 2 3; do
+            for u in / /en /katha /en/katha /about /events "/events?state=bihar" /events/2026-04-amroli-singrauli-bhagwat-katha /events/2099-01-nope /events/state/bihar/patna /guide /guide/bhagwat-katha-kharcha /guide/xyz /katha-aayojan /media /teachings /contact /hi/about /en/about/ /sitemap.xml /robots.txt /opengraph-image; do
+              curl -s -o p.html -w "r$round %{http_code} %{time_total}s $u " "$B$u"; grep -o '<title>[^<]*' p.html | head -1 | tr -d '\n'; grep -o 'error code: 11[0-9][0-9]' p.html | head -1; echo
+            done
           done
-          echo "LOCS $(curl -s $B/sitemap.xml | grep -c '<loc>')"
+          img=$(curl -s $B/en/katha | grep -o '/_next/image?url=[^" ]*' | sed -n 3p | sed 's/&amp;/\&/g')
+          curl -s -o /dev/null -w "IMG %{http_code} %{content_type} %{size_download}\n" -H "Accept: image/avif,image/webp" "$B$img"
+          curl -sI $B/en | grep -iE "^(cache-control|content-security-policy|strict-transport|x-robots)" | cut -c1-120
