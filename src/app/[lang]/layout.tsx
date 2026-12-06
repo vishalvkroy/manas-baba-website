@@ -14,12 +14,12 @@ import { JsonLd } from "@/components/JsonLd";
 import "../globals.css";
 
 // Self-hosted subsets, swap to avoid invisible text. Latin and Devanagari each get a body and a display face;
-// the CSS stacks pick per glyph, so mixed Hindi/English lines render correctly. Only the Devanagari body face is
-// preloaded: preloading every file held back the hero photo on mobile; headings swap in a moment later.
+// the CSS stacks pick per glyph, so mixed Hindi/English lines render correctly. Only the Devanagari faces are
+// preloaded: the site is Hindi-first, and preloading all six files held back the hero photo on mobile.
 const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap", preload: false });
 const deva = Mukta({ subsets: ["devanagari"], weight: ["400", "600"], variable: "--font-deva", display: "swap" });
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap", preload: false });
-const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", variable: "--font-display-deva", display: "swap", preload: false });
+const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", variable: "--font-display-deva", display: "swap" });
 
 /** Pages rebuild in the background at most every five minutes, picking up Studio edits. */
 export const revalidate = 300;
