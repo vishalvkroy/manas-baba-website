@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { neon } from "@neondatabase/serverless";
 import { kathas, states } from "@/content/data";
-import { SANITY } from "./sanity";
+import { SITE_URL } from "./site";
 
 export type BookingState = {
   ok: boolean;
@@ -55,14 +55,14 @@ const refFor = (d: { phone: string; katha: string; date1: string }) =>
 const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
 
 /**
- * Validates a katha booking request, saves it to Neon (permanent record) and the Studio (where the
- * office tracks it), and alerts the office on Telegram. Works with or without client JS.
+ * Validates a katha booking request, saves it to Neon (the office works it in /admin) and alerts
+ * the office on Telegram. Works with or without client JS.
  */
 export async function submitBooking(_prev: BookingState, form: FormData): Promise<BookingState> {
   // Honeypot: real people never fill this hidden field.
   if (str(form, "company_website")) return { ok: true, ref: "—" };
   const h = await headers();
-  const ip = h.get("x-nf-client-connection-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip = h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (limited(ip)) return { ok: false, blocked: "rate" };
 
   const data = {
@@ -99,20 +99,19 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
   const ref = refFor(data);
   const locale = str(form, "locale", 2) === "en" ? "en" : "hi";
   const consentAt = new Date().toISOString();
-  // Neon goes first: its unique reference tells us whether this request was already sent.
-  const neonSaved = await saveToNeon(ref, locale, data, consentAt).then((v) => ({ status: "fulfilled" as const, value: v }), (reason) => ({ status: "rejected" as const, reason }));
-  if (neonSaved.status === "fulfilled" && neonSaved.value === "duplicate") return { ok: true, ref, duplicate: true };
-  // Saved if either store accepts it; the Telegram alert is best-effort and never blocks the visitor.
-  const [sanitySaved] = await Promise.allSettled([saveToStudio(ref, locale, data, consentAt), alertOffice(ref, data)]);
-  const stored = [neonSaved, sanitySaved];
-  for (const r of stored) if (r.status === "rejected") console.error("[booking] save failed", ref, r.reason);
-  if (!stored.some((r) => r.status === "fulfilled" && r.value)) {
-    if (!process.env.DATABASE_URL && !process.env.SANITY_WRITE_TOKEN) {
-      console.info(`[booking] ${ref} (no store configured)`, data);
-      return { ok: true, ref };
-    }
+  if (!process.env.DATABASE_URL) {
+    console.info(`[booking] ${ref} (no store configured)`, data);
+    return { ok: true, ref };
+  }
+  try {
+    // The unique reference tells us whether this request was already sent.
+    if ((await saveToNeon(ref, locale, data, consentAt)) === "duplicate") return { ok: true, ref, duplicate: true };
+  } catch (err) {
+    console.error("[booking] save failed", ref, err);
     return { ok: false, failed: true };
   }
+  // Best-effort alert; never blocks the visitor.
+  await alertOffice(ref, data).catch((err) => console.error("[booking] alert failed", ref, err));
   return { ok: true, ref };
 }
 
@@ -120,7 +119,7 @@ type Booking = Record<string, string>;
 
 /**
  * Permanent record in Neon Postgres over HTTP (one round trip, no pool to manage).
- * DATABASE_URL uses an insert-only role, so a leaked key can't read anyone's details.
+ * The site_writer role can add rows and, for /admin, read them and set status, notes and follow-up.
  */
 async function saveToNeon(ref: string, locale: string, d: Booking, consentAt: string): Promise<boolean | "duplicate"> {
   const url = process.env.DATABASE_URL;
@@ -144,33 +143,6 @@ async function saveToNeon(ref: string, locale: string, d: Booking, consentAt: st
 const kathaName = (slug: string) => kathas.find((k) => k.slug === slug)?.name.hi ?? slug;
 const stateName = (slug: string) => states.find((s) => s.slug === slug)?.name.hi ?? slug;
 
-/**
- * Working copy in the Studio ("Katha booking enquiry"), where the office sets a status and notes.
- * The id is the reference, so a retry can never duplicate it, and the "enquiries." path keeps it
- * private: the dataset is publicly readable, but documents with a dotted id need a token.
- */
-async function saveToStudio(ref: string, locale: string, d: Booking, consentAt: string): Promise<boolean> {
-  const token = process.env.SANITY_WRITE_TOKEN;
-  if (!token) return false;
-  const doc: Record<string, string | number> = Object.fromEntries(Object.entries({ ...d, katha: kathaName(d.katha), state: stateName(d.state) }).filter(([, v]) => v));
-  if (d.days) doc.days = Number(d.days);
-  const res = await fetch(`https://${SANITY.projectId}.api.sanity.io/v${SANITY.apiVersion}/data/mutate/${SANITY.dataset}`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      mutations: [{
-        createIfNotExists: {
-          _id: `enquiries.${ref}`, _type: "enquiry", status: "new", ref, locale, receivedAt: consentAt, consentAt,
-          title: `${d.name} • ${doc.katha} • ${d.city} • ${d.date1}`, ...doc,
-        },
-      }],
-    }),
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) throw new Error(`Sanity HTTP ${res.status}`);
-  return true;
-}
-
 /** Instant Telegram message to the office (free). TELEGRAM_CHAT_ID may list several ids, comma-separated. */
 async function alertOffice(ref: string, d: Booking) {
   const { TELEGRAM_BOT_TOKEN: bot, TELEGRAM_CHAT_ID: chats } = process.env;
@@ -188,7 +160,7 @@ async function alertOffice(ref: string, d: Booking) {
     d.travel && `🚆 यात्रा: ${d.travel}`,
     d.email && `✉️ ${d.email}`,
     d.message && `💬 ${d.message}`,
-    "\nhttps://manas-baba.sanity.studio",
+    `\n${SITE_URL}/admin?view=new&q=${ref}`,
   ].filter(Boolean).join("\n");
   const results = await Promise.allSettled(chats.split(",").map((chat) =>
     fetch(`https://api.telegram.org/bot${bot}/sendMessage`, {

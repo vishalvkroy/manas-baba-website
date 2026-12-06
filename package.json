@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cf:build": "opennextjs-cloudflare build && node scripts/patch-open-next.mjs",
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.1",

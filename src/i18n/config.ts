@@ -2,7 +2,7 @@ export const locales = ["hi", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "hi";
 
-export const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
+export const isLocale = (v: string | undefined): v is Locale => (locales as readonly (string | undefined)[]).includes(v);
 
 /** Public URL path for a locale. Hindi lives at the root, English under /en. */
 export const localePath = (locale: Locale, path = "/"): string => {

@@ -7,6 +7,8 @@ import { exists } from "./lib/known-slugs";
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // The office dashboard lives outside the language routes.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return;
 
   // One URL per page: "/events/" redirects to "/events".
   if (pathname.length > 1 && pathname.endsWith("/")) {
