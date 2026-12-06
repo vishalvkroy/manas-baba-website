@@ -108,7 +108,7 @@ for ua in ["Googlebot/2.1 (+http://www.google.com/bot.html)", "OAI-SearchBot/1.0
 out["bot_access"] = bots
 # PageSpeed Insights (no key; may be rate limited)
 psi = {}
-for path in ["/", "/en", "/en/events", "/en/contact"]:
+for path in []:
     for strat in ["mobile", "desktop"]:
         q = urllib.parse.urlencode({"url": B + path, "strategy": strat, "category": "performance"})
         s, _, body, _, _ = get(f"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?{q}")
@@ -119,4 +119,11 @@ for path in ["/", "/en", "/en/events", "/en/contact"]:
         else: psi[f"{path} {strat}"] = f"unavailable (HTTP {s}) {body[:120]}"
 out["pagespeed"] = psi
 json.dump(out, open("seo-audit.json", "w"), ensure_ascii=False, indent=1)
-print(json.dumps({k: v for k, v in out.items() if k != "pages"}, ensure_ascii=False, indent=1)[:20000])
+print("PAGES_BEGIN")
+for path, r in sorted(pages.items()):
+    print(json.dumps({"path": path, **{k: r[k] for k in ["status", "ttfb_total_s", "title", "title_len", "desc_len", "robots_meta", "canonical", "hreflang", "h1", "h2", "jsonld", "twitter", "imgs", "alts_missing", "links", "bytes"]}, "og_image": r["og"].get("og:image", "")[:80]}, ensure_ascii=False))
+print("PAGES_END")
+# HTTP (not HTTPS) on the production domain
+for h in ["manasjimaharaj.com", "www.manasjimaharaj.com"]:
+    s2, hd2, body2, _, final2 = get(f"http://{h}/", follow=False)
+    print("PROD_HTTP", h, s2, hd2.get("Location") or hd2.get("location"), hd2.get("Server") or hd2.get("server"), re.sub(r"\s+", " ", (body2 or "")[:300]))

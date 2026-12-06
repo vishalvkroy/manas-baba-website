@@ -14,3 +14,9 @@ jobs:
       - run: python3 .github/scripts/seo_audit.py
       - uses: actions/upload-artifact@v4
         with: { name: seo-audit, path: seo-audit.json, retention-days: 30 }
+      - name: Lighthouse (mobile, lab data)
+        run: |
+          for p in / /en /en/events /en/contact /en/media; do
+            npx --yes lighthouse@12.6.1 "https://manas-baba-preview.netlify.app$p" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lh.json >/dev/null 2>&1 || { echo "LH $p failed"; continue; }
+            node -e 'const j=require("./lh.json"),a=j.audits,c=j.categories;console.log("LH",process.argv[1],JSON.stringify({perf:Math.round(c.performance.score*100),a11y:Math.round(c.accessibility.score*100),bp:Math.round(c["best-practices"].score*100),seo:Math.round(c.seo.score*100),LCP:a["largest-contentful-paint"].displayValue,CLS:a["cumulative-layout-shift"].displayValue,TBT:a["total-blocking-time"].displayValue,FCP:a["first-contentful-paint"].displayValue,TTFB:a["server-response-time"].displayValue,seoFails:Object.values(c.seo.auditRefs).map(r=>a[r.id]).filter(x=>x.score===0).map(x=>x.id),a11yFails:Object.values(c.accessibility.auditRefs).map(r=>a[r.id]).filter(x=>x.score===0).map(x=>x.id)}))' "$p"
+          done
