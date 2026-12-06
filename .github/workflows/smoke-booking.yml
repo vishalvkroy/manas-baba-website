@@ -1,4 +1,4 @@
-# One-off check of the live site.
+# One-off read-only SEO audit of the live site.
 name: Smoke test live site
 on:
   push:
@@ -6,29 +6,11 @@ on:
 permissions:
   contents: read
 jobs:
-  smoke:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - run: |
-          B=https://manas-baba-preview.netlify.app
-          curl -sI "$B/en" | grep -iE '^(content-security-policy|strict-transport|x-frame|cross-origin-opener|permissions-policy)' | cut -c1-120
-          for p in /hi /en /en/media /hi/teachings /en/teachings /en/contact /en/events /sitemap.xml; do
-            echo "$p http=$(curl -s -o /dev/null -w '%{http_code}' "$B$p")"
-          done
-      - run: |
-          npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium | tail -2
-          cat > c.js <<'JS'
-          const { chromium } = require('playwright');
-          (async () => { const b = await chromium.launch(); const p = await b.newPage();
-            const bad = []; p.on('console', m => { if (m.type() === 'error') bad.push(m.text().slice(0, 200)); });
-            for (const u of ['/hi', '/en/media', '/en/contact', '/hi/teachings']) {
-              await p.goto('https://manas-baba-preview.netlify.app' + u, { waitUntil: 'networkidle' });
-              const imgs = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length);
-              console.log(u, 'broken images:', imgs);
-            }
-            await p.goto('https://manas-baba-preview.netlify.app/en/media'); await p.fill('input[type=search]', 'lake'); await p.waitForTimeout(500);
-            console.log('media search visible:', await p.evaluate(() => [...document.querySelectorAll('[data-q]')].filter(e => !e.hidden).length));
-            console.log('console errors:', JSON.stringify(bad, null, 1)); await b.close(); })();
-          JS
-          node c.js
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/seo_audit.py
+      - uses: actions/upload-artifact@v4
+        with: { name: seo-audit, path: seo-audit.json, retention-days: 30 }
