@@ -116,7 +116,6 @@ const hi = {
   footer: {
     rights: "सर्वाधिकार सुरक्षित",
     channel: "मानस भक्ति (टीवी एवं पूजा सामग्री)",
-    sample: "प्रोटोटाइप: सभी तिथियाँ, नंबर एवं विवरण नमूना हैं।",
   },
   lang: { switch: "English", label: "Read in English" },
   media: { title: "मीडिया", videos: "प्रवचन वीडियो", photos: "फोटो गैलरी", news: "समाचार", soon: "वीडियो जल्द जोड़ा जाएगा" },
@@ -242,7 +241,6 @@ const en: Dictionary = {
   footer: {
     rights: "All rights reserved",
     channel: "Manas Bhakti (TV and pooja store)",
-    sample: "Prototype: all dates, numbers and details are samples.",
   },
   lang: { switch: "हिंदी", label: "हिंदी में पढ़ें" },
   media: { title: "Media", videos: "Pravachan videos", photos: "Photo gallery", news: "News", soon: "Video coming soon" },

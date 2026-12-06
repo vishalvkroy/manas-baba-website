@@ -4,7 +4,7 @@ name: Cloudflare deploy
 
 on:
   push:
-    branches: [test/cloudflare-workers]
+    branches: [feat/nextjs-prototype, main]
   workflow_dispatch:
 
 concurrency:

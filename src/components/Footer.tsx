@@ -39,7 +39,6 @@ export async function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="border-t border-white/15 px-4 py-4 text-center text-sm opacity-80">
         <p>© {dict.siteName}. {dict.footer.rights}.</p>
-        <p className="mt-1">{dict.footer.sample}</p>
       </div>
     </footer>
   );

@@ -22,7 +22,7 @@ Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Sh
 - Hindi at `/`, English at `/en` (`src/proxy.ts` rewrites root paths to `app/[lang]`)
 - **Sanity** (free plan) for events, gallery photos, videos and contact details; everything else in `src/content/data.ts`
 - **Neon Postgres** stores booking enquiries (`db/schema.sql`); the site uses an insert-only role
-- Hosted on **Netlify** (preview: https://manas-baba-preview.netlify.app, not indexed); domain later
+- Hosted on **Cloudflare Workers** via OpenNext (free plan; preview: https://manas-ji-maharaj.astrastudio-in.workers.dev, not indexed). `.github/workflows/cloudflare-deploy.yml` deploys on push; domain later
 
 ## Run it
 
@@ -68,12 +68,12 @@ Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/conten
 - **Live now**: give an event a *Live stream link* and a red bar shows across the site on each katha day, from the first session time for 4 hours.
 - **Donations**: set the UPI ID (and the account name) and a scan-to-pay QR with amount buttons appears on the seva, gau abhiyan and contact pages. Phones get a button that opens the UPI app with the amount filled in.
 - Hindi fields are required; English falls back to Hindi when left empty.
-- Publish, and the site shows the change within about 5 minutes. No deploy needed.
+- Publish, then the change shows after the next deploy (any push, or run the Cloudflare deploy workflow). With R2 enabled for the page cache, it shows within about 5 minutes with no deploy.
 - If a type has nothing published in Sanity, the site uses the built-in content for it (`src/content`), so the samples stay until real items are added.
 - Schema source: `sanity/schema.js`. It is deployed to the Sanity-hosted Studio (no Studio code in this repo); change it there and redeploy the schema.
 - Invite the office at https://www.sanity.io/manage → project → Members (free plan).
 
-## Environment variables (Netlify)
+## Environment variables (Cloudflare Worker secrets; NEXT_PUBLIC_* are set in the deploy workflow)
 
 | Name | Purpose |
 | --- | --- |

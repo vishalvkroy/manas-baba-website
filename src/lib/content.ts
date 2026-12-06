@@ -5,11 +5,11 @@
  * Sanity reads are cached and refreshed every 5 minutes, so Studio edits (and banner schedules)
  * go live by themselves within about 5 minutes.
  */
-import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
+import { events as localEvents, kathas, profile, seva, states } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
 import { archive, kathaNames, type PastKatha } from "@/content/archive";
 import type { L10n } from "@/i18n/config";
-import type { KathaEvent, Message, Promo, PromoPlace, Teaching } from "@/content/types";
+import type { KathaEvent, Message, Promo, PromoPlace, Teaching, Video } from "@/content/types";
 import { channelVideos } from "./youtube";
 import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityTeachings, sanityVideos } from "./sanity";
 
@@ -37,8 +37,17 @@ export async function getVideos() {
   const feed = social.youtube ? await channelVideos(social.youtube) : null;
   const seen = new Set(picked?.map((v) => v.youtubeId));
   const all = [...(picked ?? []), ...(feed ?? []).filter((v) => !seen.has(v.youtubeId))];
-  return all.length ? all : localVideos;
+  return all.length ? all : archiveVideos;
 }
+
+/** Offline fallback: day 1 of the latest kathas from the channel archive (real videos, never samples). */
+const archiveVideos: Video[] = archive.slice(0, 9).map((a) => ({
+  youtubeId: a.videos[0],
+  title: { hi: `${kathaNames[a.katha].hi}, ${a.place.hi}`, en: `${kathaNames[a.katha].en}, ${a.place.en}` },
+  katha: a.katha === "devi-bhagwat" ? undefined : a.katha,
+  eventSlug: a.slug,
+  kind: "katha",
+}));
 
 export async function getGallery() {
   return (await sanityGallery()) ?? localGallery;

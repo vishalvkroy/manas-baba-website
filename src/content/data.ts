@@ -1,8 +1,9 @@
 /**
- * PROTOTYPE CONTENT. Every date, number and biography line here is a placeholder
- * until Maharaj ji's office supplies the real content (see README → Content needed).
+ * Built-in content: the katha catalogue, seva and profile, plus the fallback calendar used when
+ * the Studio is unreachable. Biography lines stay limited to verifiable facts until the office
+ * supplies the real text (see README → Content needed).
  */
-import type { Katha, KathaEvent, Profile, Seva, State, Video } from "./types";
+import type { Katha, KathaEvent, Profile, Seva, State } from "./types";
 import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangabad-2026.jpg";
 
 export const profile: Profile = {
@@ -11,18 +12,15 @@ export const profile: Profile = {
     hi: "श्रीराम कथा एवं श्रीमद्भागवत कथा के माध्यम से देशभर में भक्ति, संस्कार और गौ सेवा का संदेश पहुँचाने वाले कथावाचक।",
     en: "A katha vyas carrying the message of devotion, sanskar and gau seva across India through Shri Ram Katha and Shrimad Bhagwat Katha.",
   },
+  // Only facts verifiable from his official YouTube channel; the office's biography replaces this.
   bio: [
     {
-      hi: "[नमूना] महाराज जी का जन्म, बाल्यकाल और प्रारंभिक शिक्षा का विवरण यहाँ आएगा। कार्यालय से प्राप्त जानकारी के अनुसार यह भाग लिखा जाएगा।",
-      en: "[Sample] Maharaj ji's birth, childhood and early education will appear here, written from details supplied by the office.",
+      hi: "महाराज जी की कथाओं का सीधा प्रसारण उनके आधिकारिक यूट्यूब चैनल पर होता है, जो 2018 में आरंभ हुआ।",
+      en: "Maharaj ji's kathas are streamed live on his official YouTube channel, started in 2018.",
     },
     {
-      hi: "[नमूना] गुरु दीक्षा, शास्त्र अध्ययन और प्रथम कथा का प्रसंग यहाँ आएगा।",
-      en: "[Sample] Guru diksha, scriptural study and the first katha will be described here.",
-    },
-    {
-      hi: "[नमूना] देश के विभिन्न राज्यों में कथा यात्रा और गौ माता राष्ट्रमाता अभियान की शुरुआत का विवरण।",
-      en: "[Sample] The katha journey across states and the start of the Gau Mata Rashtramata Abhiyan.",
+      hi: "चैनल पर उत्तर प्रदेश, बिहार, मध्य प्रदेश, राजस्थान, हरियाणा, उत्तराखंड और दिल्ली में हुई कथाओं की पूरी रिकॉर्डिंग उपलब्ध है।",
+      en: "It holds full recordings of kathas held in Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana, Uttarakhand and Delhi.",
     },
   ],
   mission: [
@@ -35,7 +33,7 @@ export const profile: Profile = {
   phone: "+916202721229",
   whatsapp: "916202721229",
   address: { hi: "कार्यालय: सेक्टर 3, ग्रेटर नोएडा, उत्तर प्रदेश (पुष्टि हेतु)", en: "Office: Sector 3, Greater Noida, Uttar Pradesh (to confirm)" },
-  social: {},
+  social: { youtube: "https://www.youtube.com/@balvyasmanasji" },
 };
 
 export const kathas: Katha[] = [
@@ -53,7 +51,7 @@ export const kathas: Katha[] = [
       },
     ],
     days: 9,
-    schedule: { hi: "प्रतिदिन दोपहर 2 से सायं 6 बजे तक (नमूना)", en: "Daily 2 pm to 6 pm (sample)" },
+    schedule: { hi: "प्रतिदिन, समय आयोजकों के साथ तय", en: "Daily, timings agreed with the organisers" },
     arrangements: [
       { hi: "पंडाल, मंच एवं ध्वनि व्यवस्था", en: "Pandal, stage and sound" },
       { hi: "श्रद्धालुओं हेतु बैठक एवं पेयजल", en: "Seating and drinking water for devotees" },
@@ -74,7 +72,7 @@ export const kathas: Katha[] = [
       },
     ],
     days: 7,
-    schedule: { hi: "प्रतिदिन दोपहर 1 से सायं 5 बजे तक (नमूना)", en: "Daily 1 pm to 5 pm (sample)" },
+    schedule: { hi: "प्रतिदिन, समय आयोजकों के साथ तय", en: "Daily, timings agreed with the organisers" },
     arrangements: [
       { hi: "पंडाल, मंच एवं ध्वनि व्यवस्था", en: "Pandal, stage and sound" },
       { hi: "कलश यात्रा की व्यवस्था", en: "Kalash yatra arrangements" },
@@ -136,7 +134,7 @@ export const states: State[] = [
   { slug: "west-bengal", name: { hi: "पश्चिम बंगाल", en: "West Bengal" } },
 ];
 
-/** Events. All but the first are samples; replace them with the real calendar from the office. */
+/** Fallback calendar when the Studio is unreachable. Real events only; past kathas come from archive.ts. */
 export const events: KathaEvent[] = [
   // REAL EVENT, from the organiser's poster (Dec 2026). Not a sample.
   {
@@ -171,50 +169,6 @@ export const events: KathaEvent[] = [
       },
     },
   },
-  {
-    slug: "2027-01-jaipur-ram-katha",
-    katha: "shri-ram-katha",
-    title: { hi: "श्रीराम कथा, जयपुर", en: "Shri Ram Katha, Jaipur" },
-    state: "rajasthan",
-    city: { hi: "जयपुर", en: "Jaipur" },
-    venue: { hi: "नमूना मैदान", en: "Sample ground" },
-    start: "2027-01-10",
-    end: "2027-01-18",
-    time: { hi: "दोपहर 2 बजे से", en: "From 2 pm" },
-  },
-  {
-    slug: "2027-02-ujjain-shiv-mahapuran",
-    katha: "shiv-mahapuran-katha",
-    title: { hi: "शिव महापुराण कथा, उज्जैन", en: "Shiv Mahapuran Katha, Ujjain" },
-    state: "madhya-pradesh",
-    city: { hi: "उज्जैन", en: "Ujjain" },
-    venue: { hi: "नमूना पंडाल", en: "Sample pandal" },
-    start: "2027-02-08",
-    end: "2027-02-14",
-    time: { hi: "दोपहर 1 बजे से", en: "From 1 pm" },
-  },
-  {
-    slug: "2027-03-patna-bhagwat",
-    katha: "shrimad-bhagwat-katha",
-    title: { hi: "श्रीमद्भागवत कथा, पटना", en: "Shrimad Bhagwat Katha, Patna" },
-    state: "bihar",
-    city: { hi: "पटना", en: "Patna" },
-    venue: { hi: "नमूना स्थान", en: "Sample venue" },
-    start: "2027-03-15",
-    end: "2027-03-21",
-    time: { hi: "दोपहर 1 बजे से", en: "From 1 pm" },
-  },
-  {
-    slug: "2026-09-greater-noida-ram-katha",
-    katha: "shri-ram-katha",
-    title: { hi: "श्रीराम कथा, ग्रेटर नोएडा", en: "Shri Ram Katha, Greater Noida" },
-    state: "uttar-pradesh",
-    city: { hi: "ग्रेटर नोएडा", en: "Greater Noida" },
-    venue: { hi: "नमूना स्थान", en: "Sample venue" },
-    start: "2026-09-21",
-    end: "2026-09-29",
-    time: { hi: "दोपहर 2 बजे से", en: "From 2 pm" },
-  },
 ];
 
 export const seva: Seva[] = [
@@ -228,7 +182,6 @@ export const seva: Seva[] = [
     },
     points: [
       { hi: "कथा मंचों से जन-जागरण", en: "Awareness from every katha stage" },
-      { hi: "हस्ताक्षर एवं संकल्प अभियान (नमूना)", en: "Signature and pledge drive (sample)" },
       { hi: "गौ संरक्षण हेतु समाज को जोड़ना", en: "Bringing society together for cow protection" },
     ],
   },
@@ -247,7 +200,7 @@ export const seva: Seva[] = [
     group: "gau",
     name: { hi: "गौ सम्मान", en: "Gau samman" },
     summary: { hi: "गौ सेवकों और गौशालाओं का सम्मान एवं प्रोत्साहन।", en: "Honouring and encouraging gau sevaks and gaushalas." },
-    points: [{ hi: "वार्षिक गौ सेवक सम्मान (नमूना)", en: "Annual gau sevak awards (sample)" }],
+    points: [{ hi: "गौ सेवकों एवं गौशालाओं का सम्मान", en: "Recognition for gau sevaks and gaushalas" }],
   },
   {
     slug: "manav-seva",
@@ -256,7 +209,6 @@ export const seva: Seva[] = [
     summary: { hi: "भंडारा, वस्त्र वितरण एवं ज़रूरतमंदों की सहायता।", en: "Bhandara, clothing drives and help for people in need." },
     points: [
       { hi: "कथा स्थलों पर भंडारा", en: "Bhandara at katha venues" },
-      { hi: "शीतकालीन वस्त्र वितरण (नमूना)", en: "Winter clothing drive (sample)" },
     ],
   },
   {
@@ -279,8 +231,3 @@ export const seva: Seva[] = [
 ];
 
 /** Add YouTube video IDs from the channel. Empty IDs render a placeholder card. */
-export const videos: Video[] = [
-  { youtubeId: "", title: { hi: "श्रीराम कथा: भाग 1", en: "Shri Ram Katha: Part 1" }, katha: "shri-ram-katha" },
-  { youtubeId: "", title: { hi: "श्रीमद्भागवत कथा: भाग 1", en: "Shrimad Bhagwat Katha: Part 1" }, katha: "shrimad-bhagwat-katha" },
-  { youtubeId: "", title: { hi: "गौ माता राष्ट्रमाता अभियान संदेश", en: "Gau Mata Rashtramata Abhiyan message" } },
-];
