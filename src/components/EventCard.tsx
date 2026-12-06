@@ -4,6 +4,7 @@ import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import type { KathaEvent } from "@/content/types";
 import { dateRange, dayMonth } from "@/lib/format";
+import { kathaArt } from "@/content/katha-art";
 import { FolioCorners } from "./Ornament";
 
 export type EventStatus = "upcoming" | "live" | "past";
@@ -19,7 +20,7 @@ const statusLabel = {
 
 /**
  * Event card with fixed 4:5 artwork, so every card in a grid lines up. Without a poster the
- * artwork is a typeset manuscript panel with the date, never a stock image.
+ * artwork is a photo of Maharaj Ji at katha with the date in a jharokha panel, never a stock image.
  */
 export function EventCard({ e, locale, stateName, katha, status, priority = false }: {
   e: KathaEvent; locale: Locale; stateName: string; katha?: string; status: EventStatus; priority?: boolean;
@@ -38,21 +39,29 @@ export function EventCard({ e, locale, stateName, katha, status, priority = fals
             className={`zoom-img h-full w-full ${e.poster.src.width > e.poster.src.height ? "object-contain p-3" : "img-warm object-cover object-top"}`}
           />
         ) : (
-          <div className="absolute inset-4" aria-hidden>
-            <div className="folio flex h-full flex-col items-center justify-center bg-paper text-center"><FolioCorners />
-              <span className="font-display text-7xl leading-none text-accent">{day}</span>
-              <span className="kicker mt-2 text-gold-ink">{month}</span>
-              <span className="mt-6 h-px w-12 bg-gold/60" />
-              <span className="mt-6 px-6 font-display text-2xl text-accent">{katha}</span>
-              <span className="mt-2 px-6 text-sm text-ink-soft">{t(e.city, locale)}</span>
-            </div>
+          // No poster: a vyaspeeth photo under a toran, with the date in a gold-framed jharokha.
+          <div className="absolute inset-0 bg-accent" aria-hidden>
+            <Image
+              src={kathaArt(e.katha, e.slug)} alt="" placeholder="blur" priority={priority}
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
+              className="zoom-img img-warm !h-[66%] w-full object-cover object-[50%_35%]"
+            />
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,var(--color-accent)_66%)]" />
+            <span className="toran-strip absolute inset-x-0 top-0 h-12" />
+            <div className="absolute inset-x-7 bottom-5 top-[54%]"><div className="folio flex h-full flex-col items-center justify-center bg-accent/80 text-center text-paper"><FolioCorners />
+              <span className="font-display text-5xl leading-none">{day}</span>
+              <span className="kicker mt-1.5 text-gold">{month}</span>
+              <span className="mt-3 h-px w-10 bg-gold/70" />
+              <span className="mt-3 px-5 font-display text-xl leading-snug">{katha}</span>
+              <span className="mt-1 px-5 text-sm text-paper/80">{t(e.city, locale)}</span>
+            </div></div>
           </div>
         )}
-        <span className={`absolute left-3 top-3 rounded-sm px-2.5 py-1 text-xs font-semibold ${status === "live" ? "bg-forest text-paper" : status === "past" ? "bg-ink/70 text-paper" : "bg-paper/95 text-accent"}`}>
+        <span className={`absolute left-3 ${e.poster ? "top-3" : "top-12"} rounded-sm px-2.5 py-1 text-xs font-semibold ${status === "live" ? "bg-forest text-paper" : status === "past" ? "bg-ink/70 text-paper" : "bg-paper/95 text-accent"}`}>
           {statusLabel[locale][status]}
         </span>
         {e.featured && status !== "past" && (
-          <span className="absolute right-3 top-3 rounded-sm bg-brand px-2.5 py-1 text-xs font-semibold text-brand-ink">{dict.events.featured}</span>
+          <span className={`absolute right-3 ${e.poster ? "top-3" : "top-12"} rounded-sm bg-brand px-2.5 py-1 text-xs font-semibold text-brand-ink`}>{dict.events.featured}</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
