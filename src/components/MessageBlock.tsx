@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getImageProps } from "next/image";
+import { photos } from "@/content/photos";
 import { localePath, t, type Locale } from "@/i18n/config";
 import type { Message } from "@/content/types";
 import { abs } from "@/lib/seo";
@@ -13,14 +15,19 @@ const copy = {
 const longDate = (iso: string, locale: Locale) =>
   new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(iso));
 
-/** The player: phone videos play natively from the CDN (no player JS); YouTube loads only on tap. */
+/** Shown before play when a message has no cover picture: an optimised photo, not the video's first frame. */
+const fallbackPoster = () => getImageProps({ src: photos.about.src, alt: "", width: 750, quality: 60 }).props.src;
+
+/**
+ * The player: phone videos play natively from the CDN (no player JS); YouTube loads only on tap.
+ * preload="none" keeps the video off the network until someone presses play.
+ */
 export function MessageVideo({ m, locale }: { m: Message; locale: Locale }) {
   if (m.videoUrl) {
     return (
       <video
-        controls playsInline preload="metadata" poster={m.cover?.src}
-        // "#t=0.1" makes Safari paint the first frame when there is no cover picture.
-        src={m.cover ? m.videoUrl : `${m.videoUrl}#t=0.1`}
+        controls playsInline preload="none" poster={m.cover?.src ?? fallbackPoster()}
+        src={m.videoUrl}
         aria-label={t(m.title, locale)}
         className="mx-auto block max-h-[78vh] w-full rounded-2xl bg-black object-contain"
       />

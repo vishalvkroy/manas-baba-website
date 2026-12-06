@@ -172,7 +172,7 @@ export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, locale 
         {TURNSTILE && (
           <>
             <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-            <div className="cf-turnstile" data-sitekey={TURNSTILE} data-language={locale} data-theme="light" data-size="flexible" />
+            <div className="cf-turnstile" data-sitekey={TURNSTILE} data-language={locale} data-theme="light" data-size="flexible" data-appearance="interaction-only" />
           </>
         )}
         <button type="submit" disabled={pending} className="btn btn-primary justify-self-start">

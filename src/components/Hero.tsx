@@ -60,7 +60,7 @@ export function Hero({ locale, profile, next, katha, stateName }: {
             <div className="relative aspect-[300/380]">
               <div className="absolute inset-0 overflow-hidden" style={{ maskImage: ARCH_MASK, WebkitMaskImage: ARCH_MASK, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}>
                 <Image
-                  src={photos.hero.src} alt={t(photos.hero.alt, locale)} priority fetchPriority="high"
+                  src={photos.hero.src} alt={t(photos.hero.alt, locale)} priority fetchPriority="high" quality={60}
                   placeholder="blur" sizes="(min-width: 1024px) 352px, (min-width: 420px) 304px, 72vw"
                   className="img-warm h-full w-full object-cover object-[50%_18%]"
                 />
