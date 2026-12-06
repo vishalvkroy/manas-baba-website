@@ -333,6 +333,191 @@ export const guides: Guide[] = [
     ],
     related: ["bhagwat-katha-vyavastha-suchi", "bhagwat-katha-kitne-din-ki-hoti-hai", "bhagwat-katha-aayojan-kaise-karen"],
   },
+  {
+    slug: "katha-vachak-kaise-chunen",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-07",
+    title: { hi: "भागवत कथा वाचक कैसे चुनें: आयोजकों के लिए 7 बातें", en: "How to choose a Bhagwat Katha vachak: 7 things to check" },
+    description: {
+      hi: "अपने गाँव या मंदिर के लिए भागवत कथा वाचक कैसे चुनें? पिछली कथाएँ, वीडियो, संपर्क का आधिकारिक माध्यम, संगीत मंडली और व्यवस्थाएँ: चुनने से पहले क्या देखें।",
+      en: "How to choose a Bhagwat Katha vachak for your village or temple: past kathas, videos, official contact, music team and arrangements to check first.",
+    },
+    summary: {
+      hi: "कथा वाचक का चुनाव पूरे आयोजन की सफलता तय करता है। बुकिंग से पहले इन सात बातों को परख लें।",
+      en: "The choice of kathavachak shapes the whole event. Check these seven things before you book.",
+    },
+    blocks: [
+      {
+        h: { hi: "1. उनकी पिछली कथाएँ देखें", en: "1. Look at their past kathas" },
+        p: [{ hi: "जिन कथा वाचकों की कथाओं के पूरे वीडियो YouTube पर उपलब्ध हैं, उनकी शैली, भाषा और श्रोताओं की प्रतिक्रिया आप पहले ही देख सकते हैं। कम से कम एक पूरा दिन सुनें, केवल छोटे वीडियो नहीं।", en: "If a kathavachak's full kathas are on YouTube, you can judge their style, language and how audiences respond. Listen to at least one full day, not just short clips." }],
+      },
+      {
+        h: { hi: "2. आपके क्षेत्र में अनुभव", en: "2. Experience in your region" },
+        p: [{ hi: "जिन्होंने आपके राज्य या ज़िले में पहले कथा की है, वे वहाँ की भाषा, परंपरा और श्रोताओं को समझते हैं। स्थानीय आयोजकों से उनके अनुभव पूछें।", en: "Someone who has held kathas in your state or district knows the language, customs and audience there. Ask local organisers about their experience." }],
+      },
+      {
+        h: { hi: "3. आधिकारिक संपर्क से ही बात करें", en: "3. Use the official contact only" },
+        p: [{ hi: "कई प्रसिद्ध नामों के नकली पेज और बिचौलिए होते हैं। बुकिंग केवल कथा वाचक की आधिकारिक वेबसाइट, आधिकारिक YouTube चैनल पर दिए नंबर या कार्यालय से करें, और किसी अनजान खाते में अग्रिम राशि न भेजें।", en: "Well-known names attract fake pages and middlemen. Book only through the kathavachak's official website, the number on the official YouTube channel or the office, and never send an advance to an unknown account." }],
+      },
+      {
+        h: { hi: "4. संगीतमय कथा या प्रवचन", en: "4. Musical katha or discourse" },
+        p: [{ hi: "संगीतमय कथा में भजन और वाद्य मंडली होती है, जिसके लिए बड़ा मंच और अच्छा साउंड चाहिए। पहले तय करें कि आपके आयोजन के लिए कौन-सा रूप उपयुक्त है।", en: "A musical katha includes bhajans and a band of musicians, which needs a larger stage and better sound. Decide which format suits your event." }],
+      },
+      {
+        h: { hi: "5. तिथि और दिनों की लचीलापन", en: "5. Dates and flexibility" },
+        p: [{ hi: "लोकप्रिय कथा वाचकों की तिथियाँ पहले भर जाती हैं। दो विकल्प रखें और पूछें कि सात दिन या नौ दिन में से क्या संभव है।", en: "Popular kathavachaks are booked early. Offer two date options and ask whether seven or nine days is possible." }],
+      },
+      {
+        h: { hi: "6. व्यवस्थाएँ पहले स्पष्ट करें", en: "6. Agree arrangements up front" },
+        list: [
+          { hi: "टीम में कितने सदस्य होंगे", en: "How many people travel with the team" },
+          { hi: "ठहरने, भोजन और यात्रा की व्यवस्था कौन करेगा", en: "Who arranges stay, meals and travel" },
+          { hi: "मंच, साउंड और लाइव प्रसारण की आवश्यकताएँ", en: "Stage, sound and live-stream needs" },
+          { hi: "कलश यात्रा और पूर्णाहुति की सामग्री सूची", en: "The items list for kalash yatra and purnahuti" },
+        ],
+      },
+      {
+        h: { hi: "7. लिखित पुष्टि", en: "7. Written confirmation" },
+        p: [{ hi: "तिथि, स्थान और व्यवस्थाओं पर सहमति होने के बाद संदेश या पत्र से लिखित पुष्टि लें। इससे बाद में भ्रम नहीं होता।", en: "Once dates, place and arrangements are agreed, get a written confirmation by message or letter so nothing is misunderstood later." }],
+      },
+    ],
+    faq: [
+      { q: { hi: "कथा वाचक का नंबर कहाँ मिलेगा?", en: "Where do I find a kathavachak's number?" }, a: { hi: "उनकी आधिकारिक वेबसाइट या आधिकारिक YouTube चैनल के विवरण में। बाल व्यास मानस जी महाराज का कार्यालय नंबर इस वेबसाइट के कथा आयोजन पेज पर है।", en: "On their official website or in the description of their official YouTube channel. Bal Vyas Manas Ji Maharaj's office number is on the booking page of this site." } },
+      { q: { hi: "क्या अग्रिम राशि देनी होती है?", en: "Is an advance payment needed?" }, a: { hi: "यह कथा वाचक के कार्यालय से तय होता है। राशि केवल आधिकारिक माध्यम से और रसीद के साथ दें।", en: "That is agreed with the kathavachak's office. Pay only through official channels and get a receipt." } },
+    ],
+    related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-kharcha", "ram-katha-ya-bhagwat-katha"],
+  },
+  {
+    slug: "ram-katha-ya-bhagwat-katha",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-07",
+    title: { hi: "राम कथा या भागवत कथा: आयोजन के लिए कौन-सी कथा चुनें?", en: "Ram Katha or Bhagwat Katha: which should you host?" },
+    description: {
+      hi: "श्रीराम कथा और श्रीमद् भागवत कथा में क्या अंतर है? आधार ग्रंथ, दिन, प्रसंग और अवसर: अपने आयोजन के लिए सही कथा चुनने में मदद।",
+      en: "What is the difference between Shri Ram Katha and Shrimad Bhagwat Katha? Source text, days, episodes and occasions, to help you choose.",
+    },
+    summary: {
+      hi: "दोनों कथाएँ भक्ति की परंपरा का हिस्सा हैं, पर उनके आधार ग्रंथ और प्रसंग अलग हैं। यह तुलना आयोजकों को निर्णय लेने में मदद करती है।",
+      en: "Both belong to the bhakti tradition, but their source texts and episodes differ. This comparison helps organisers decide.",
+    },
+    blocks: [
+      {
+        h: { hi: "मुख्य अंतर एक नज़र में", en: "The main differences at a glance" },
+        list: [
+          { hi: "श्रीराम कथा: आधार गोस्वामी तुलसीदास कृत श्रीरामचरितमानस; भगवान श्रीराम का जीवन", en: "Shri Ram Katha: based on Goswami Tulsidas's Shri Ramcharitmanas; the life of Lord Ram" },
+          { hi: "श्रीमद् भागवत कथा: आधार श्रीमद् भागवत महापुराण; भगवान के अवतार और श्रीकृष्ण लीला", en: "Shrimad Bhagwat Katha: based on the Shrimad Bhagwat Mahapuran; the avatars and Shri Krishna's leelas" },
+          { hi: "अवधि: भागवत कथा प्रायः सात दिन; राम कथा प्रायः सात या नौ दिन", en: "Length: Bhagwat Katha usually seven days; Ram Katha usually seven or nine" },
+        ],
+      },
+      {
+        h: { hi: "अवसर के अनुसार", en: "By occasion" },
+        p: [
+          { hi: "कई स्थानों पर रामनवमी, नवरात्रि या मंदिर प्राण प्रतिष्ठा पर राम कथा, और जन्माष्टमी, पितृ पक्ष या पारिवारिक संकल्प पर भागवत कथा कराई जाती है। यह स्थानीय परंपरा पर निर्भर करता है, इसलिए अपने क्षेत्र के बुज़ुर्गों और कथा वाचक के कार्यालय से सलाह लें।", en: "In many places Ram Katha is held around Ram Navami, Navratri or a temple consecration, and Bhagwat Katha around Janmashtami, Pitru Paksha or a family vow. Local custom decides, so ask elders and the kathavachak's office." },
+        ],
+      },
+      {
+        h: { hi: "आयोजन के लिहाज़ से", en: "From an organiser's view" },
+        p: [
+          { hi: "दोनों कथाओं की व्यवस्थाएँ लगभग समान हैं: पंडाल, व्यासपीठ, साउंड, कलश यात्रा और समापन पर भंडारा। भागवत कथा में श्रीकृष्ण जन्मोत्सव, गोवर्धन पूजा और रुक्मिणी विवाह जैसे उत्सव के दिन होते हैं, जिनके लिए सजावट और प्रसाद की अतिरिक्त तैयारी करें।", en: "The arrangements are much the same: pandal, vyaspeeth, sound, kalash yatra and a closing bhandara. A Bhagwat Katha has festive days such as Krishna Janmotsav, Govardhan puja and Rukmini vivah, which need extra decoration and prasad." },
+        ],
+      },
+    ],
+    faq: [
+      { q: { hi: "क्या बाल व्यास मानस जी महाराज दोनों कथाएँ करते हैं?", en: "Does Bal Vyas Manas Ji Maharaj hold both?" }, a: { hi: "हाँ। उनके YouTube चैनल पर श्रीमद् भागवत कथा और श्रीराम कथा दोनों की पूरी रिकॉर्डिंग उपलब्ध है।", en: "Yes. His YouTube channel has full recordings of both Shrimad Bhagwat Katha and Shri Ram Katha." } },
+    ],
+    related: ["katha-vachak-kaise-chunen", "bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-kitne-din-ki-hoti-hai"],
+  },
+  {
+    slug: "pandal-aur-sound-vyavastha",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-07",
+    title: { hi: "कथा के लिए पंडाल, मंच और साउंड की व्यवस्था कैसे करें", en: "Pandal, stage and sound for a katha: a practical guide" },
+    description: {
+      hi: "भागवत कथा या राम कथा के लिए पंडाल का आकार, व्यासपीठ, बैठक, साउंड, बिजली और बारिश-धूप से बचाव: आयोजकों के लिए व्यावहारिक सुझाव।",
+      en: "Pandal size, vyaspeeth, seating, sound, power and weather cover for a Bhagwat or Ram Katha: practical tips for organisers.",
+    },
+    summary: {
+      hi: "अच्छी कथा के लिए श्रोताओं का आराम और साफ़ आवाज़ सबसे ज़रूरी है। पंडाल और साउंड वाले से बात करने से पहले यह पढ़ें।",
+      en: "Comfortable listeners and clear sound matter most. Read this before you talk to the pandal and sound contractors.",
+    },
+    blocks: [
+      {
+        h: { hi: "पंडाल का आकार", en: "Pandal size" },
+        p: [{ hi: "अनुमानित श्रोता संख्या से शुरू करें और ज़मीन पर बैठने के लिए प्रति व्यक्ति लगभग आधा से एक वर्ग मीटर जगह मानें, साथ में चलने के रास्ते अलग रखें। सटीक माप पंडाल वाले से स्थान देखकर तय कराएँ।", en: "Start from the expected audience and allow roughly half to one square metre per person seated on the ground, plus separate walkways. Have the contractor measure the actual site." }],
+      },
+      {
+        h: { hi: "व्यासपीठ और मंच", en: "Vyaspeeth and stage" },
+        list: [
+          { hi: "व्यासपीठ इतनी ऊँची कि पीछे बैठे श्रोता भी देख सकें", en: "A vyaspeeth high enough for the back rows to see" },
+          { hi: "संगीतमय कथा में वाद्य मंडली के लिए अलग हिस्सा", en: "Separate space for the musicians in a musical katha" },
+          { hi: "मंच तक सुरक्षित सीढ़ियाँ और पीछे से अलग रास्ता", en: "Safe steps and a separate back entrance to the stage" },
+          { hi: "झाँकी या उत्सव के दिनों के लिए मंच के पास अतिरिक्त जगह", en: "Extra space near the stage for festival days and tableaux" },
+        ],
+      },
+      {
+        h: { hi: "साउंड", en: "Sound" },
+        p: [{ hi: "स्पीकर पंडाल में बराबर दूरी पर लगें ताकि आगे बहुत तेज़ और पीछे धीमा न लगे। कथा वाचक और गायकों के लिए वायरलेस माइक, और एक अतिरिक्त माइक हमेशा तैयार रखें। हर दिन कथा से पहले साउंड जाँच करें।", en: "Spread speakers evenly so it is not too loud at the front and faint at the back. Keep wireless mics for the speaker and singers, plus a spare. Do a sound check before every session." }],
+      },
+      {
+        h: { hi: "बिजली, मौसम और सुरक्षा", en: "Power, weather and safety" },
+        list: [
+          { hi: "जनरेटर का बैकअप, ताकि बिजली जाने पर कथा न रुके", en: "Generator back-up so the katha does not stop in a power cut" },
+          { hi: "गर्मी में पंखे या कूलर, सर्दी में साइड कवर", en: "Fans or coolers in summer, side covers in winter" },
+          { hi: "बारिश के मौसम में वाटरप्रूफ छत और ऊँचा फ़र्श", en: "A waterproof roof and raised floor in the rainy season" },
+          { hi: "तारों को ढककर रखें; अग्निशामक यंत्र मंच और रसोई के पास", en: "Cover all cables; fire extinguishers near the stage and kitchen" },
+        ],
+      },
+    ],
+    faq: [
+      { q: { hi: "लाइव प्रसारण के लिए क्या अलग चाहिए?", en: "What extra is needed for a live stream?" }, a: { hi: "स्थिर इंटरनेट, साउंड मिक्सर से सीधा ऑडियो और मंच के सामने कैमरे की जगह। विस्तार से लाइव प्रसारण मार्गदर्शिका देखें।", en: "Stable internet, a direct audio feed from the mixer and a camera spot facing the stage. See the live-streaming guide for details." } },
+    ],
+    related: ["katha-ka-live-prasaran", "bhagwat-katha-vyavastha-suchi", "bhagwat-katha-aayojan-kaise-karen"],
+  },
+  {
+    slug: "katha-ka-live-prasaran",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-07",
+    title: { hi: "कथा का लाइव प्रसारण कैसे करें: आयोजकों के लिए आसान तरीका", en: "How to live stream a katha: a simple guide for organisers" },
+    description: {
+      hi: "भागवत कथा या राम कथा का YouTube और Facebook पर लाइव प्रसारण कैसे करें: इंटरनेट, कैमरा, ऑडियो, शीर्षक और सही चैनल पर प्रसारण।",
+      en: "How to stream a Bhagwat or Ram Katha live on YouTube and Facebook: internet, camera, audio, titles and the right channel.",
+    },
+    summary: {
+      hi: "लाइव प्रसारण से वे भक्त भी कथा सुन पाते हैं जो पंडाल तक नहीं आ सकते। सही तैयारी से प्रसारण बिना रुकावट चलता है।",
+      en: "A live stream brings the katha to devotees who cannot come. Good preparation keeps it running smoothly.",
+    },
+    blocks: [
+      {
+        h: { hi: "पहले कथा वाचक के कार्यालय से बात करें", en: "Check with the kathavachak's office first" },
+        p: [{ hi: "कई कथा वाचक अपने आधिकारिक चैनल से ही प्रसारण करते हैं। बाल व्यास मानस जी महाराज की कथाएँ उनके आधिकारिक YouTube चैनल @balvyasmanasji पर प्रसारित होती हैं। तय करें कि प्रसारण कौन करेगा और किस चैनल पर, ताकि एक ही कथा के कई अधूरे प्रसारण न हों।", en: "Many kathavachaks stream only from their official channel. Bal Vyas Manas Ji Maharaj's kathas stream on his official YouTube channel, @balvyasmanasji. Agree who streams and on which channel, so the katha is not split across several partial streams." }],
+      },
+      {
+        h: { hi: "ज़रूरी उपकरण", en: "Equipment" },
+        list: [
+          { hi: "स्थिर इंटरनेट: ब्रॉडबैंड, या दो अलग कंपनियों के मोबाइल डेटा", en: "Stable internet: broadband, or mobile data from two different providers" },
+          { hi: "मंच के सामने ऊँचाई पर कैमरा या अच्छा मोबाइल, ट्राइपॉड के साथ", en: "A camera or good phone on a tripod, raised and facing the stage" },
+          { hi: "साउंड मिक्सर से सीधा ऑडियो; पंडाल का शोर नहीं", en: "Audio straight from the sound mixer, not room noise" },
+          { hi: "बिजली बैकअप और चार्जर", en: "Power back-up and chargers" },
+        ],
+      },
+      {
+        h: { hi: "शीर्षक और विवरण", en: "Title and description" },
+        p: [{ hi: "हर दिन का शीर्षक एक ही ढाँचे में रखें: दिन, कथा का नाम, गाँव या शहर, ज़िला और कथा वाचक का पूरा नाम। विवरण में तिथियाँ, स्थान और आयोजक का नाम लिखें। इससे लोग खोजकर कथा तक पहुँचते हैं।", en: "Use the same title pattern every day: day number, katha name, village or town, district and the kathavachak's full name. Put dates, venue and organiser in the description so people can find it." }],
+      },
+      {
+        h: { hi: "प्रचार", en: "Sharing" },
+        p: [{ hi: "लाइव लिंक को कथा के वेब पेज, WhatsApp समूहों और पोस्टर पर QR कोड के रूप में दें। कथा के बाद रिकॉर्डिंग को एक प्लेलिस्ट में रखें।", en: "Share the live link on the katha's web page, in WhatsApp groups and as a QR code on posters. After the katha, keep the recordings in one playlist." }],
+      },
+    ],
+    faq: [
+      { q: { hi: "आज की लाइव कथा कहाँ देखें?", en: "Where can I watch today's live katha?" }, a: { hi: "इस वेबसाइट के मुख्य पृष्ठ पर लाइव पट्टी और कथा के पेज पर लाइव लिंक दिया जाता है, और आधिकारिक YouTube चैनल पर।", en: "The live bar on this site's home page, the live link on the katha's page, and the official YouTube channel." } },
+    ],
+    related: ["pandal-aur-sound-vyavastha", "bhagwat-katha-vyavastha-suchi", "katha-vachak-kaise-chunen"],
+  },
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
