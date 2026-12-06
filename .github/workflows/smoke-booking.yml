@@ -1,4 +1,4 @@
-# Read-only mobile Lighthouse runs against the Cloudflare preview.
+# One-off: create the Turnstile widget for the booking form and store its secret on the Worker.
 name: Smoke test live site
 on:
   push:
@@ -6,22 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
-  lighthouse:
+  turnstile:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - run: npm i -g lighthouse@12.6.1 >/dev/null 2>&1
-      - run: |
+      - name: Create or reuse widget, set Worker secret
+        run: |
+          API=https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/challenges/widgets
+          H=(-H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json")
+          curl -s "${H[@]}" "$API?per_page=50" > list.json
+          jq '{success, errors}' list.json
+          KEY=$(jq -r '.result[]? | select(.name=="manas-ji-maharaj booking") | .sitekey' list.json | head -1)
+          if [ -z "$KEY" ]; then
+            curl -s "${H[@]}" -X POST "$API" -d '{"name":"manas-ji-maharaj booking","mode":"managed","domains":["manas-ji-maharaj.astrastudio-in.workers.dev","manasjimaharaj.com"],"region":"world"}' > w.json
+            jq '{success, errors}' w.json
+            KEY=$(jq -r '.result.sitekey // empty' w.json)
+          fi
+          [ -n "$KEY" ] || { echo "no widget"; exit 1; }
+          curl -s "${H[@]}" "$API/$KEY" > w.json
+          SECRET=$(jq -r '.result.secret' w.json); echo "::add-mask::$SECRET"
+          echo "SITEKEY=$KEY"; jq -c '.result | {mode, domains, name}' w.json
+          printf '%s' "$SECRET" | CLOUDFLARE_API_TOKEN=$CF_TOKEN CLOUDFLARE_ACCOUNT_ID=$CF_ACCOUNT npx -y wrangler@4.167.0 secret put TURNSTILE_SECRET_KEY --name manas-ji-maharaj 2>&1 | tail -3
+      - name: Image formats served
+        run: |
           B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          curl -s -o /dev/null $B/; curl -s -o /dev/null $B/en
-          for u in / / /en /katha-aayojan; do
-            lighthouse "$B$u" --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=r.json --quiet || true
-            node -e '
-            const r=require("./r.json"),a=r.audits;
-            console.log("\n#### '"$u"' score",r.categories.performance.score);
-            for(const k of ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index","server-response-time"])console.log(k,a[k].displayValue);
-            console.log("LCP el",(a["largest-contentful-paint-element"].details?.items?.[0]?.items?.[0]?.node?.snippet||"").slice(0,160));
-            console.log("LCP phases",JSON.stringify(a["largest-contentful-paint-element"].details?.items?.[1]?.items));
-            console.log("render-blocking",JSON.stringify(a["render-blocking-insight"]?.details?.items?.map(i=>[i.url.slice(-40),i.wastedMs])));
-            console.log(a["network-requests"].details.items.slice(0,22).map(i=>[i.url.slice(-60),i.resourceType,Math.round(i.transferSize/1024)+"K",Math.round(i.networkRequestTime),Math.round(i.networkEndTime),i.priority].join(" ")).join("\n"));'
-          done
+          U=$(curl -s $B/ | grep -o '/_next/image?url=[^" ]*namaste-portrait[^" &]*&amp;w=640&amp;q=75' | head -1 | sed 's/&amp;/\&/g')
+          for a in "image/avif,image/webp,*/*" "image/webp,*/*" "*/*"; do curl -s -o /dev/null -w "$a -> %{content_type} %{size_download}\n" -H "Accept: $a" "$B$U"; done
