@@ -1,4 +1,4 @@
-# One-off read-only data collection: live stream dates via the official YouTube Data API.
+# One-off read-only check of the new event pages on the preview site.
 name: Smoke test live site
 on:
   push:
@@ -6,11 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  youtube:
+  pages:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 .github/scripts/yt_api.py
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - run: |
+          B=https://manas-baba-preview.netlify.app
+          for u in /events/2026-04-amroli-singrauli-bhagwat-katha /en/events/2025-06-maner-patna-ram-katha /events/2022-12-hanuman-mandir-patna-ram-katha /events/state/bihar/patna /events /events/2099-01-nope /events/2026-12-aurangabad-gau-samman-bhagwat-katha; do
+            curl -s -o p.html -w "%{http_code} $u " "$B$u"; grep -o '<title>[^<]*' p.html | head -1 | tr -d '\n'; echo " $(grep -o '"startDate":"[^"]*"' p.html | head -1)"
+          done
+          echo "LOCS $(curl -s $B/sitemap.xml | grep -c '<loc>')"
