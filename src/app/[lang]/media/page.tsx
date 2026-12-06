@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { meta } from "@/content/meta";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
@@ -30,7 +31,7 @@ const lib = {
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return pageMetadata({ locale, path: "/media", title: getDictionary(locale).media.title, description: intro[locale] });
+  return pageMetadata({ locale, path: "/media", ...meta.media[locale] });
 }
 
 export default async function Media() {

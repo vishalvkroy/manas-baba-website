@@ -12,7 +12,8 @@ import { scriptures, teachCopy } from "@/content/teachings";
 export async function generateMetadata() {
   const locale = await getLocale();
   const c = teachCopy[locale];
-  return pageMetadata({ locale, path: "/teachings", title: c.title, description: c.intro });
+  // Until a few real teachings exist the page is a placeholder list, so it stays out of search (audit M4).
+  return pageMetadata({ locale, path: "/teachings", title: c.title, description: c.intro, noindex: (await getTeachings()).length < 3 });
 }
 
 export default async function Teachings() {

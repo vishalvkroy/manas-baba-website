@@ -26,7 +26,8 @@ export function pageMetadata({ locale, path, title, description, image, noindex 
       alternateLocale: locale === "hi" ? "en_IN" : "hi_IN",
       title: title ?? dict.siteName,
       description,
-      ...(image && { images: [image] }),
+      // Setting openGraph here replaces the inherited one, so fall back to the site card explicitly.
+      images: [image ?? localePath(locale, "/opengraph-image")],
     },
     twitter: { card: "summary_large_image" },
     ...(noindex && { robots: { index: false, follow: true } }),

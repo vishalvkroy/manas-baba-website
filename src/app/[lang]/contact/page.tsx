@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { meta } from "@/content/meta";
 import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -13,8 +14,7 @@ import { BookingForm } from "@/components/BookingForm";
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  const dict = getDictionary(locale);
-  return pageMetadata({ locale, path: "/contact", title: dict.contact.title, description: dict.form.intro });
+  return pageMetadata({ locale, path: "/contact", ...meta.contact[locale] });
 }
 
 export default async function Contact() {

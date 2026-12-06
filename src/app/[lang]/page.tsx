@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { meta } from "@/content/meta";
 import Link from "next/link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
@@ -16,8 +17,7 @@ import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  const p = await getProfile();
-  return pageMetadata({ locale, path: "/", description: t(p.shortBio, locale) });
+  return pageMetadata({ locale, path: "/", description: meta.home[locale].description });
 }
 
 const copy = {
@@ -118,7 +118,7 @@ export default async function Home() {
           {kathas.map((k, i) => (
             <li key={k.slug} className="reveal border-b border-gold/40">
               <Link href={localePath(locale, `/katha/${k.slug}`)} className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[5rem_1fr_auto] sm:gap-8">
-                <span className="font-display text-3xl text-gold sm:text-4xl">{num(i + 1)}</span>
+                <span className="font-display text-3xl text-gold-ink sm:text-4xl">{num(i + 1)}</span>
                 <span>
                   <span className="block font-display text-2xl text-accent group-hover:text-brand sm:text-3xl">{t(k.name, locale)}</span>
                   <span className="mt-1 block text-ink-soft">{t(k.summary, locale)}</span>

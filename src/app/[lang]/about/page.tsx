@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { meta } from "@/content/meta";
 import { t } from "@/i18n/config";
 import { photos } from "@/content/photos";
 import { getDictionary } from "@/i18n/dictionary";
@@ -10,8 +11,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  const p = await getProfile();
-  return pageMetadata({ locale, path: "/about", title: getDictionary(locale).nav.about, description: t(p.shortBio, locale) });
+  return pageMetadata({ locale, path: "/about", ...meta.about[locale] });
 }
 
 export default async function About() {

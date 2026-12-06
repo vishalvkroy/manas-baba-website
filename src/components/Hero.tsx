@@ -94,7 +94,7 @@ export function Hero({ locale, profile, next, katha, stateName }: {
                   <span className="mt-1 text-sm">{dayMonth(next.start, locale).month}</span>
                 </span>
                 <span className="min-w-0 flex-1 px-4 py-3">
-                  <span className="kicker block text-[#8a6d33]">{c.next}</span>
+                  <span className="kicker block text-gold-ink">{c.next}</span>
                   <span className="block truncate font-display text-xl text-accent">{t(katha.name, locale)}</span>
                   <span className="block truncate text-sm text-ink-soft">{dateRange(next.start, next.end, locale)} • {t(next.city, locale)}{stateName && `, ${stateName}`}</span>
                 </span>

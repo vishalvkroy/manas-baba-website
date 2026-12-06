@@ -1,4 +1,5 @@
 import { getDictionary } from "@/i18n/dictionary";
+import { meta } from "@/content/meta";
 import { getLocale } from "@/i18n/server";
 import { getKathas } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ const intro = {
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return pageMetadata({ locale, path: "/katha", title: getDictionary(locale).katha.title, description: intro[locale] });
+  return pageMetadata({ locale, path: "/katha", ...meta.katha[locale] });
 }
 
 export default async function KathaList() {

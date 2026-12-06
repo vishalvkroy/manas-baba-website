@@ -1,4 +1,5 @@
 import { getDictionary } from "@/i18n/dictionary";
+import { meta } from "@/content/meta";
 import { getLocale } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/Section";
@@ -12,7 +13,7 @@ const head = {
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return pageMetadata({ locale, path: "/events", title: getDictionary(locale).events.title, description: head[locale].intro });
+  return pageMetadata({ locale, path: "/events", ...meta.events[locale] });
 }
 
 export default async function Events() {
