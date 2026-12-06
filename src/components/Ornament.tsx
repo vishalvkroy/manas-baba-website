@@ -55,3 +55,42 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
     </p>
   );
 }
+
+/* Toran: a marigold-and-mango-leaf garland, the festive doorway hanging. One 96px tile, repeated by an SVG pattern. */
+const bead = (t: number) => [96 * t, 6 * (1 - t) ** 2 + 2 * (1 - t) * t * 34 + 6 * t * t] as const;
+const BEADS = [0.06, 0.18, 0.3, 0.42, 0.58, 0.7, 0.82, 0.94].map(bead);
+const Marigold = ({ x, y, r = 4.6 }: { x: number; y: number; r?: number }) => (
+  <g><circle cx={x} cy={y} r={r} fill="#e1861d" /><circle cx={x} cy={y} r={r * .62} fill="#f3b23c" /><circle cx={x} cy={y} r={r} fill="none" stroke="#b25e12" strokeWidth=".6" strokeDasharray="1.2 1.4" /></g>
+);
+const Leaf = ({ x }: { x: number }) => <path d={`M${x} 5c6 7 6 18 0 27c-6-9-6-20 0-27Z`} fill="#3f6b3c" stroke="#2c4d2a" strokeWidth=".6" />;
+
+export function Toran({ className = "", id = "toran" }: { className?: string; id?: string }) {
+  return (
+    <svg className={className} aria-hidden height="64" width="100%" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <pattern id={id} width="96" height="64" patternUnits="userSpaceOnUse" x="50%">
+          <Leaf x={24} /><Leaf x={72} />
+          <path d="M0 6Q48 34 96 6" fill="none" stroke="#b89554" strokeWidth=".8" />
+          {BEADS.map(([x, y]) => <Marigold key={x} x={x} y={y} />)}
+          <path d="M48 21V52" stroke="#b89554" strokeWidth=".8" />
+          <Marigold x={48} y={30} r={4} /><Marigold x={48} y={39} r={3.6} /><Marigold x={48} y={47} r={3.2} />
+          <path d="M48 51c3 3 3 7 0 10c-3-3-3-7 0-10Z" fill="#c0392b" />
+        </pattern>
+      </defs>
+      <path d="M0 2.5H100000" stroke="#b89554" strokeWidth="2" />
+      <rect width="100%" height="64" fill={`url(#${id})`} className="toran-sway" />
+    </svg>
+  );
+}
+
+/** A clay diya with a flickering flame. */
+export function Diya({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 60" className={className} aria-hidden>
+      <defs><radialGradient id="diya-glow"><stop offset="0" stopColor="#ffcf6b" stopOpacity=".75" /><stop offset="1" stopColor="#ffcf6b" stopOpacity="0" /></radialGradient></defs>
+      <circle cx="30" cy="24" r="22" fill="url(#diya-glow)" className="diya-glow" />
+      <g className="diya-flame"><path d="M30 10c5 7 6 13 0 19c-6-6-5-12 0-19Z" fill="#ffb02e" /><path d="M30 17c2.5 4 3 7 0 10c-3-3-2.5-6 0-10Z" fill="#fff1c2" /></g>
+      <path d="M8 31h44c-2 12-11 18-22 18S10 43 8 31Z" fill="#a5561c" /><path d="M8 31h44" stroke="#d9b978" strokeWidth="1.5" /><path d="M14 38c10 4 22 4 32 0" stroke="#d9b978" strokeWidth=".8" fill="none" />
+    </svg>
+  );
+}
