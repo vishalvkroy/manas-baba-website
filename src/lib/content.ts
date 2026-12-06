@@ -8,6 +8,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { events as localEvents, kathas, profile, seva, states, videos as localVideos } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";
+import { archive, type PastKatha } from "@/content/archive";
+import type { L10n } from "@/i18n/config";
 import type { KathaEvent, Message, Promo, PromoPlace, Teaching } from "@/content/types";
 import { channelVideos } from "./youtube";
 import { sanityEvents, sanityGallery, sanityMessages, sanityPromos, sanitySettings, sanityTeachings, sanityVideos } from "./sanity";
@@ -161,3 +163,22 @@ export async function getTeachings(): Promise<Teaching[]> {
   return (await sanityTeachings()) ?? [];
 }
 export const getTeaching = async (slug: string) => (await getTeachings()).find((x) => x.slug === slug);
+
+/** Past kathas from the YouTube archive (src/content/archive.ts), optionally for one state. */
+export const getArchive = async (state?: string) => (state ? archive.filter((a) => a.state === state) : archive);
+
+/**
+ * Districts that get their own landing page: at least two real kathas there, so each page has
+ * substance (Search Console flags thin, near-duplicate location pages as doorways).
+ */
+export async function getDistricts(state?: string) {
+  const map = new Map<string, { slug: string; state: string; name: L10n; kathas: PastKatha[] }>();
+  for (const a of await getArchive(state)) {
+    if (!a.district) continue;
+    const d = map.get(a.district.slug) ?? { ...a.district, state: a.state, kathas: [] };
+    d.kathas.push(a);
+    map.set(a.district.slug, d);
+  }
+  return [...map.values()].filter((d) => d.kathas.length >= 2);
+}
+export const getDistrict = async (state: string, slug: string) => (await getDistricts(state)).find((d) => d.slug === slug);

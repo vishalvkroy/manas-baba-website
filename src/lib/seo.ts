@@ -3,10 +3,12 @@ import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { SITE_URL } from "./site";
 
-type PageMeta = { locale: Locale; path: string; title?: string; description: string; image?: string };
+type PageMeta = { locale: Locale; path: string; title?: string; description: string; image?: string;
+  /** Keep this page out of search (thin or unreviewed content); links are still followed. */
+  noindex?: boolean };
 
 /** Per-page metadata with canonical URL and hreflang pairs for Hindi and English. */
-export function pageMetadata({ locale, path, title, description, image }: PageMeta): Metadata {
+export function pageMetadata({ locale, path, title, description, image, noindex }: PageMeta): Metadata {
   const dict = getDictionary(locale);
   const url = localePath(locale, path);
   return {
@@ -27,6 +29,7 @@ export function pageMetadata({ locale, path, title, description, image }: PageMe
       ...(image && { images: [image] }),
     },
     twitter: { card: "summary_large_image" },
+    ...(noindex && { robots: { index: false, follow: true } }),
   };
 }
 

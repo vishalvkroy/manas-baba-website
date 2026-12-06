@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const dict = getDictionary(locale);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: dict.siteName, template: `%s | ${dict.siteShort}` },
+    title: { default: dict.siteName, template: `%s | ${dict.siteName}` },
     applicationName: dict.siteName,
     formatDetection: { telephone: false },
     robots: process.env.NEXT_PUBLIC_NOINDEX ? { index: false, follow: false } : undefined,

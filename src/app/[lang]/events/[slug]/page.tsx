@@ -283,7 +283,7 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
           <div className="mt-3"><Divider /></div>
           <p className="mt-4 text-lg text-ink-soft">{d.hostText}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href={localePath(locale, "/contact#book")} className="btn btn-primary">{dict.cta.book}</Link>
+            <Link href={localePath(locale, "/katha-aayojan#book")} className="btn btn-primary">{dict.cta.book}</Link>
             <Link href={localePath(locale, "/events")} className="btn btn-ghost">{dict.cta.allEvents}</Link>
           </div>
         </div>

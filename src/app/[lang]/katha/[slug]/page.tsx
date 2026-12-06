@@ -47,7 +47,7 @@ export default async function KathaPage({ params }: PageProps<"/[lang]/katha/[sl
             <div><dt className="text-sm text-ink-soft">{dict.katha.duration}</dt><dd className="text-xl font-semibold">{k.days} {dict.katha.days}</dd></div>
             <div><dt className="text-sm text-ink-soft">{dict.events.dates}</dt><dd>{t(k.schedule, locale)}</dd></div>
           </dl>
-          <Link href={localePath(locale, "/contact#book")} className="btn btn-primary mt-6 w-full">{dict.cta.book}</Link>
+          <Link href={localePath(locale, "/katha-aayojan#book")} className="btn btn-primary mt-6 w-full">{dict.cta.book}</Link>
         </aside>
       </div>
       {next.length > 0 && (

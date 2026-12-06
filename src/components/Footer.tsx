@@ -26,6 +26,8 @@ export async function Footer({ locale }: { locale: Locale }) {
               <li key={key}><Link href={localePath(locale, path)} className="opacity-90 hover:underline">{dict.nav[key]}</Link></li>
             ))}
             <li><Link href={localePath(locale, "/teachings")} className="opacity-90 hover:underline">{locale === "hi" ? "शिक्षाएँ" : "Teachings"}</Link></li>
+            <li><Link href={localePath(locale, "/katha-aayojan")} className="opacity-90 hover:underline">{locale === "hi" ? "कथा आयोजन" : "Book a katha"}</Link></li>
+            <li><Link href={localePath(locale, "/guide")} className="opacity-90 hover:underline">{locale === "hi" ? "आयोजन मार्गदर्शिका" : "Organiser's guide"}</Link></li>
           </ul>
         </nav>
         <address className="not-italic opacity-90">

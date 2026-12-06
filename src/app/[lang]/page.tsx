@@ -202,7 +202,7 @@ export default async function Home() {
               ))}
             </ul>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Link href={localePath(locale, "/contact#book")} className="btn btn-primary">{dict.cta.book}</Link>
+              <Link href={localePath(locale, "/katha-aayojan#book")} className="btn btn-primary">{dict.cta.book}</Link>
               <a href={`https://wa.me/${p.whatsapp}`} rel="noopener" className="btn btn-ghost">{dict.cta.whatsapp}</a>
             </div>
           </div>

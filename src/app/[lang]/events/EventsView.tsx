@@ -23,7 +23,7 @@ const copy = {
 } as const;
 
 /** Shared by /events and /events/state/[state]. State pages stay real URLs, so each is indexable. */
-export async function EventsView({ locale, state }: { locale: Locale; state?: string }) {
+export async function EventsView({ locale, state, children }: { locale: Locale; state?: string; children?: React.ReactNode }) {
   const dict = getDictionary(locale);
   const c = copy[locale];
   const [{ upcoming, past }, states, kathas, spot, today] = await Promise.all([getEventsSplit(state), getStates(), getKathas(), getSpotlight("events"), getToday()]);
@@ -63,12 +63,14 @@ export async function EventsView({ locale, state }: { locale: Locale; state?: st
         </nav>
       </section>
 
+      {children}
+
       <section aria-labelledby="host-h" className="section-dark text-paper">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:py-20">
           <div className="folio px-6 py-12 text-center sm:px-14"><FolioCorners />
             <h2 id="host-h" className="h-section">{c.host}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-paper/80">{c.hostText}</p>
-            <Link href={`${localePath(locale, "/contact")}#book`} className="btn btn-primary mt-8">{c.hostCta} <span className="arr" aria-hidden>→</span></Link>
+            <Link href={localePath(locale, "/katha-aayojan")} className="btn btn-primary mt-8">{c.hostCta} <span className="arr" aria-hidden>→</span></Link>
           </div>
         </div>
       </section>
