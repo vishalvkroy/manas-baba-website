@@ -1,4 +1,4 @@
-# One-off read-only check of the new event pages on the preview site.
+# Read-only mobile Lighthouse runs against the Cloudflare preview.
 name: Smoke test live site
 on:
   push:
@@ -6,14 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
-  pages:
+  lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
+      - run: npm i -g lighthouse@12.6.1 >/dev/null 2>&1
       - run: |
           B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          for u in / /en /katha-aayojan /events /media /admin /admin/login /admin/export /robots.txt; do
-            printf "%s %s\n" "$(curl -s -o p.html -w '%{http_code}' -H 'Cookie: _ga=GA1.1.1; theme=dark' "$B$u")" "$u (with cookie) $(grep -o 'ADMIN_PASSWORD\|लॉग इन करें' p.html | head -1)"
+          curl -s -o /dev/null $B/; curl -s -o /dev/null $B/en
+          for u in / / /en /katha-aayojan; do
+            lighthouse "$B$u" --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=r.json --quiet || true
+            node -e '
+            const r=require("./r.json"),a=r.audits;
+            console.log("\n#### '"$u"' score",r.categories.performance.score);
+            for(const k of ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index","server-response-time"])console.log(k,a[k].displayValue);
+            console.log("LCP el",(a["largest-contentful-paint-element"].details?.items?.[0]?.items?.[0]?.node?.snippet||"").slice(0,160));
+            console.log("LCP phases",JSON.stringify(a["largest-contentful-paint-element"].details?.items?.[1]?.items));
+            console.log("render-blocking",JSON.stringify(a["render-blocking-insight"]?.details?.items?.map(i=>[i.url.slice(-40),i.wastedMs])));
+            console.log(a["network-requests"].details.items.slice(0,22).map(i=>[i.url.slice(-60),i.resourceType,Math.round(i.transferSize/1024)+"K",Math.round(i.networkRequestTime),Math.round(i.networkEndTime),i.priority].join(" ")).join("\n"));'
           done
-          curl -s -o /dev/null -w "%{http_code} %{redirect_url} /admin no cookie\n" $B/admin
-          curl -s $B/robots.txt
