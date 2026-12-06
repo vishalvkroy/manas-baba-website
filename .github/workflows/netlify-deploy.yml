@@ -1,11 +1,10 @@
 # Deploys to Netlify from GitHub Actions.
 # Netlify's free plan refuses Git-triggered builds of commits from
 # non-member authors on private repos; a CLI deploy is not subject to that.
+# Manual only: each production deploy costs 15 of the free plan's 300 monthly credits.
 name: Netlify deploy
 
 on:
-  push:
-    branches: [feat/nextjs-prototype]
   workflow_dispatch:
 
 concurrency:
