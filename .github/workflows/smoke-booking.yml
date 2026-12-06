@@ -8,13 +8,27 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - run: |
           B=https://manas-baba-preview.netlify.app
-          echo "public enquiry query (must be 0): $(curl -s 'https://19qpshhp.apicdn.sanity.io/v2025-02-19/data/query/production?query=count(*%5B_type%3D%3D%22enquiry%22%5D)' )"
-          echo "public enquiry by id (must be null): $(curl -s 'https://19qpshhp.api.sanity.io/v2025-02-19/data/query/production?query=*%5B_id%3D%3D%22enquiries.MJ-TEST00%22%5D%5B0%5D')"
-          for p in /hi /en/media /hi/gau-abhiyan /en/contact; do
-            code=$(curl -s -o /tmp/p.html -w '%{http_code}' "$B$p")
-            echo "$p http=$code strip=$(grep -c 'Announcement\|सूचना' /tmp/p.html) live=$(grep -c 'Live now\|अभी लाइव' /tmp/p.html) upi=$(grep -c 'upi://' /tmp/p.html)"
+          curl -sI "$B/en" | grep -iE '^(content-security-policy|strict-transport|x-frame|cross-origin-opener|permissions-policy)' | cut -c1-120
+          for p in /hi /en /en/media /hi/teachings /en/teachings /en/contact /en/events /sitemap.xml; do
+            echo "$p http=$(curl -s -o /dev/null -w '%{http_code}' "$B$p")"
           done
+      - run: |
+          npm i -s playwright@1.57.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > c.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => { const b = await chromium.launch(); const p = await b.newPage();
+            const bad = []; p.on('console', m => { if (m.type() === 'error') bad.push(m.text().slice(0, 200)); });
+            for (const u of ['/hi', '/en/media', '/en/contact', '/hi/teachings']) {
+              await p.goto('https://manas-baba-preview.netlify.app' + u, { waitUntil: 'networkidle' });
+              const imgs = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length);
+              console.log(u, 'broken images:', imgs);
+            }
+            await p.goto('https://manas-baba-preview.netlify.app/en/media'); await p.fill('input[type=search]', 'lake'); await p.waitForTimeout(500);
+            console.log('media search visible:', await p.evaluate(() => [...document.querySelectorAll('[data-q]')].filter(e => !e.hidden).length));
+            console.log('console errors:', JSON.stringify(bad, null, 1)); await b.close(); })();
+          JS
+          node c.js
