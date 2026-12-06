@@ -1,4 +1,4 @@
-# One-off read-only data collection: public YouTube channel snapshot.
+# One-off read-only check of new SEO pages on the preview site.
 name: Smoke test live site
 on:
   push:
@@ -6,10 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  youtube:
+  pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q yt-dlp==2025.11.12
-      - run: python3 .github/scripts/yt_channel.py
+      - run: |
+          B=https://manas-baba-preview.netlify.app
+          for u in /katha-aayojan /en/katha-aayojan /guide /guide/bhagwat-katha-kharcha /guide/kalash-yatra /events/state/bihar /events/state/bihar/patna /en/events/state/uttar-pradesh/sonbhadra /events/state/bihar/aurangabad /sitemap.xml; do
+            curl -s -o p.html -w "%{http_code} $u " "$B$u"; grep -o '<title>[^<]*' p.html | head -1; grep -o '<meta name="robots"[^>]*>' p.html | head -1; grep -o '"@type":"[A-Za-z]*"' p.html | sort -u | tr '\n' ' '; echo
+          done
+          curl -s $B/sitemap.xml | grep -c '<loc>'
