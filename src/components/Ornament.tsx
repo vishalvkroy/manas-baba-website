@@ -10,14 +10,20 @@ export function Lotus({ className = "", title }: { className?: string; title?: s
   );
 }
 
-export function Divider() {
+/** Manuscript rule: two hairlines meeting at a small diamond. */
+export function Divider({ className = "justify-center" }: { className?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 text-gold" aria-hidden>
-      <span className="reveal-line h-px w-16 origin-right bg-current opacity-50" />
-      <Lotus className="h-6 w-10" />
-      <span className="reveal-line h-px w-16 origin-left bg-current opacity-50" />
+    <div className={`flex items-center gap-3 text-gold ${className}`} aria-hidden>
+      <span className="reveal-line h-px w-14 origin-right bg-current opacity-60" />
+      <span className="h-2 w-2 rotate-45 border border-current" />
+      <span className="reveal-line h-px w-14 origin-left bg-current opacity-60" />
     </div>
   );
+}
+
+/** Gold folio frame corners; place inside an element with the .folio class. */
+export function FolioCorners() {
+  return <><span className="corner tl" aria-hidden /><span className="corner tr" aria-hidden /><span className="corner bl" aria-hidden /><span className="corner br" aria-hidden /></>;
 }
 
 /** Ogee arch of a temple jharokha. One path drives the frame, the inner rule and the photo mask. */
@@ -40,13 +46,12 @@ export function Mandala({ className }: { className: string }) {
   );
 }
 
-/** Small gold label above section titles: ◆ text ◆ */
+/** Small label above section titles: — TEXT */
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`flex items-center justify-center gap-3 text-sm font-semibold text-gold ${className}`}>
-      <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden />
+    <p className={`kicker flex items-center justify-center gap-3 text-gold-ink ${className}`}>
+      <span className="h-px w-6 bg-current opacity-60" aria-hidden />
       {children}
-      <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden />
     </p>
   );
 }

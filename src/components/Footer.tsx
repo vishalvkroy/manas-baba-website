@@ -6,7 +6,6 @@ import { getProfile } from "@/lib/content";
 import { prettyPhone } from "@/lib/format";
 import logo from "@/assets/logo.jpg";
 import { navItems } from "./Header";
-import { Mandala } from "./Ornament";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -14,7 +13,6 @@ export async function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="relative isolate overflow-hidden pb-24 text-paper md:pb-0">
       <div className="section-dark absolute inset-0 -z-20 border-t-2 border-gold/50" aria-hidden />
-      <Mandala className="pointer-events-none absolute -bottom-48 -left-48 -z-10 w-[34rem] text-gold/10" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <Image src={logo} alt="" width={96} height={96} className="h-24 w-24 rounded-2xl ring-1 ring-gold/50 shadow-xl" />

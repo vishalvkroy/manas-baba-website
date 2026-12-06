@@ -20,7 +20,7 @@ export function Header({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const other = locale === "hi" ? "en" : "hi";
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+    <header className="sticky top-0 z-30 border-b border-gold/30 bg-paper/92 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
         <Link href={localePath(locale)} className="flex min-w-0 items-center gap-2 text-accent">
           <Image src={logo} alt="" width={44} height={44} priority className="h-10 w-10 shrink-0 rounded-xl shadow-sm ring-1 ring-gold/40 sm:h-11 sm:w-11" />
@@ -30,7 +30,7 @@ export function Header({ locale }: { locale: Locale }) {
           <ul className="flex items-center gap-1">
             {navItems.map(([key, path]) => (
               <li key={key}>
-                <Link href={localePath(locale, path)} className="rounded-full px-3 py-2 font-medium hover:bg-paper-2 hover:text-brand">
+                <Link href={localePath(locale, path)} className="row-link px-3 py-2 font-medium hover:text-brand">
                   {dict.nav[key]}
                 </Link>
               </li>

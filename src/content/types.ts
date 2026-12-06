@@ -51,6 +51,8 @@ export type KathaEvent = {
   guests?: { name: L10n; role: L10n }[];
   /** Organiser's mobile for local enquiries, digits with country code (e.g. 916202721229). */
   contact?: string;
+  /** Travel and stay notes confirmed by the organiser. */
+  travel?: L10n;
   /** First session of the day, IST "HH:MM", for calendar and search data. */
   startTime?: string;
 };
@@ -89,7 +91,7 @@ export type Message = {
 
 export type Seva = { slug: string; group: "gau" | "seva"; name: L10n; summary: L10n; points: L10n[] };
 
-export type Video = { youtubeId: string; title: L10n; katha?: Katha["slug"] };
+export type Video = { youtubeId: string; title: L10n; katha?: Katha["slug"]; eventSlug?: string };
 
 export type Profile = {
   name: L10n;

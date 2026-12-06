@@ -1,49 +1,48 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Direction A "Vrindavan Saffron" is the default;
- * Direction B "Temple Ivory" is [data-theme="ivory"]. Components use only these tokens.
+ * Brand tokens (Master Brand brief, Dec 2026). Components use only these tokens.
+ * Saffron #C66B26 and gold #B89554 are decorative; text and button fills use the deeper
+ * --brand / --gold-ink so every pairing meets WCAG AA on ivory.
  */
 :root {
-  --paper: #fff8ee;
-  --paper-2: #fdecd3;
-  --ink: #2b1a12;
-  --ink-soft: #6b4a3a;
-  --brand: #c2410c;      /* saffron, AA on paper for large text and buttons */
+  --paper: #f8f4ea;      /* warm ivory */
+  --paper-2: #efe6d3;    /* sandstone */
+  --paper-3: #e6d9bf;    /* warm beige */
+  --ink: #26231f;        /* charcoal */
+  --ink-soft: #5e554a;
+  --saffron: #c66b26;
+  --brand: #a5561c;      /* deep saffron: buttons, links (5.3:1 with white) */
   --brand-ink: #ffffff;
-  --accent: #8a1c1c;     /* maroon */
-  --gold: #b7791f;
-  --line: #ecd5b5;
-  --card: #ffffff;
+  --accent: #542b2a;     /* deep maroon: headings */
+  --gold: #b89554;       /* antique gold: rules, ornament */
+  --gold-ink: #8a6d33;   /* gold for small text on ivory */
+  --forest: #2f4a3a;
+  --line: #e2d5bb;
+  --card: #fffdf8;
+  --maroon-1: #3d1f1e;
+  --maroon-2: #542b2a;
   color-scheme: light;
-}
-
-[data-theme="ivory"] {
-  --paper: #fbf8f2;
-  --paper-2: #f1e9da;
-  --ink: #2a2118;
-  --ink-soft: #5f5244;
-  --brand: #7a4e12;
-  --brand-ink: #ffffff;
-  --accent: #4a3424;
-  --gold: #a67c2e;
-  --line: #e3d6bf;
-  --card: #fffdf9;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-saffron: var(--saffron);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-accent: var(--accent);
   --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-forest: var(--forest);
   --color-line: var(--line);
   --color-card: var(--card);
-  --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-display), var(--font-body), serif;
+  --font-sans: var(--font-body), var(--font-deva), system-ui, sans-serif;
+  /* Latin glyphs in Cormorant, Devanagari falls through to Tiro. */
+  --font-display: var(--font-serif), var(--font-display-deva), Georgia, serif;
 }
 
 html {
@@ -55,13 +54,19 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-size: 1.0625rem; /* 17px minimum body size for elder readers */
-  line-height: 1.7;
+  line-height: 1.75;
   text-rendering: optimizeLegibility;
 }
 
 /* Fluid display headings; capped so long Devanagari words never overflow on phones. */
-.h-display { font-family: var(--font-display); font-size: clamp(2rem, 1.2rem + 4vw, 4rem); line-height: 1.2; }
-.h-section { font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.3; }
+.h-display { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 1.3rem + 4vw, 4.4rem); line-height: 1.12; letter-spacing: -.01em; }
+.h-section { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem); line-height: 1.22; }
+:lang(hi) .h-display, :lang(hi) .h-section { letter-spacing: 0; line-height: 1.35; } /* Devanagari needs room for matras */
+/* Small caps label used above headings (English tracks out; Hindi must not). */
+.kicker { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+:lang(hi) .kicker { letter-spacing: 0; font-size: .95rem; }
+/* Readable measure for editorial copy. */
+.prose-measure { max-width: 62ch; }
 
 /* Paper grain: a 1KB inline SVG noise at 4% opacity. */
 .grain { position: relative; isolation: isolate; }
@@ -79,7 +84,6 @@ body {
       animation-range: entry 0% entry 40%;
     }
   }
-  .hero-word { display: inline-block; animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
 }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -88,15 +92,31 @@ body {
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 48px; padding: .65rem 1.4rem; border-radius: 999px; font-weight: 600;
-  transition: transform .15s ease, background-color .15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; padding: .7rem 1.5rem; border-radius: .25rem; font-weight: 600; letter-spacing: .01em;
+  transition: transform .2s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
 }
-.btn:active { transform: scale(.97); }
+.btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--brand); color: var(--brand-ink); }
 .btn-primary:hover { background: var(--accent); }
-.btn-ghost { border: 1.5px solid var(--brand); color: var(--brand); }
-.btn-ghost:hover { background: var(--paper-2); }
+.btn-ghost { border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent); }
+.btn-ghost:hover { border-color: var(--accent); background: color-mix(in oklab, var(--paper-2) 70%, transparent); }
+.btn-light { border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); color: var(--paper); }
+.btn-light:hover { background: rgb(255 255 255 / .08); border-color: var(--gold); }
+/* Arrow nudges on hover. */
+.btn .arr, .link-arrow .arr { transition: transform .25s ease; }
+.btn:hover .arr, .link-arrow:hover .arr, .group:hover .arr { transform: translateX(3px); }
+.link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--brand); }
+
+/* Manuscript folio frame: a gold hairline with an inner rule and small diamond corners. */
+.folio { position: relative; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); }
+.folio::before { content: ""; position: absolute; inset: 6px; border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent); pointer-events: none; }
+.folio > .corner { position: absolute; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+.folio > .tl { top: -5px; left: -5px; } .folio > .tr { top: -5px; right: -5px; }
+.folio > .bl { bottom: -5px; left: -5px; } .folio > .br { bottom: -5px; right: -5px; }
+
+/* Consistent image treatment: a warm, slightly lifted tone on every photo and thumbnail. */
+.img-warm { filter: saturate(.92) contrast(1.02) sepia(.06); }
 
 .field { display: grid; gap: .35rem; }
 .field label { font-weight: 600; font-size: .95rem; }
@@ -107,75 +127,37 @@ body {
 .field [aria-invalid="true"] { border-color: #b91c1c; }
 .field .err { color: #b91c1c; font-size: .875rem; }
 
-/* ---------- Hero: temple jharokha at dusk ---------- */
-:root { --hero-1: #3b0d0b; --hero-2: #6e1a12; --hero-glow: #e0661c; }
-[data-theme="ivory"] { --hero-1: #2a1d12; --hero-2: #4a3424; --hero-glow: #c8902f; }
+/* ---------- Hero ---------- */
+:root { --hero-1: var(--maroon-1); --hero-2: var(--maroon-2); --hero-glow: #8a4a26; }
+.hero-verse { word-spacing: .3em; } /* no letter-spacing: it breaks Devanagari conjuncts */
+.ticket { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; box-shadow: 0 18px 40px -24px rgb(38 35 31 / .45); }
 
-.hero { background: var(--hero-1); }
-.hero-glow {
-  background:
-    radial-gradient(60% 45% at 50% 38%, color-mix(in oklab, var(--hero-glow) 55%, transparent), transparent 70%),
-    radial-gradient(120% 80% at 50% 110%, var(--hero-2), transparent 60%),
-    linear-gradient(var(--hero-1), var(--hero-2));
-}
-.hero-photo-fade { background: linear-gradient(to top, var(--hero-1), color-mix(in oklab, var(--hero-1) 55%, transparent) 45%, transparent); }
-.hero-photo { background: radial-gradient(80% 60% at 50% 35%, color-mix(in oklab, var(--hero-glow) 35%, var(--hero-2)), var(--hero-1)); }
-.hero-verse { font-size: clamp(1rem, .9rem + .5vw, 1.25rem); word-spacing: .3em; } /* no letter-spacing: it breaks Devanagari conjuncts */
-.hero-name {
-  font-size: clamp(2.6rem, 1.4rem + 6vw, 5.5rem); line-height: 1.1;
-  color: var(--paper); text-shadow: 0 4px 24px rgb(0 0 0 / .45);
-}
-.ticket {
-  background: var(--card); border-radius: 1rem; overflow: hidden;
-  box-shadow: 0 12px 40px rgb(0 0 0 / .35);
-  /* notched ticket edges */
-  mask: radial-gradient(circle 10px at 5rem 0, #0000 98%, #000) top / 100% 51% no-repeat,
-        radial-gradient(circle 10px at 5rem 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-}
-.ribbon { overflow: hidden; }
-
+/* Entrance: text rises in sequence, the portrait unveils from the bottom. Once, on load. */
 @media (prefers-reduced-motion: no-preference) {
-  .mandala-spin { animation: spin 140s linear infinite; }
-  .marquee { animation: marquee 40s linear infinite; }
+  .enter { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  .unveil { animation: unveil 1.3s cubic-bezier(.2,.7,.2,1) .15s both; }
 }
-@keyframes spin { to { rotate: 360deg; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/*
- * Scroll-linked hero (premium-frontend-ui "cinematic pacing", zero JS):
- * as the hero scrolls away the arch sinks and softens, the mandala turns, the name drifts up
- * and the glow dims. Only transform/opacity animate, so it stays on the compositor.
- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .hero { view-timeline: --hero block; }
-    .hero-arch, .hero-mandala, .hero-title, .hero-glow {
-      animation-timing-function: linear; animation-fill-mode: both;
-      animation-timeline: --hero; animation-range: exit 0% exit 100%;
-    }
-    .hero-arch { animation-name: arch-out; }
-    .hero-mandala { animation-name: mandala-turn; }
-    .hero-title { animation-name: title-drift; }
-    .hero-glow { animation-name: glow-dim; }
-
-    /* Section headings draw their lotus divider in as they arrive. */
+    /* Section headings draw their rule in as they arrive. */
     .reveal-line { animation: line-in linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    /* Images reveal softly as they scroll in. */
+    .reveal-img { animation: img-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
-@keyframes arch-out { to { transform: translateY(18%) scale(.88); opacity: .35; } }
-@keyframes mandala-turn { to { transform: rotate(120deg) scale(1.15); } }
-@keyframes title-drift { to { transform: translateY(-40%); opacity: .2; } }
-@keyframes glow-dim { to { opacity: .35; } }
 @keyframes line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes img-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
 /* ---------- Shared temple language for sections ---------- */
 .section-dark {
+  /* On maroon, gold text lightens so small labels stay readable. */
+  --gold-ink: #d9b978;
   background:
-    radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--hero-glow) 28%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--hero-glow) 22%, transparent), transparent 70%),
     linear-gradient(var(--hero-1), var(--hero-2));
 }
-/* Scalloped toran edge hanging below a dark band: semicircles from one radial gradient, no images. */
-.toran-down { height: 8px; background: radial-gradient(circle at 50% 0, var(--hero-2) 7.5px, transparent 8px) 0 0 / 16px 16px repeat-x; }
 
 /* Arch-topped card used for katha. */
 .arch-card { border-radius: 999px 999px 1.25rem 1.25rem; }
@@ -186,5 +168,8 @@ body {
 
 /* Diya-flicker glow on primary buttons (desktop pointer only). */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .btn-primary:hover { box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent), 0 8px 30px color-mix(in oklab, var(--hero-glow) 45%, transparent); }
+  .btn-primary:hover { box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--accent) 70%, transparent); }
+  /* Slow, gentle zoom on editorial images. */
+  .zoom-img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .group:hover .zoom-img { transform: scale(1.035); }
 }

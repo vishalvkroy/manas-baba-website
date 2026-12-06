@@ -2,89 +2,85 @@ import Image from "next/image";
 import Link from "next/link";
 import { photos } from "@/content/photos";
 import { localePath, t, type Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionary";
 import type { Katha, KathaEvent, Profile } from "@/content/types";
 import { dateRange, dayMonth } from "@/lib/format";
-import { ARCH, ARCH_MASK as MASK, Mandala } from "./Ornament";
+import { Divider, FolioCorners } from "./Ornament";
 
-export function Hero({ locale, profile, next, katha, stateName, ribbon }: {
-  locale: Locale; profile: Profile; next?: KathaEvent; katha?: Katha; stateName?: string; ribbon: string[];
+const copy = {
+  hi: {
+    kicker: "श्रीमद्भागवत कथा • श्रीराम कथा • सत्संग",
+    headline: "परम श्रद्धा, भक्ति और ज्ञान की दिव्य यात्रा",
+    text: "श्रीमद्भागवत कथा एवं आध्यात्मिक विचारों के माध्यम से जीवन में भक्ति, ज्ञान और सद्भाव का संदेश।",
+    events: "आगामी आयोजन देखें", journey: "जीवन यात्रा जानें", next: "अगली कथा",
+  },
+  en: {
+    kicker: "Bhagwat Katha • Ram Katha • Satsang",
+    headline: "A Journey Through Devotion, Wisdom & Sanatan Heritage",
+    text: "A message of devotion, wisdom and harmony for everyday life, through Shrimad Bhagwat Katha and spiritual discourse.",
+    events: "Explore Upcoming Events", journey: "Discover His Journey", next: "Next katha",
+  },
+} as const;
+
+const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
+
+/** Editorial hero: name and promise on ivory, a large portrait in a manuscript frame, the next katha below. */
+export function Hero({ locale, profile, next, katha, stateName }: {
+  locale: Locale; profile: Profile; next?: KathaEvent; katha?: Katha; stateName?: string;
 }) {
-  const dict = getDictionary(locale);
-  const [first, ...rest] = t(profile.name, locale).split(" ");
-  // "बाल व्यास" / "Bal Vyas" sits above the main name.
-  const lead = [first, rest[0]].join(" ");
-  const main = rest.slice(1).join(" ");
-
+  const c = copy[locale];
   return (
-    <section className="hero relative isolate overflow-hidden text-paper">
-      {/* Saffron dusk glow behind the arch, pure CSS gradients. */}
-      <div className="hero-glow absolute inset-0 -z-10" aria-hidden />
+    <section className="grain relative isolate overflow-hidden bg-paper">
+      {/* Faint arch outline behind the portrait side, like a temple doorway drawn in the margin. */}
+      <svg viewBox="0 0 400 520" className="pointer-events-none absolute -right-24 top-6 -z-10 hidden h-[115%] text-gold/25 lg:block" fill="none" stroke="currentColor" aria-hidden>
+        <path d="M20 520V200C20 100 120 60 200 10C280 60 380 100 380 200V520" strokeWidth="1" />
+        <path d="M44 520V206C44 118 132 82 200 38C268 82 356 118 356 206V520" strokeWidth=".6" />
+      </svg>
 
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-8 pb-10 text-center sm:pt-12">
-        <p className="hero-verse font-display text-gold">॥ मंगल भवन अमंगल हारी ॥</p>
-
-        <div className="hero-arch relative mt-6 w-[min(64vw,330px)]">
-          <div className="hero-mandala absolute left-1/2 top-[42%] -z-10 w-[190%] -translate-x-1/2 -translate-y-1/2">
-            <Mandala className="mandala-spin w-full text-gold/35" />
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-8 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24">
+        <div className="text-center lg:text-left">
+          <p className="kicker enter text-gold-ink" style={i(0)}>{c.kicker}</p>
+          <h1 className="enter mt-5 font-display text-accent" style={i(1)}>
+            <span className="block text-2xl text-gold-ink sm:text-3xl">{t(profile.name, locale).split(" ").slice(0, 2).join(" ")}</span>
+            <span className="mt-1 block text-[clamp(2.8rem,1.6rem+5vw,5.2rem)] leading-[1.05]">{t(profile.name, locale).split(" ").slice(2).join(" ")}</span>
+          </h1>
+          <div className="enter mt-6" style={i(2)}><Divider className="justify-center lg:justify-start" /></div>
+          <p className="enter mt-6 font-display text-2xl italic leading-snug text-ink sm:text-3xl" style={i(3)}>{c.headline}</p>
+          <p className="enter prose-measure mx-auto mt-4 text-lg text-ink-soft lg:mx-0" style={i(4)}>{c.text}</p>
+          <div className="enter mt-8 flex flex-wrap justify-center gap-3 lg:justify-start" style={i(5)}>
+            <Link href={localePath(locale, "/events")} className="btn btn-primary">{c.events} <span className="arr" aria-hidden>→</span></Link>
+            <Link href={localePath(locale, "/about")} className="btn btn-ghost">{c.journey}</Link>
           </div>
-          <div className="relative aspect-[300/380]">
-            <div className="hero-photo absolute inset-[6%_6%_0] overflow-hidden" style={{ maskImage: MASK, WebkitMaskImage: MASK }}>
-              {/* The LCP element: preloaded, sized to the arch, served as AVIF/WebP. */}
+
+          {next && katha && (
+            <Link href={localePath(locale, `/events/${next.slug}`)} className="ticket enter group mx-auto mt-10 flex max-w-lg items-stretch text-left lg:mx-0" style={i(6)}>
+              <span className="flex w-20 shrink-0 flex-col items-center justify-center bg-accent text-paper">
+                <span className="font-display text-3xl leading-none">{dayMonth(next.start, locale).day}</span>
+                <span className="mt-1 text-sm">{dayMonth(next.start, locale).month}</span>
+              </span>
+              <span className="min-w-0 flex-1 px-4 py-3">
+                <span className="kicker block text-gold-ink">{c.next}</span>
+                <span className="block truncate font-display text-xl text-accent">{t(katha.name, locale)}</span>
+                <span className="block truncate text-sm text-ink-soft">{dateRange(next.start, next.end, locale)} • {t(next.city, locale)}{stateName && `, ${stateName}`}</span>
+              </span>
+              <span className="arr hidden items-center px-4 text-xl text-brand sm:flex" aria-hidden>→</span>
+            </Link>
+          )}
+        </div>
+
+        <figure className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:max-w-[26rem]">
+          <div className="folio rounded-t-[999px] bg-card p-3 shadow-[0_30px_60px_-30px_rgb(84_43_42/.55)]">
+            <FolioCorners />
+            <div className="unveil overflow-hidden rounded-t-[999px]">
+              {/* The LCP element: preloaded and served as AVIF/WebP at the frame's size. */}
               <Image
                 src={photos.hero.src} alt={t(photos.hero.alt, locale)} priority fetchPriority="high"
-                placeholder="blur" sizes="(min-width: 640px) 300px, 58vw"
-                className="h-full w-full object-cover object-[50%_18%]"
+                placeholder="blur" sizes="(min-width: 1024px) 416px, (min-width: 640px) 352px, 86vw"
+                className="img-warm aspect-[4/5] w-full object-cover object-[50%_20%]"
               />
-              {/* Dusk fade at the base so the name stays readable over the photo. */}
-              <div className="hero-photo-fade absolute inset-x-0 bottom-0 h-2/5" aria-hidden />
             </div>
-            <svg viewBox="0 0 300 380" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-gold" fill="none" stroke="currentColor" aria-hidden>
-              <path d={ARCH} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-              <path d={ARCH} strokeWidth="1" vectorEffect="non-scaling-stroke" transform="translate(18 22) scale(.88 .94)" opacity=".6" />
-              <circle cx="150" cy="-2" r="6" fill="currentColor" />
-            </svg>
           </div>
-        </div>
-
-        {/* The name breaks out of the arch: it overlaps the frame's base. */}
-        <h1 className="hero-title relative -mt-14 sm:-mt-20">
-          <span className="block font-display text-2xl text-gold sm:text-3xl"><span className="hero-word">{lead}</span></span>
-          <span className="hero-name block font-display"><span className="hero-word" style={{ animationDelay: "120ms" }}>{main}</span></span>
-        </h1>
-
-        <p className="mt-3 flex items-center gap-3 text-base text-paper/85 sm:text-lg">
-          <span className="h-px w-8 bg-gold/60" aria-hidden />{dict.home.heroLine}<span className="h-px w-8 bg-gold/60" aria-hidden />
-        </p>
-
-        {next && katha && (
-          <Link href={localePath(locale, `/events/${next.slug}`)} className="ticket group mt-8 flex w-full max-w-xl items-stretch text-left text-ink">
-            <span className="flex w-20 shrink-0 flex-col items-center justify-center bg-brand text-brand-ink">
-              <span className="text-3xl font-semibold leading-none">{dayMonth(next.start, locale).day}</span>
-              <span className="text-sm">{dayMonth(next.start, locale).month}</span>
-            </span>
-            <span className="min-w-0 flex-1 border-l-2 border-dashed border-line px-4 py-3">
-              <span className="block text-xs font-semibold text-brand">{locale === "hi" ? "अगली कथा" : "Next katha"}</span>
-              <span className="block truncate font-display text-xl">{t(katha.name, locale)}</span>
-              <span className="block truncate text-sm text-ink-soft">{dateRange(next.start, next.end, locale)} • {t(next.city, locale)}{stateName && `, ${stateName}`}</span>
-            </span>
-            <span className="hidden items-center px-4 text-2xl text-brand transition-transform group-hover:translate-x-1 sm:flex" aria-hidden>→</span>
-          </Link>
-        )}
-
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href={localePath(locale, "/contact#book")} className="btn btn-primary">{dict.cta.book}</Link>
-          <Link href={localePath(locale, "/about")} className="btn border-[1.5px] border-gold/70 text-paper hover:bg-white/10">{dict.nav.about}</Link>
-        </div>
-      </div>
-
-      {/* Ribbon of what Maharaj ji does; duplicated once so the CSS loop is seamless. */}
-      <div className="ribbon border-y border-gold/40 bg-brand/90 py-2.5 text-brand-ink" aria-hidden>
-        <div className="marquee flex w-max gap-8 font-display text-lg">
-          {[...ribbon, ...ribbon].map((r, i) => (
-            <span key={i} className="flex items-center gap-8">{r}<span className="text-gold">✦</span></span>
-          ))}
-        </div>
+          <figcaption className="mt-4 text-center font-display text-lg italic text-ink-soft">॥ मंगल भवन अमंगल हारी ॥</figcaption>
+        </figure>
       </div>
     </section>
   );

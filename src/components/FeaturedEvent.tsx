@@ -4,7 +4,7 @@ import { localePath, t, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import type { KathaEvent } from "@/content/types";
 import { dateRange, dayMonth, prettyPhone } from "@/lib/format";
-import { Eyebrow, Mandala } from "./Ornament";
+import { Eyebrow } from "./Ornament";
 
 /**
  * Spotlight for an upcoming event with a poster: the poster beside the dates, programme
@@ -22,7 +22,6 @@ export function FeaturedEvent({ e, locale, stateName, headingLevel = "h2", eyebr
 
   return (
     <section aria-labelledby={`${e.slug}-h`} className="section-dark relative isolate overflow-hidden text-paper">
-      <Mandala className="mandala-spin pointer-events-none absolute -left-48 top-1/2 -z-10 w-[40rem] -translate-y-1/2 text-gold/10" />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         {e.poster && (
           <a href={e.poster.src.src} className="reveal group block rounded-2xl border border-gold/50 bg-black/20 p-2 shadow-2xl" aria-label={dict.events.fullPoster}>

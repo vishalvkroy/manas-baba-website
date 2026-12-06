@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mukta, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Mukta, Tiro_Devanagari_Hindi } from "next/font/google";
 import { locales, localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
@@ -11,16 +11,18 @@ import { Footer } from "@/components/Footer";
 import { AnnouncementBar, LiveBar } from "@/components/Promo";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import "../globals.css";
 
-// Subset fonts: only Devanagari + Latin glyphs, self-hosted by Next, swap to avoid invisible text.
-const body = Mukta({ subsets: ["devanagari", "latin"], weight: ["400", "600"], variable: "--font-body", display: "swap" });
-const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari", "latin"], weight: "400", variable: "--font-display", display: "swap", preload: false });
+// Self-hosted subsets, swap to avoid invisible text. Latin and Devanagari each get a body and a display face;
+// the CSS stacks pick per glyph, so mixed Hindi/English lines render correctly.
+const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
+const deva = Mukta({ subsets: ["devanagari"], weight: ["400", "600"], variable: "--font-deva", display: "swap" });
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", variable: "--font-display-deva", display: "swap" });
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
-export const viewport: Viewport = { themeColor: "#c2410c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#542b2a", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -38,7 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   const [p, [strip], live] = await Promise.all([getProfile(), getPromos("strip"), getLiveEvent()]);
   return (
-    <html lang={locale === "hi" ? "hi-IN" : "en-IN"} className={`${body.variable} ${display.variable}`}>
+    <html lang={locale === "hi" ? "hi-IN" : "en-IN"} className={`${body.variable} ${deva.variable} ${serif.variable} ${display.variable}`}>
       <body className="font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:px-4 focus:py-2">
           Skip to content
@@ -48,7 +50,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <MobileBar locale={locale} />
-        {process.env.NEXT_PUBLIC_DESIGN_PREVIEW !== "off" && <ThemeToggle />}
         <JsonLd
           data={[
             {

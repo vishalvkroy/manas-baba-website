@@ -4,16 +4,17 @@ import { notFound } from "next/navigation";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getAllEvents, getEvent, getKatha, getMessages, getProfile, getState } from "@/lib/content";
+import { getAllEvents, getEvent, getGallery, getKatha, getMessages, getProfile, getState, getVideos } from "@/lib/content";
 import { clock, dateRange, daysBetween, prettyPhone, weekday } from "@/lib/format";
 import { photos } from "@/content/photos";
 import { abs, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import { Divider, Eyebrow, Mandala } from "@/components/Ornament";
+import { Divider, Eyebrow } from "@/components/Ornament";
 import { EventCountdown } from "@/components/EventCountdown";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { MessageBlock } from "@/components/MessageBlock";
+import { VideoFacade } from "@/components/VideoFacade";
 
 export async function generateStaticParams() {
   return (await getAllEvents()).map((e) => ({ slug: e.slug }));
@@ -54,8 +55,13 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
   if (!e) notFound();
   const dict = getDictionary(locale);
   const d = dict.events;
-  const [k, s, p, allMessages] = await Promise.all([getKatha(e.katha), getState(e.state), getProfile(), getMessages()]);
+  const [k, s, p, allMessages, gallery, videos] = await Promise.all([getKatha(e.katha), getState(e.state), getProfile(), getMessages(), getGallery(), getVideos()]);
   const messages = allMessages.filter((m) => m.eventSlug === e.slug);
+  const eventPhotos = gallery.filter((ph) => ph.eventSlug === e.slug);
+  const recordings = videos.filter((v) => v.eventSlug === e.slug);
+  const lx = locale === "hi"
+    ? { photos: "आयोजन की झलकियाँ", recordings: "कथा की रिकॉर्डिंग", travel: "यात्रा एवं ठहराव", live: "लाइव प्रसारण", liveText: "कथा का सीधा प्रसारण यहाँ देखें।" }
+    : { photos: "Photos from this katha", recordings: "Recordings", travel: "Travel and stay", live: "Live stream", liveText: "Watch the katha live online." };
   const stateName = s ? t(s.name, locale) : e.state;
   const title = t(e.title, locale);
   const where = `${t(e.venue, locale)}, ${t(e.city, locale)}`;
@@ -82,7 +88,6 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
     <>
       {/* Hero */}
       <section className="section-dark relative isolate overflow-hidden text-paper">
-        <Mandala className="mandala-spin pointer-events-none absolute -right-56 top-1/2 -z-10 w-[46rem] -translate-y-1/2 text-gold/10" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <div>
             <div className="[&_a]:text-paper/70 [&_a:hover]:text-gold [&_nav]:text-paper/60 lg:[&_ol]:justify-start">
@@ -202,6 +207,41 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
               <Link href={localePath(locale, `/katha/${k.slug}`)} className="mt-4 inline-block font-semibold text-brand underline">{dict.cta.details} →</Link>
             </section>
           )}
+
+          {/* Live stream and recordings */}
+          {(e.liveUrl || recordings.length > 0) && (
+            <section aria-labelledby="rec-h">
+              <Eyebrow className="justify-start">{e.liveUrl ? lx.live : lx.recordings}</Eyebrow>
+              <h2 id="rec-h" className="h-section mt-2 text-accent">{recordings.length ? lx.recordings : lx.live}</h2>
+              {e.liveUrl && <p className="mt-3 text-ink-soft">{lx.liveText} <a href={e.liveUrl} rel="noopener" className="link-arrow">{dict.cta.watch} <span className="arr" aria-hidden>→</span></a></p>}
+              {recordings.length > 0 && (
+                <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+                  {recordings.map((v) => (
+                    <li key={v.youtubeId}>
+                      <VideoFacade id={v.youtubeId} title={t(v.title, locale)} soon={dict.media.soon} />
+                      <p className="mt-2 font-semibold">{t(v.title, locale)}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
+          {/* Photo gallery */}
+          {eventPhotos.length > 0 && (
+            <section aria-labelledby="photos-h">
+              <h2 id="photos-h" className="h-section text-accent">{lx.photos}</h2>
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {eventPhotos.map((ph) => (
+                  <li key={ph.src.src} className="overflow-hidden rounded-sm">
+                    <a href={ph.src.src} className="group block">
+                      <Image src={ph.src} alt={t(ph.alt, locale)} placeholder="blur" sizes="(min-width: 640px) 240px, 45vw" className="zoom-img img-warm aspect-square w-full object-cover" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         {/* Sticky details card */}
@@ -214,6 +254,7 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
                 ["clock", d.timing, e.programme?.filter((x) => x.at).map((x) => `${clock(x.at!, locale)}: ${t(x.what, locale)}`).join(" • ") || t(e.time, locale)],
                 ["pin", d.venue, `${where}, ${stateName}`],
                 ...(e.organiser ? [["users", d.organiser, t(e.organiser, locale)] as const] : []),
+                ...(e.travel ? [["route", lx.travel, t(e.travel, locale)] as const] : []),
               ].map(([icon, label, value]) => (
                 <div key={label} className="flex gap-3 py-4">
                   <span className="mt-0.5 text-brand"><Icon name={icon as IconName} /></span>

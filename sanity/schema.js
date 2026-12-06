@@ -43,6 +43,8 @@
     { name: 'venueEn', group: 'place', title: 'Venue (English)', type: 'string' },
     { name: 'timeHi', group: 'place', title: 'Timing line (Hindi)', type: 'string', description: 'e.g. प्रतिदिन संध्या 3 बजे से कथा', validation: (Rule) => Rule.required() },
     { name: 'timeEn', group: 'place', title: 'Timing line (English)', type: 'string', description: 'e.g. Katha daily from 3 pm' },
+    { name: 'travelHi', group: 'place', title: 'Travel and stay (Hindi)', type: 'text', rows: 3, description: 'Optional. Nearest station or airport, parking, stay for devotees. Only what the organiser has confirmed.' },
+    { name: 'travelEn', group: 'place', title: 'Travel and stay (English)', type: 'text', rows: 3 },
     { name: 'startTime', group: 'place', title: 'First session time', type: 'string', description: '24-hour HH:MM, e.g. 15:00. Used for the countdown and Google.', validation: (Rule) => Rule.regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/) },
     { name: 'summaryHi', group: 'basic', title: 'Short description (Hindi)', type: 'text', rows: 3 },
     { name: 'summaryEn', group: 'basic', title: 'Short description (English)', type: 'text', rows: 3 },
@@ -88,6 +90,7 @@
       { title: 'Katha', value: 'katha' }, { title: 'Darshan', value: 'darshan' }, { title: 'Portrait', value: 'portrait' },
     ], layout: 'radio' }, initialValue: 'katha' },
     { name: 'order', title: 'Position', type: 'number', description: 'Lower numbers show first. Leave empty to show newest first after numbered photos.' },
+    { name: 'event', title: 'From which katha? (optional)', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the photo also shows in its gallery on the event page.' },
   ],
   orderings: [{ title: 'Position', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
 }
@@ -105,6 +108,7 @@
       { title: 'शिव महापुराण कथा', value: 'shiv-mahapuran-katha' }, { title: 'प्रवचन एवं सत्संग', value: 'pravachan-satsang' },
     ] } },
     { name: 'order', title: 'Position', type: 'number', description: 'Lower numbers show first.' },
+    { name: 'event', title: 'Recording of which katha? (optional)', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the video shows under Recordings on the event page.' },
   ],
 }
 

@@ -37,7 +37,7 @@ const IMG = `"url": asset->url, "w": asset->metadata.dimensions.width, "h": asse
 
 type RawEvent = {
   slug: string; katha: string; state: string; featured?: boolean; featureFrom?: string; featureUntil?: string; start: string; end: string;
-  startTime?: string; contact?: string; liveUrl?: string;
+  startTime?: string; contact?: string; liveUrl?: string; travelHi?: string; travelEn?: string;
   titleHi: string; titleEn?: string; cityHi: string; cityEn?: string; venueHi: string; venueEn?: string;
   timeHi: string; timeEn?: string; summaryHi?: string; summaryEn?: string; organiserHi?: string; organiserEn?: string;
   poster: (RawImage & { altHi?: string; altEn?: string }) | null;
@@ -48,7 +48,7 @@ type RawEvent = {
 export async function sanityEvents(): Promise<KathaEvent[] | null> {
   const rows = await query<RawEvent[]>(`*[_type == "event" && defined(slug.current) && defined(start) && defined(end)] | order(start asc) {
     "slug": slug.current, katha, state, featured, featureFrom, featureUntil, start, end, startTime, contact, liveUrl,
-    titleHi, titleEn, cityHi, cityEn, venueHi, venueEn, timeHi, timeEn, summaryHi, summaryEn, organiserHi, organiserEn,
+    titleHi, titleEn, cityHi, cityEn, venueHi, venueEn, timeHi, timeEn, summaryHi, summaryEn, organiserHi, organiserEn, travelHi, travelEn,
     "poster": poster{altHi, altEn, ${IMG}},
     programme[]{whatHi, whatEn, whenHi, whenEn, on, at},
     guests[]{nameHi, nameEn, roleHi, roleEn}
@@ -61,7 +61,7 @@ export async function sanityEvents(): Promise<KathaEvent[] | null> {
       startTime: e.startTime, liveUrl: e.liveUrl,
       contact: e.contact ? `91${e.contact}` : undefined,
       title: l(e.titleHi, e.titleEn), city: l(e.cityHi, e.cityEn), venue: l(e.venueHi, e.venueEn), time: l(e.timeHi, e.timeEn),
-      summary: opt(e.summaryHi, e.summaryEn), organiser: opt(e.organiserHi, e.organiserEn),
+      summary: opt(e.summaryHi, e.summaryEn), organiser: opt(e.organiserHi, e.organiserEn), travel: opt(e.travelHi, e.travelEn),
       poster: poster && { src: poster, alt: l(e.poster?.altHi ?? e.titleHi, e.poster?.altEn ?? e.titleEn) },
       programme: e.programme?.length
         ? e.programme.map((p) => ({ what: l(p.whatHi, p.whatEn), when: l(p.whenHi ?? p.at ?? p.on, p.whenEn), on: p.on, at: p.at }))
@@ -72,13 +72,13 @@ export async function sanityEvents(): Promise<KathaEvent[] | null> {
 }
 
 export async function sanityGallery(): Promise<Photo[] | null> {
-  const rows = await query<{ altHi: string; altEn?: string; kind?: Photo["kind"]; image: RawImage }[]>(
-    `*[_type == "photo" && defined(image.asset)] | order(coalesce(order, 9999) asc, _createdAt desc) {altHi, altEn, kind, "image": image{${IMG}}}`,
+  const rows = await query<{ altHi: string; altEn?: string; kind?: Photo["kind"]; image: RawImage; eventSlug?: string }[]>(
+    `*[_type == "photo" && defined(image.asset)] | order(coalesce(order, 9999) asc, _createdAt desc) {altHi, altEn, kind, "image": image{${IMG}}, "eventSlug": event->slug.current}`,
   );
   if (!rows?.length) return null;
   return rows.flatMap((r) => {
     const src = img(r.image);
-    return src ? [{ src, alt: l(r.altHi, r.altEn), kind: r.kind ?? "katha" }] : [];
+    return src ? [{ src, alt: l(r.altHi, r.altEn), kind: r.kind ?? "katha", eventSlug: r.eventSlug }] : [];
   });
 }
 
@@ -86,10 +86,10 @@ export async function sanityGallery(): Promise<Photo[] | null> {
 const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|live|embed)\/)([\w-]{11})/)?.[1] ?? "";
 
 export async function sanityVideos(): Promise<Video[] | null> {
-  const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string }[]>(
-    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha}`,
+  const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string; eventSlug?: string }[]>(
+    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha, "eventSlug": event->slug.current}`,
   );
-  const list = rows?.map((v) => ({ youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha })).filter((v) => v.youtubeId);
+  const list = rows?.map((v) => ({ youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha, eventSlug: v.eventSlug })).filter((v) => v.youtubeId);
   return list?.length ? list : null;
 }
 

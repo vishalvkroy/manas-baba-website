@@ -31,7 +31,7 @@ import yellowStanding from "@/assets/photos/yellow-standing.jpg";
 import yellowThoughtful from "@/assets/photos/yellow-thoughtful.jpg";
 import stageGreen from "@/assets/photos/stage-green-standing.jpg";
 
-export type Photo = { src: StaticImageData; alt: L10n; kind: "katha" | "darshan" | "portrait" };
+export type Photo = { src: StaticImageData; alt: L10n; kind: "katha" | "darshan" | "portrait"; eventSlug?: string };
 
 const p = (src: StaticImageData, kind: Photo["kind"], hi: string, en: string): Photo => ({ src, kind, alt: { hi, en } });
 

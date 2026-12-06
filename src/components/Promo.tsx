@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import type { KathaEvent, Promo } from "@/content/types";
 import { prettyPhone } from "@/lib/format";
 import { FeaturedEvent } from "./FeaturedEvent";
-import { Eyebrow, Mandala } from "./Ornament";
+import { Eyebrow } from "./Ornament";
 
 /** Where a banner leads: its event's page, else its own link (web page or tel:). */
 const promoHref = (p: Promo, locale: Locale) =>
@@ -42,7 +42,6 @@ export function Spotlight({ spot, locale, stateName }: {
   const cta = href?.startsWith("tel:") ? `${dict.cta.call} ${prettyPhone(href.slice(4))}` : dict.cta.details;
   return (
     <section aria-labelledby={`${promo.id}-h`} className="section-dark relative isolate overflow-hidden text-paper">
-      <Mandala className="mandala-spin pointer-events-none absolute -left-48 top-1/2 -z-10 w-[40rem] -translate-y-1/2 text-gold/10" />
       <div className={`mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 ${promo.image ? "lg:grid-cols-[1.15fr_1fr] lg:gap-14" : "max-w-3xl text-center"}`}>
         {promo.image && (
           <div className="reveal rounded-2xl border border-gold/50 bg-black/20 p-2 shadow-2xl">

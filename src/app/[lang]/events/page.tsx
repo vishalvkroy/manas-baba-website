@@ -5,11 +5,14 @@ import { PageHeader } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EventsView } from "./EventsView";
 
-const intro = { hi: "देश के विभिन्न राज्यों में होने वाले कथा आयोजनों की तिथियाँ एवं स्थान।", en: "Dates and venues of upcoming kathas across India." };
+const head = {
+  hi: { title: "जहाँ भक्ति एक साथ आती है", intro: "महाराज जी की आगामी श्रीमद्भागवत कथाएँ, आध्यात्मिक समागम और आयोजन यहाँ देखें।" },
+  en: { title: "Where Devotion Comes Together", intro: "Discover upcoming Bhagwat Kathas, spiritual gatherings and events featuring Manas Ji Maharaj." },
+} as const;
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return pageMetadata({ locale, path: "/events", title: getDictionary(locale).events.title, description: intro[locale] });
+  return pageMetadata({ locale, path: "/events", title: getDictionary(locale).events.title, description: head[locale].intro });
 }
 
 export default async function Events() {
@@ -17,7 +20,7 @@ export default async function Events() {
   const dict = getDictionary(locale);
   return (
     <>
-      <PageHeader title={dict.events.title} intro={intro[locale]}>
+      <PageHeader eyebrow={dict.events.title} title={head[locale].title} intro={head[locale].intro}>
         <Breadcrumbs locale={locale} items={[{ name: dict.nav.events, path: "/events" }]} />
       </PageHeader>
       <EventsView locale={locale} />

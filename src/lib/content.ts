@@ -145,3 +145,10 @@ export async function getHomeMessage(): Promise<Message | null> {
   const now = Date.now();
   return (await getMessages()).find((m) => m.pinHome && inWindow(now, undefined, m.showUntil)) ?? null;
 }
+
+/** Today's IST date for render-time status labels, cached so prerendering stays deterministic. */
+export async function getToday(): Promise<string> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+  return todayIST();
+}
