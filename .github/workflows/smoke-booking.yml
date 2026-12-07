@@ -1,4 +1,4 @@
-# Read-only check that Turnstile is on the live booking form.
+# Read-only: why the stylesheet sometimes doesn't load.
 name: Smoke test live site
 on:
   push:
@@ -6,33 +6,18 @@ on:
 permissions:
   contents: read
 jobs:
-  turnstile:
+  css:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - run: |
           B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          for u in /katha-aayojan /en/katha-aayojan /contact; do echo "$u $(curl -s $B$u | grep -o 'cf-turnstile[^>]*sitekey="[^"]*"' | head -1)"; done
-          curl -sI $B/katha-aayojan | grep -i content-security | grep -o "challenges.cloudflare.com" | head -1
-      - run: |
-          npm i playwright@1.52.0 2>&1 | tail -2
-          cat > t.js <<'JS'
-          const { chromium } = require('playwright');
-          (async () => {
-            const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage();
-            const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-            const reqs = []; p.on('response', r => r.url().includes('challenges.cloudflare.com') && reqs.push(r.status() + ' ' + r.url().slice(0, 90)));
-            await p.goto('https://manas-ji-maharaj.astrastudio-in.workers.dev/katha-aayojan', { waitUntil: 'load', timeout: 60000 });
-            await p.locator('form:has([name=phone])').scrollIntoViewIfNeeded();
-            await p.waitForTimeout(12000);
-            console.log('iframe:', await p.locator('iframe[src*="challenges.cloudflare.com"]').count());
-            console.log('token length:', (await p.locator('[name=cf-turnstile-response]').first().inputValue().catch(() => '')).length);
-            console.log('turnstile api:', await p.evaluate(() => typeof window.turnstile));
-            console.log('response inputs:', await p.locator('[name=cf-turnstile-response]').count());
-            console.log('widget html:', (await p.locator('.cf-turnstile').first().innerHTML()).slice(0, 200));
-            console.log('cf requests:', reqs.slice(0, 8));
-            console.log('console errors:', errs.filter(e => !e.startsWith('%c')).slice(0, 5));
-            await b.close();
-          })();
-          JS
-          node t.js
+          for u in / /en /katha-aayojan /events; do
+            curl -s -D h.txt -o p.html $B$u
+            echo "== $u $(grep -i '^cache-control\|^cf-cache-status\|^x-nextjs-cache\|^age' h.txt | tr -d '\r' | tr '\n' ' ')"
+            for c in $(grep -o '/_next/static/[^"]*\.css' p.html | sort -u); do curl -s -o /dev/null -w "   %{http_code} %{content_type} %{size_download} $c\n" $B$c; done
+          done
+          echo "== old css from yesterday's build"
+          for c in /_next/static/chunks/0gfg6qm5065x8.css /_next/static/chunks/2ksykc6lzpo7q.css; do curl -s -D - -o /dev/null $B$c | grep -i '^HTTP\|^cache-control\|^content-type' | tr -d '\r' | tr '\n' ' '; echo " $c"; done
+          echo "== repeat home 15x, css status"
+          for i in $(seq 15); do curl -s -o p.html $B/; c=$(grep -o '/_next/static/[^"]*\.css' p.html | head -1); printf "%s %s\n" "$c" "$(curl -s -o /dev/null -w '%{http_code}' $B$c)"; done | sort | uniq -c
