@@ -15,11 +15,11 @@ jobs:
           for u in /katha-aayojan /en/katha-aayojan /contact; do echo "$u $(curl -s $B$u | grep -o 'cf-turnstile[^>]*sitekey="[^"]*"' | head -1)"; done
           curl -sI $B/katha-aayojan | grep -i content-security | grep -o "challenges.cloudflare.com" | head -1
       - run: |
-          npm i playwright@1.52.0 2>&1 | tail -2 && npx playwright install --with-deps chromium 2>&1 | tail -2
+          npm i playwright@1.52.0 2>&1 | tail -2
           cat > t.js <<'JS'
           const { chromium } = require('playwright');
           (async () => {
-            const b = await chromium.launch(); const p = await b.newPage();
+            const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage();
             const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text()));
             await p.goto('https://manas-ji-maharaj.astrastudio-in.workers.dev/katha-aayojan', { waitUntil: 'networkidle' });
             await p.locator('form:has([name=phone])').scrollIntoViewIfNeeded();
