@@ -44,6 +44,35 @@ jobs:
           cache: npm
       - if: steps.gate.outputs.ok == 'true'
         run: npm ci
-      - name: Build and deploy
+      # Each deploy renames the hashed CSS/JS files. A page from the previous build (an open tab, the back
+      # button, an in-app browser's cache) would then ask for files that no longer exist and show up unstyled.
+      # So we carry the previous builds' static files forward for 14 days. Names are content hashes, so
+      # old and new never clash.
+      - name: Restore earlier static files
         if: steps.gate.outputs.ok == 'true'
-        run: npm run cf:build && npm run cf:deploy
+        uses: actions/cache/restore@v4
+        with:
+          path: .open-next/assets/_next/static
+          key: next-static-${{ github.run_id }}
+          restore-keys: next-static-
+      - if: steps.gate.outputs.ok == 'true'
+        run: |
+          mkdir -p prev-static
+          if [ -d .open-next/assets/_next/static ]; then mv .open-next/assets/_next/static/* prev-static/ 2>/dev/null || true; fi
+          find prev-static -type f -mtime +14 -delete
+          echo "Earlier static files kept: $(find prev-static -type f | wc -l)"
+      - name: Build
+        if: steps.gate.outputs.ok == 'true'
+        run: npm run cf:build
+      - name: Add earlier static files
+        if: steps.gate.outputs.ok == 'true'
+        run: cp -rn prev-static/. .open-next/assets/_next/static/ && echo "Static files deployed: $(find .open-next/assets/_next/static -type f | wc -l)"
+      - name: Deploy
+        if: steps.gate.outputs.ok == 'true'
+        run: npm run cf:deploy
+      - name: Save static files for the next deploy
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .open-next/assets/_next/static
+          key: next-static-${{ github.run_id }}

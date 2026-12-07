@@ -40,11 +40,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const RELOAD_ON_CSS_ERROR = `addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){try{if(sessionStorage.getItem("css-reload"))return;sessionStorage.setItem("css-reload","1")}catch(_){return}location.reload()}},true)`;
+
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   const [p, [strip], live] = await Promise.all([getProfile(), getPromos("strip"), getLiveEvent()]);
   return (
     <html lang={locale === "hi" ? "hi-IN" : "en-IN"} className={`${body.variable} ${deva.variable} ${serif.variable} ${display.variable}`}>
+      <head>
+        {/* If a stylesheet from an older deploy is gone (very old cached page), reload once to get the current one. */}
+        <script dangerouslySetInnerHTML={{ __html: RELOAD_ON_CSS_ERROR }} />
+      </head>
       <body className="font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:px-4 focus:py-2">
           Skip to content
