@@ -21,7 +21,7 @@ jobs:
           (async () => {
             const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage();
             const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-            await p.goto('https://manas-ji-maharaj.astrastudio-in.workers.dev/katha-aayojan', { waitUntil: 'networkidle' });
+            await p.goto('https://manas-ji-maharaj.astrastudio-in.workers.dev/katha-aayojan', { waitUntil: 'load', timeout: 60000 });
             await p.locator('form:has([name=phone])').scrollIntoViewIfNeeded();
             await p.waitForTimeout(12000);
             console.log('iframe:', await p.locator('iframe[src*="challenges.cloudflare.com"]').count());
