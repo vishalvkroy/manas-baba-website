@@ -1,0 +1,11 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "manas-ji-maharaj",
+	"compatibility_date": "2026-11-20",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+	"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "manas-ji-maharaj" }],
+	// Images free tier: 5,000 unique transformations a month.
+	"images": { "binding": "IMAGES" }
+}

@@ -1,0 +1,78 @@
+# Builds with OpenNext and deploys to Cloudflare Workers (free plan, commercial use allowed).
+# Needs repo secrets CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template) and CLOUDFLARE_ACCOUNT_ID.
+name: Cloudflare deploy
+
+on:
+  push:
+    branches: [feat/nextjs-prototype, main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_NOINDEX: "1"
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astrastudio-in.workers.dev' }}
+      # Public site key of the "manas-ji-maharaj booking" Turnstile widget; its secret is the Worker secret TURNSTILE_SECRET_KEY.
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGj2sX5YVfuF3SZr' }}
+    steps:
+      - name: Skip until Cloudflare secrets exist
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; skipping deploy."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.gate.outputs.ok == 'true'
+        run: npm ci
+      # Each deploy renames the hashed CSS/JS files. A page from the previous build (an open tab, the back
+      # button, an in-app browser's cache) would then ask for files that no longer exist and show up unstyled.
+      # So we carry the previous builds' static files forward for 14 days. Names are content hashes, so
+      # old and new never clash.
+      - name: Restore earlier static files
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .open-next/assets/_next/static
+          key: next-static-${{ github.run_id }}
+          restore-keys: next-static-
+      - if: steps.gate.outputs.ok == 'true'
+        run: |
+          mkdir -p prev-static
+          if [ -d .open-next/assets/_next/static ]; then mv .open-next/assets/_next/static/* prev-static/ 2>/dev/null || true; fi
+          find prev-static -type f -mtime +14 -delete
+          echo "Earlier static files kept: $(find prev-static -type f | wc -l)"
+      - name: Build
+        if: steps.gate.outputs.ok == 'true'
+        run: npm run cf:build
+      - name: Add earlier static files
+        if: steps.gate.outputs.ok == 'true'
+        run: cp -rn prev-static/. .open-next/assets/_next/static/ && echo "Static files deployed: $(find .open-next/assets/_next/static -type f | wc -l)"
+      - name: Deploy
+        if: steps.gate.outputs.ok == 'true'
+        run: npm run cf:deploy
+      - name: Save static files for the next deploy
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .open-next/assets/_next/static
+          key: next-static-${{ github.run_id }}

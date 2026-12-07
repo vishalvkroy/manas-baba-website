@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens (Master Brand brief, Dec 2026). Components use only these tokens.
+ * Saffron #C66B26 and gold #B89554 are decorative; text and button fills use the deeper
+ * --brand / --gold-ink so every pairing meets WCAG AA on ivory.
+ */
+:root {
+  --paper: #f8f4ea;      /* warm ivory */
+  --paper-2: #efe6d3;    /* sandstone */
+  --paper-3: #e6d9bf;    /* warm beige */
+  --ink: #26231f;        /* charcoal */
+  --ink-soft: #5e554a;
+  --saffron: #c66b26;
+  --brand: #a5561c;      /* deep saffron: buttons, links (5.3:1 with white) */
+  --brand-ink: #ffffff;
+  --accent: #542b2a;     /* deep maroon: headings */
+  --gold: #b89554;       /* antique gold: rules, ornament */
+  --gold-ink: #7d622d;   /* gold for small text on ivory */
+  --forest: #2f4a3a;
+  --line: #e2d5bb;
+  --card: #fffdf8;
+  --maroon-1: #3d1f1e;
+  --maroon-2: #542b2a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-saffron: var(--saffron);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-forest: var(--forest);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --font-sans: var(--font-body), var(--font-deva), system-ui, sans-serif;
+  /* Latin glyphs in Cormorant, Devanagari falls through to Tiro. */
+  --font-display: var(--font-serif), var(--font-display-deva), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.0625rem; /* 17px minimum body size for elder readers */
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fluid display headings; capped so long Devanagari words never overflow on phones. */
+.h-display { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 1.3rem + 4vw, 4.4rem); line-height: 1.12; letter-spacing: -.01em; }
+.h-section { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem); line-height: 1.22; }
+:lang(hi) .h-display, :lang(hi) .h-section { letter-spacing: 0; line-height: 1.35; } /* Devanagari needs room for matras */
+/* Small caps label used above headings (English tracks out; Hindi must not). */
+.kicker { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+:lang(hi) .kicker { letter-spacing: 0; font-size: .95rem; }
+/* Readable measure for editorial copy. */
+.prose-measure { max-width: 62ch; }
+
+/* Paper grain: a 1KB inline SVG noise at 4% opacity. */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Zero-JS reveal: CSS scroll-driven animation, only where supported and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(.4em); } to { opacity: 1; transform: none; } }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; padding: .7rem 1.5rem; border-radius: .25rem; font-weight: 600; letter-spacing: .01em;
+  transition: transform .2s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent); }
+.btn-ghost:hover { border-color: var(--accent); background: color-mix(in oklab, var(--paper-2) 70%, transparent); }
+.btn-light { border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); color: var(--paper); }
+.btn-light:hover { background: rgb(255 255 255 / .08); border-color: var(--gold); }
+/* Arrow nudges on hover. */
+.btn .arr, .link-arrow .arr { transition: transform .25s ease; }
+.btn:hover .arr, .link-arrow:hover .arr, .group:hover .arr { transform: translateX(3px); }
+.link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--brand); }
+
+/* Manuscript folio frame: a gold hairline with an inner rule and small diamond corners. */
+.folio { position: relative; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); }
+.folio::before { content: ""; position: absolute; inset: 6px; border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent); pointer-events: none; }
+.folio > .corner { position: absolute; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+.folio > .tl { top: -5px; left: -5px; } .folio > .tr { top: -5px; right: -5px; }
+.folio > .bl { bottom: -5px; left: -5px; } .folio > .br { bottom: -5px; right: -5px; }
+
+/* Consistent image treatment: a warm, slightly lifted tone on every photo and thumbnail. */
+.img-warm { filter: saturate(.92) contrast(1.02) sepia(.06); }
+
+.field { display: grid; gap: .35rem; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input, .field select, .field textarea {
+  min-height: 48px; padding: .6rem .8rem; border-radius: .6rem; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit;
+}
+.field [aria-invalid="true"] { border-color: #b91c1c; }
+.field .err { color: #b91c1c; font-size: .875rem; }
+
+/* ---------- Hero ---------- */
+:root { --hero-1: var(--maroon-1); --hero-2: var(--maroon-2); --hero-glow: #8a4a26; }
+.hero-verse { word-spacing: .3em; } /* no letter-spacing: it breaks Devanagari conjuncts */
+.ticket { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; box-shadow: 0 18px 40px -24px rgb(38 35 31 / .45); }
+
+/* Entrance: text rises in sequence, the portrait unveils from the bottom. Once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  .unveil { animation: unveil 1.3s cubic-bezier(.2,.7,.2,1) .15s both; }
+}
+@keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Section headings draw their rule in as they arrive. */
+    .reveal-line { animation: line-in linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    /* Images reveal softly as they scroll in. */
+    .reveal-img { animation: img-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes img-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+/* ---------- Shared temple language for sections ---------- */
+.section-dark {
+  /* On maroon, gold text lightens so small labels stay readable. */
+  --gold-ink: #d9b978;
+  background:
+    radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--hero-glow) 22%, transparent), transparent 70%),
+    linear-gradient(var(--hero-1), var(--hero-2));
+}
+
+/* Arch-topped card used for katha. */
+.arch-card { border-radius: 999px 999px 1.25rem 1.25rem; }
+
+/* Gold hairline that grows on hover, for editorial rows. */
+.row-link { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; transition: background-size .4s ease; }
+.row-link:hover { background-size: 100% 1px; }
+
+/* Diya-flicker glow on primary buttons (desktop pointer only). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover { box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--accent) 70%, transparent); }
+  /* Slow, gentle zoom on editorial images. */
+  .zoom-img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .group:hover .zoom-img { transform: scale(1.035); }
+}
+
+/* ---------- Darshan hero ---------- */
+.hero-sanctum {
+  --gold-ink: #d9b978;
+  background:
+    radial-gradient(42% 34% at 50% 52%, rgb(232 140 50 / .38), transparent 72%),
+    radial-gradient(90% 60% at 50% 0%, rgb(138 74 38 / .55), transparent 70%),
+    linear-gradient(#3d1f1e, #2b1614 85%);
+}
+/* Gold dotted rangoli border along the base. */
+.hero-sanctum::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 14px; z-index: -1;
+  background: radial-gradient(circle, var(--gold) 1.6px, transparent 2px) 0 50% / 18px 14px repeat-x;
+  opacity: .55;
+}
+.door { position: absolute; top: 0; bottom: 0; width: 50%; display: none;
+  background: repeating-linear-gradient(45deg, transparent 0 13px, rgb(217 185 120 / .5) 13px 14px), repeating-linear-gradient(-45deg, transparent 0 13px, rgb(217 185 120 / .5) 13px 14px), linear-gradient(#5c2c22, #3d1f1e);
+}
+.door-l { left: 0; transform-origin: left; border-right: 1px solid var(--gold); }
+.door-r { right: 0; transform-origin: right; border-left: 1px solid var(--gold); }
+.petal { position: absolute; top: -20px; width: 9px; height: 13px; border-radius: 80% 0 80% 0; background: #f0a030; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .door { display: block; animation: door 1.8s cubic-bezier(.6,.05,.2,1) .35s both; }
+  .door-r { animation-name: door-r; }
+  .toran-drop { animation: toran-drop 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  .toran-sway { animation: sway 6s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  .halo-spin { animation: spin 160s linear infinite; }
+  .diya-flame { animation: flicker 1.6s ease-in-out infinite alternate; transform-origin: 30px 29px; }
+  .diya-glow { animation: glow 2.4s ease-in-out infinite alternate; transform-origin: 30px 24px; }
+  .petal { animation: petal linear infinite; }
+  /* Scroll-driven: the halo turns, the darshan settles back and the sanctum dims as you leave it. */
+  @supports (animation-timeline: scroll()) {
+    .halo-scroll { animation: halo-turn linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero-darshan { animation: darshan-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hero-fade h1 { animation: name-out linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
+  }
+}
+@keyframes door { from { transform: perspective(900px) rotateY(0); } 85% { opacity: 1; } to { transform: perspective(900px) rotateY(-100deg); opacity: 0; } }
+@keyframes door-r { from { transform: perspective(900px) rotateY(0); } 85% { opacity: 1; } to { transform: perspective(900px) rotateY(100deg); opacity: 0; } }
+@keyframes toran-drop { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes sway { from { transform: skewX(-1.5deg); } to { transform: skewX(1.5deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-2deg); } to { transform: scale(.9, 1.08) rotate(2deg); } }
+@keyframes glow { from { opacity: .7; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes petal { 0% { opacity: 0; transform: translateY(0) rotate(0); } 10% { opacity: .75; } 90% { opacity: .6; } 100% { opacity: 0; transform: translateY(105vh) translateX(40px) rotate(540deg); } }
+@keyframes halo-turn { to { transform: rotate(120deg) scale(1.15); } }
+@keyframes darshan-out { to { transform: scale(.9) translateY(8%); opacity: .4; } }
+@keyframes name-out { to { transform: translateY(-30px); opacity: .25; } }
+
+/* Toran garland as a repeating background: one cached tile instead of an inline SVG per card. */
+.toran-strip { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='64'><path d='M0 2.5H96' stroke='%23b89554' stroke-width='2'/><path d='M24 5c6 7 6 18 0 27c-6-9-6-20 0-27Z' fill='%233f6b3c'/><path d='M72 5c6 7 6 18 0 27c-6-9-6-20 0-27Z' fill='%233f6b3c'/><path d='M0 6Q48 34 96 6' fill='none' stroke='%23b89554' stroke-width='.8'/><circle cx='5.8' cy='9.2' r='4.6' fill='%23e1861d'/><circle cx='5.8' cy='9.2' r='2.85' fill='%23f3b23c'/><circle cx='17.3' cy='14.3' r='4.6' fill='%23e1861d'/><circle cx='17.3' cy='14.3' r='2.85' fill='%23f3b23c'/><circle cx='28.8' cy='17.8' r='4.6' fill='%23e1861d'/><circle cx='28.8' cy='17.8' r='2.85' fill='%23f3b23c'/><circle cx='40.3' cy='19.6' r='4.6' fill='%23e1861d'/><circle cx='40.3' cy='19.6' r='2.85' fill='%23f3b23c'/><circle cx='55.7' cy='19.6' r='4.6' fill='%23e1861d'/><circle cx='55.7' cy='19.6' r='2.85' fill='%23f3b23c'/><circle cx='67.2' cy='17.8' r='4.6' fill='%23e1861d'/><circle cx='67.2' cy='17.8' r='2.85' fill='%23f3b23c'/><circle cx='78.7' cy='14.3' r='4.6' fill='%23e1861d'/><circle cx='78.7' cy='14.3' r='2.85' fill='%23f3b23c'/><circle cx='90.2' cy='9.2' r='4.6' fill='%23e1861d'/><circle cx='90.2' cy='9.2' r='2.85' fill='%23f3b23c'/><path d='M48 21V52' stroke='%23b89554' stroke-width='.8'/><circle cx='48.0' cy='30.0' r='4' fill='%23e1861d'/><circle cx='48.0' cy='30.0' r='2.48' fill='%23f3b23c'/><circle cx='48.0' cy='39.0' r='3.6' fill='%23e1861d'/><circle cx='48.0' cy='39.0' r='2.23' fill='%23f3b23c'/><circle cx='48.0' cy='47.0' r='3.2' fill='%23e1861d'/><circle cx='48.0' cy='47.0' r='1.98' fill='%23f3b23c'/><path d='M48 51c3 3 3 7 0 10c-3-3-3-7 0-10Z' fill='%23c0392b'/></svg>") repeat-x center top / 72px 48px; }
