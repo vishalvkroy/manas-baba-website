@@ -66,7 +66,9 @@ jobs:
         run: npm run cf:build
       - name: Add earlier static files
         if: steps.gate.outputs.ok == 'true'
-        run: cp -rn prev-static/. .open-next/assets/_next/static/ && echo "Static files deployed: $(find .open-next/assets/_next/static -type f | wc -l)"
+        run: |
+          cp -rn prev-static/. .open-next/assets/_next/static/
+          echo "Static files deployed: $(find .open-next/assets/_next/static -type f | wc -l)"
       - name: Deploy
         if: steps.gate.outputs.ok == 'true'
         run: npm run cf:deploy
