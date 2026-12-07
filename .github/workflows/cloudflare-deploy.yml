@@ -23,7 +23,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_NOINDEX: "1"
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astrastudio-in.workers.dev' }}
-      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+      # Public site key of the "manas-ji-maharaj booking" Turnstile widget; its secret is the Worker secret TURNSTILE_SECRET_KEY.
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGj2sX5YVfuF3SZr' }}
     steps:
       - name: Skip until Cloudflare secrets exist
         id: gate
