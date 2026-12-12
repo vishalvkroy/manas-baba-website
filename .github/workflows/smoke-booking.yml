@@ -1,4 +1,4 @@
-# Read-only checks of the live preview after the global SEO deploy.
+# Read-only: cache status and a short load test on the live preview.
 name: Smoke test live site
 on:
   push:
@@ -12,11 +12,8 @@ jobs:
     steps:
       - run: |
           B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          for u in /en/katha-abroad /en/blog /en/blog/host-bhagwat-katha-abroad /en/blog/bhagwat-katha-cost-abroad /en/blog/watch-bhagwat-katha-live-abroad /en/blog/bhagwat-saptah-invitation-wording /en/blog/what-is-a-kathavachak /en/blog/katha-for-children-abroad /en/blog/bharat-gatha /en/blog/bhagwat-saptah-seven-days /blog /katha-abroad /en/blog/nope /katha-aayojan /sitemap.xml; do
-            printf "%s %s %s\n" "$(curl -s -o p.html -m 25 -w '%{http_code} %{redirect_url}' $B$u)" "$u" "$(grep -o '<title>[^<]*' p.html | head -1 | cut -c8-90)"
+          for u in / /en/seva /about /events /en/katha-abroad "/katha?_rsc=x"; do
+            for i in 1 2; do printf "%s %s\n" "$u" "$(curl -s -D - -o /dev/null -w 'time=%{time_total}' -H 'RSC: 1' "$B$u" | grep -i 'x-nextjs-cache\|^time\|cf-cache-status' | tr -d '\r' | tr '\n' ' ')"; done
           done
-          curl -s $B/en/katha-abroad > hub.html
-          echo "hub: form=$(grep -c 'name="country"' hub.html) turnstile=$(grep -o 'data-sitekey="[^"]*"' hub.html | head -1) faqld=$(grep -c FAQPage hub.html)"
-          curl -s $B/en/blog/bhagwat-saptah-seven-days | grep -o '<meta name="robots"[^>]*>'
-          curl -s $B/sitemap.xml | grep -o '<loc>[^<]*/en/\(blog\|katha-abroad\)[^<]*' | wc -l
-          curl -s -o /dev/null -w "css %{http_code}\n" "$B$(grep -o '/_next/static/[^"]*\.css' hub.html | head -1)"
+          curl -s -o /dev/null -w "image %{http_code} %{time_total}\n" "$B/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fx.jpg&w=640&q=60"
+      - run: npx --yes autocannon@8 -c 25 -d 20 --renderStatusCodes https://manas-ji-maharaj.astrastudio-in.workers.dev/en/katha-abroad
