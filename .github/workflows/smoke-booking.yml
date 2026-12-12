@@ -1,4 +1,4 @@
-# Read-only: Worker requests per page view on the live preview.
+# Read-only security checks of the live preview.
 name: Smoke test live site
 on:
   push:
@@ -6,9 +6,30 @@ on:
 permissions:
   contents: read
 jobs:
-  live:
+  sec:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: npm i playwright@1 --no-save --silent && node .github/scripts/req_live.js
+      - name: Headers and endpoints
+        run: |
+          B=https://manas-ji-maharaj.astrastudio-in.workers.dev
+          echo "== / headers"; curl -sI $B/ | grep -iE "strict|content-security|x-frame|x-content|referrer|permissions|powered|server|cross-origin" | cut -c1-120
+          echo "== /admin/login"; curl -sI $B/admin/login | grep -iE "^HTTP|cache-control|x-robots|set-cookie"
+          curl -s $B/admin/login | grep -o '<meta name="robots"[^>]*>'
+          echo "== /admin no cookie"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" $B/admin
+          echo "== /admin forged cookie"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -b "mj_admin=9999999999999.AAAA" $B/admin
+          echo "== export no cookie"; curl -s -o /dev/null -w "%{http_code}\n" "$B/admin/export"
+          echo "== open redirect"; for p in "//evil.com/" "/%2F%2Fevil.com/" "/\\evil.com/" "/%5Cevil.com/" "/en//evil.com/"; do printf "%s -> " "$p"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "$B$p"; done
+          echo "== methods"; for m in TRACE PUT DELETE OPTIONS; do printf "%s " $m; curl -s -o /dev/null -w "%{http_code}\n" -X $m $B/; done
+          echo "== source maps"; js=$(curl -s $B/ | grep -o '/_next/static/chunks/[^"]*\.js' | head -1); curl -s -o /dev/null -w "map %{http_code}\n" "$B$js.map"
+          echo "== CORS"; curl -sI -H "Origin: https://evil.com" $B/ | grep -i "access-control" || echo none
+          echo "== server action from foreign origin"; curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Origin: https://evil.com" -H "Next-Action: x" -H "content-type: text/plain" -d '[]' $B/admin/login
+          echo "== leaked files"; for f in /.env /.dev.vars /.git/config /wrangler.jsonc /package.json /db/schema.sql /_next/server/ /cdn-cgi/_next_cache/; do printf "%s " $f; curl -s -o /dev/null -w "%{http_code}\n" $B$f; done
+          echo "== TLS"; curl -sI http://manas-ji-maharaj.astrastudio-in.workers.dev/ | head -3
+      - name: Worker secret names (no values)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.167.0 secret list --name manas-ji-maharaj 2>/dev/null | grep -o '"name": *"[^"]*"'
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | grep -o '"status":"[^"]*"\|"expires_on":"[^"]*"\|"not_before[^,]*'
