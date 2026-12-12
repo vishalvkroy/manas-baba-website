@@ -29,6 +29,21 @@ Past it, pages return Cloudflare error 1027 until the reset. Static files don't 
   million) with no daily cut-off. Switch before a big live event or launch campaign:
   Cloudflare dashboard → Workers & Pages → Plans.
 
+## Abuse protection and rate limits
+
+| Where | Limit | How |
+|---|---|---|
+| Booking form | 3 submits a minute per IP (shared across Cloudflare) + 5 per 10 min per instance | Workers Rate Limiting binding `BOOKING_LIMIT` + in-memory throttle |
+| Booking form | Bots | Turnstile (managed) + hidden honeypot field |
+| Booking form | Duplicates | Reference = hash of phone + katha + date; Neon unique key |
+| Admin login | 5 tries a minute per IP + 5 wrong passwords per 15 min | `LOGIN_LIMIT` binding + in-memory throttle |
+
+**At launch (free, on the manasjimaharaj.com zone):** add one WAF rate limiting rule
+(Security → WAF → Rate limiting rules; the free plan includes one): e.g. block an IP for 10 s
+after 60 requests in 10 s on `/*`, excluding `/_next/static/*`. WAF runs before the Worker, so a
+scraper or flood is stopped without spending the daily Worker quota. Also turn on Bot Fight Mode.
+These can't be set on the workers.dev preview.
+
 ## Deploys
 
 - Push to `feat/nextjs-prototype` or `main` → `.github/workflows/cloudflare-deploy.yml`:

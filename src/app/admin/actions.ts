@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { COOKIE, STATUSES, db, loginBlocked, newSession, passwordMatches, requireAdmin, type Status } from "@/lib/admin";
+import { allow } from "@/lib/rate-limit";
 
 const ipOf = async () => {
   const h = await headers();
@@ -12,7 +13,7 @@ const ipOf = async () => {
 
 export async function login(_prev: string | null, form: FormData): Promise<string | null> {
   const ip = await ipOf();
-  if (loginBlocked(ip)) return "बहुत बार गलत पासवर्ड। 15 मिनट बाद प्रयास करें।";
+  if (!(await allow("LOGIN_LIMIT", ip)) || loginBlocked(ip)) return "बहुत बार गलत पासवर्ड। 15 मिनट बाद प्रयास करें।";
   if (!passwordMatches(String(form.get("password") ?? ""))) {
     loginBlocked(ip, true);
     return "पासवर्ड सही नहीं है।";

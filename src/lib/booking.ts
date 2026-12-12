@@ -6,6 +6,7 @@ import { neon } from "@neondatabase/serverless";
 import { kathas, states } from "@/content/data";
 import { countryOf, intlPhone, normalisePhone } from "@/content/countries";
 import { SITE_URL } from "./site";
+import { allow } from "@/lib/rate-limit";
 
 export type BookingState = {
   ok: boolean;
@@ -20,8 +21,8 @@ export type BookingState = {
 };
 type Field = "katha" | "date1" | "country" | "state" | "city" | "name" | "phone" | "email" | "days" | "consent";
 
-/* Rate limit: 5 requests per connection per 10 minutes. Kept in memory, so it is per server
-   instance: enough to stop a script hammering the form, alongside the honeypot and Turnstile. */
+/* Two rate limits: Cloudflare's shared limiter (3 a minute per IP, src/lib/rate-limit.ts) and this
+   in-memory one (5 per 10 minutes per IP, per instance), alongside the honeypot and Turnstile. */
 const WINDOW = 10 * 60_000, LIMIT = 5;
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
@@ -64,7 +65,7 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
   if (str(form, "company_website")) return { ok: true, ref: "—" };
   const h = await headers();
   const ip = h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (limited(ip)) return { ok: false, blocked: "rate" };
+  if (!(await allow("BOOKING_LIMIT", ip)) || limited(ip)) return { ok: false, blocked: "rate" };
 
   const data = {
     katha: str(form, "katha"),
