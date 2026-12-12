@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { permanentRedirect } from "next/navigation";
 import { getLocale } from "@/i18n/server";
 import { posts } from "@/content/blog";

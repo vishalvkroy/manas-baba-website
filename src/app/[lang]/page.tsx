@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { meta } from "@/content/meta";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";

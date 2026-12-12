@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { photos } from "@/content/photos";
 import { localePath, t, type Locale } from "@/i18n/config";
 import type { Katha, KathaEvent, Profile } from "@/content/types";

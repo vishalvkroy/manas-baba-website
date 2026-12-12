@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { localePath, type Locale } from "@/i18n/config";
 import { guideCopy } from "@/content/guides";
 import { Divider } from "./Ornament";

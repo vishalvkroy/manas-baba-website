@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 
 /** Links to the same page in the other language. Hindi at "/x", English at "/en/x". */

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { kathas, states } from "@/content/data";
 import { STATUSES, listEnquiries, requireAdmin, statusLabel, todayIST, type Enquiry, type Filter, type Status } from "@/lib/admin";
 import { logout, saveNote, setStatus } from "./actions";

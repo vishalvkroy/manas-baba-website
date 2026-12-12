@@ -1,0 +1,17 @@
+# Checks the live site every 3 hours (~4 Actions minutes a day). A failed run emails the repo owner.
+# GitHub runs scheduled workflows from the default branch only, so this starts once merged to main.
+name: Uptime
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/scripts }
+      - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astrastudio-in.workers.dev' }}"

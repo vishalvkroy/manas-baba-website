@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { localePath, t, type Locale } from "@/i18n/config";
 import { kathaNames, type PastKatha } from "@/content/archive";
 import { states } from "@/content/data";

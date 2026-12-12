@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DEVICE_SIZES, IMAGE_SIZES } from "./src/lib/image-sizes.mjs";
 
 /**
  * Content Security Policy: the page may only load code, frames and media from this site and the few
@@ -34,8 +35,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Photos are pre-sized at build (scripts/resize-images.mjs) and served as static files; see the loader.
   images: {
-    formats: ["image/avif", "image/webp"],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: DEVICE_SIZES,
+    imageSizes: IMAGE_SIZES,
     qualities: [60, 75],
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com" },

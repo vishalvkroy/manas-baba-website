@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getImageProps } from "next/image";
 import { photos } from "@/content/photos";
 import { localePath, t, type Locale } from "@/i18n/config";

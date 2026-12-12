@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { localePath, t } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
