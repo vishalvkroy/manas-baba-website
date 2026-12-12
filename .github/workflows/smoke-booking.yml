@@ -1,4 +1,4 @@
-# Read-only: global keyword evidence (autocomplete per country + Trends by country).
+# Read-only: check official visa pages we link to exist, and grab their titles.
 name: Smoke test live site
 on:
   push:
@@ -6,10 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  kw:
+  links:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install pytrends==4.9.2 >/dev/null 2>&1 || true
-      - run: python .github/scripts/kw_global.py | gzip -9 | base64 -w0; echo
+      - run: |
+          for u in https://www.gov.uk/check-uk-visa https://www.gov.uk/standard-visitor https://www.gov.uk/standard-visitor/permitted-activities https://travel.state.gov/content/travel/en/us-visas.html https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder https://www.netherlandsworldwide.nl/visa-the-netherlands https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa https://passport.govmu.org https://www.immigration.govt.nz/new-zealand-visas https://u.ae/en/information-and-services/visa-and-emirates-id https://www.timeanddate.com/worldclock/converter.html; do
+            printf "%s %s | %s\n" "$(curl -s -o p.html -L -m 25 -w '%{http_code}' -A 'Mozilla/5.0' $u)" "$u" "$(grep -o '<title[^>]*>[^<]*' p.html | head -1 | sed 's/<title[^>]*>//' | tr -s ' \n' ' ' | cut -c1-90)"
+          done
+          curl -s -L -A 'Mozilla/5.0' https://www.gov.uk/standard-visitor/permitted-activities | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o -i '.\{300\}religious.\{500\}' | head -3
