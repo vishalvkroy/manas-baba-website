@@ -1,4 +1,4 @@
-# Read-only: why the stylesheet sometimes doesn't load.
+# Read-only: global keyword evidence (autocomplete per country + Trends by country).
 name: Smoke test live site
 on:
   push:
@@ -6,18 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  css:
+  kw:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
-      - run: |
-          B=https://manas-ji-maharaj.astrastudio-in.workers.dev
-          for u in / /en /katha-aayojan /events; do
-            curl -s -D h.txt -o p.html $B$u
-            echo "== $u $(grep -i '^cache-control\|^cf-cache-status\|^x-nextjs-cache\|^age' h.txt | tr -d '\r' | tr '\n' ' ')"
-            for c in $(grep -o '/_next/static/[^"]*\.css' p.html | sort -u); do curl -s -o /dev/null -w "   %{http_code} %{content_type} %{size_download} $c\n" $B$c; done
-          done
-          echo "== old css from yesterday's build"
-          for c in /_next/static/chunks/0gfg6qm5065x8.css /_next/static/chunks/2ksykc6lzpo7q.css; do curl -s -D - -o /dev/null $B$c | grep -i '^HTTP\|^cache-control\|^content-type' | tr -d '\r' | tr '\n' ' '; echo " $c"; done
-          echo "== repeat home 15x, css status"
-          for i in $(seq 15); do curl -s -o p.html $B/; c=$(grep -o '/_next/static/[^"]*\.css' p.html | head -1); printf "%s %s\n" "$c" "$(curl -s -o /dev/null -w '%{http_code}' $B$c)"; done | sort | uniq -c
+      - uses: actions/checkout@v4
+      - run: pip install pytrends==4.9.2 >/dev/null 2>&1 || true
+      - run: python .github/scripts/kw_global.py | gzip -9 | base64 -w0; echo
