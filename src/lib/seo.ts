@@ -5,10 +5,12 @@ import { SITE_URL } from "./site";
 
 type PageMeta = { locale: Locale; path: string; title?: string; description: string; image?: string;
   /** Keep this page out of search (thin or unreviewed content); links are still followed. */
-  noindex?: boolean };
+  noindex?: boolean;
+  /** The page exists in this language only (English pages for organisers abroad). */
+  only?: Locale };
 
 /** Per-page metadata with canonical URL and hreflang pairs for Hindi and English. */
-export function pageMetadata({ locale, path, title, description, image, noindex }: PageMeta): Metadata {
+export function pageMetadata({ locale, path, title, description, image, noindex, only }: PageMeta): Metadata {
   const dict = getDictionary(locale);
   const url = localePath(locale, path);
   return {
@@ -16,14 +18,16 @@ export function pageMetadata({ locale, path, title, description, image, noindex 
     description,
     alternates: {
       canonical: url,
-      languages: { "hi-IN": localePath("hi", path), "en-IN": localePath("en", path), "x-default": localePath("hi", path) },
+      languages: only
+        ? { [only === "hi" ? "hi-IN" : "en"]: localePath(only, path), "x-default": localePath(only, path) }
+        : { "hi-IN": localePath("hi", path), "en-IN": localePath("en", path), "x-default": localePath("hi", path) },
     },
     openGraph: {
       type: "website",
       url,
       siteName: dict.siteName,
       locale: locale === "hi" ? "hi_IN" : "en_IN",
-      alternateLocale: locale === "hi" ? "en_IN" : "hi_IN",
+      ...(!only && { alternateLocale: locale === "hi" ? "en_IN" : "hi_IN" }),
       title: title ?? dict.siteName,
       description,
       // Setting openGraph here replaces the inherited one, so fall back to the site card explicitly.

@@ -64,7 +64,7 @@ export type Status = (typeof STATUSES)[number];
 export const statusLabel: Record<Status, string> = { new: "नया", contacted: "संपर्क हुआ", confirmed: "तय", declined: "अस्वीकृत" };
 
 export type Enquiry = {
-  id: string; ref: string; katha: string; date1: string; date2: string | null; state: string; city: string;
+  id: string; ref: string; katha: string; date1: string; date2: string | null; country: string; state: string | null; city: string;
   venue: string | null; audience: string | null; name: string; phone: string; email: string | null; org: string | null;
   message: string | null; locale: string; status: Status; created_at: string; days: number | null; stay: string | null;
   travel: string | null; notes: string | null; follow_up: string | null; updated_at: string | null;
@@ -78,7 +78,7 @@ export const todayIST = () => new Date(Date.now() + 5.5 * 3_600_000).toISOString
 export type Filter = { view: Status | "all" | "today"; q?: string; katha?: string; state?: string };
 
 // Dates come back as plain strings (YYYY-MM-DD, ISO times) rather than JS Dates.
-const COLS = `id::text, ref, katha, date1::text, date2::text, state, city, venue, audience, name, phone, email, org, message,
+const COLS = `id::text, ref, katha, date1::text, date2::text, country, state, city, venue, audience, name, phone, email, org, message,
   locale, status, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at, days, stay, travel,
   notes, follow_up::text, updated_at::text`;
 

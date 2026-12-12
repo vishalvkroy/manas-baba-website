@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { localePath } from "@/i18n/config";
 import { getAllEvents, getArchive, getDistricts, getKathas, getStates, getTeachings } from "@/lib/content";
 import { indexableGuides } from "@/content/guides";
+import { indexablePosts } from "@/content/blog";
 import { abs } from "@/lib/seo";
 
 /** Every page in both languages, each entry carrying its hreflang pair. */
@@ -19,9 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(teachings.length >= 3 ? [["/teachings", 0.7] as [string, number]] : []),
     ...teachings.map((x) => [`/teachings/${x.slug}`, 0.6] as [string, number]),
   ];
-  return paths.map(([path, priority]) => ({
-    url: abs(localePath("hi", path)),
-    priority,
-    alternates: { languages: { "hi-IN": abs(localePath("hi", path)), "en-IN": abs(localePath("en", path)) } },
-  }));
+  // English-only pages for organisers abroad: no Hindi twin, so no alternates.
+  const english: [string, number][] = [["/katha-abroad", 0.9], ["/blog", 0.7], ...indexablePosts().map((p) => [`/blog/${p.slug}`, 0.7] as [string, number])];
+  return [
+    ...paths.map(([path, priority]) => ({
+      url: abs(localePath("hi", path)),
+      priority,
+      alternates: { languages: { "hi-IN": abs(localePath("hi", path)), "en-IN": abs(localePath("en", path)) } },
+    })),
+    ...english.map(([path, priority]) => ({ url: abs(localePath("en", path)), priority })),
+  ];
 }

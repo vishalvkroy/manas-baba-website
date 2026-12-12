@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { neon } from "@neondatabase/serverless";
 import { kathas, states } from "@/content/data";
+import { countryOf, intlPhone, normalisePhone } from "@/content/countries";
 import { SITE_URL } from "./site";
 
 export type BookingState = {
@@ -17,7 +18,7 @@ export type BookingState = {
   blocked?: "rate" | "captcha";
   errors?: Partial<Record<Field, "required" | "phone" | "email" | "date">>;
 };
-type Field = "katha" | "date1" | "state" | "city" | "name" | "phone" | "email" | "days" | "consent";
+type Field = "katha" | "date1" | "country" | "state" | "city" | "name" | "phone" | "email" | "days" | "consent";
 
 /* Rate limit: 5 requests per connection per 10 minutes. Kept in memory, so it is per server
    instance: enough to stop a script hammering the form, alongside the honeypot and Turnstile. */
@@ -69,6 +70,7 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
     katha: str(form, "katha"),
     date1: str(form, "date1", 10),
     date2: str(form, "date2", 10),
+    country: str(form, "country", 2).toUpperCase() || "IN",
     state: str(form, "state"),
     city: str(form, "city"),
     venue: str(form, "venue"),
@@ -77,15 +79,20 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
     stay: str(form, "stay"),
     travel: str(form, "travel"),
     name: str(form, "name"),
-    phone: str(form, "phone", 20).replace(/[^\d]/g, "").replace(/^(91|0)(?=\d{10}$)/, ""),
+    phone: str(form, "phone", 24),
     email: str(form, "email"),
     org: str(form, "org"),
     message: str(form, "message", 1000),
   };
 
   const errors: BookingState["errors"] = {};
-  for (const k of ["katha", "date1", "state", "city", "name"] as const) if (!data[k]) errors[k] = "required";
-  if (!/^[6-9]\d{9}$/.test(data.phone)) errors.phone = "phone";
+  if (!countryOf(data.country)) errors.country = "required";
+  const abroad = data.country !== "IN";
+  if (abroad) data.state = "";
+  for (const k of ["katha", "date1", "city", "name"] as const) if (!data[k]) errors[k] = "required";
+  if (!abroad && !data.state) errors.state = "required";
+  data.phone = normalisePhone(data.phone, data.country);
+  if (!data.phone) errors.phone = "phone";
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.email = "email";
   if (data.days && (+data.days < 1 || +data.days > 30)) data.days = "";
   if (!form.get("consent")) errors.consent = "required";
@@ -128,8 +135,8 @@ async function saveToNeon(ref: string, locale: string, d: Booking, consentAt: st
   const opt = (v: string) => v || null;
   try {
     await sql`
-      INSERT INTO booking_requests (ref, katha, date1, date2, state, city, venue, audience, name, phone, email, org, message, locale, days, stay, travel, consent_at)
-      VALUES (${ref}, ${d.katha}, ${d.date1}, ${opt(d.date2)}, ${d.state}, ${d.city}, ${opt(d.venue)}, ${opt(d.audience)},
+      INSERT INTO booking_requests (ref, katha, date1, date2, country, state, city, venue, audience, name, phone, email, org, message, locale, days, stay, travel, consent_at)
+      VALUES (${ref}, ${d.katha}, ${d.date1}, ${opt(d.date2)}, ${d.country}, ${opt(d.state)}, ${d.city}, ${opt(d.venue)}, ${opt(d.audience)},
               ${d.name}, ${d.phone}, ${opt(d.email)}, ${opt(d.org)}, ${opt(d.message)}, ${locale},
               ${d.days ? Number(d.days) : null}, ${opt(d.stay)}, ${opt(d.travel)}, ${consentAt})`;
   } catch (err) {
@@ -151,9 +158,9 @@ async function alertOffice(ref: string, d: Booking) {
     `🙏 नया कथा बुकिंग अनुरोध ${ref}`,
     `${kathaName(d.katha)}`,
     `📅 ${d.date1}${d.date2 ? ` / ${d.date2}` : ""}`,
-    `📍 ${[d.venue, d.city, stateName(d.state)].filter(Boolean).join(", ")}`,
+    `📍 ${[d.venue, d.city, d.state && stateName(d.state), d.country !== "IN" && `${countryOf(d.country)?.name.hi} 🌍`].filter(Boolean).join(", ")}`,
     `👤 ${d.name}${d.org ? ` (${d.org})` : ""}`,
-    `📞 +91 ${d.phone}`,
+    `📞 ${intlPhone(d.phone)}`,
     d.days && `🗓 ${d.days} दिन`,
     d.audience && `👥 ${d.audience}`,
     d.stay && `🏠 ठहराव: ${d.stay}`,

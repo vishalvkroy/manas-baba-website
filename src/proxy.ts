@@ -26,6 +26,13 @@ export async function proxy(request: NextRequest) {
   }
   if (isEn) return;
 
+  // Pages for organisers abroad are English-only: send the Hindi path to the English page.
+  if (/^\/(blog|katha-abroad)(\/|$)/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${pathname}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   // Keep a single canonical URL for Hindi pages.
   if (pathname === "/hi" || pathname.startsWith("/hi/")) {
     const url = request.nextUrl.clone();

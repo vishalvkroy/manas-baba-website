@@ -2,9 +2,10 @@ import Link from "next/link";
 import { kathas, states } from "@/content/data";
 import { STATUSES, listEnquiries, requireAdmin, statusLabel, todayIST, type Enquiry, type Filter, type Status } from "@/lib/admin";
 import { logout, saveNote, setStatus } from "./actions";
+import { countryOf, intlPhone } from "@/content/countries";
 
 const kathaName = (s: string) => kathas.find((k) => k.slug === s)?.name.hi ?? s;
-const stateName = (s: string) => states.find((x) => x.slug === s)?.name.hi ?? s;
+const stateName = (s: string | null) => (s ? (states.find((x) => x.slug === s)?.name.hi ?? s) : "");
 const day = (d: string | null) => (d ? new Date(`${d.slice(0, 10)}T00:00:00+05:30`).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "");
 const when = (t: string) => new Date(t).toLocaleString("hi-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
@@ -85,8 +86,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
 function Card({ e }: { e: Enquiry }) {
   const overdue = e.follow_up && e.follow_up.slice(0, 10) <= todayIST() && (e.status === "new" || e.status === "contacted");
-  const wa = `https://wa.me/91${e.phone}?text=${encodeURIComponent(`जय श्री राधे 🙏 ${e.name} जी, बाल व्यास मानस जी महाराज के कार्यालय से। आपके कथा अनुरोध ${e.ref} के संबंध में संपर्क कर रहे हैं।`)}`;
-  const place = [e.venue, e.city, stateName(e.state)].filter(Boolean).join(", ");
+  const tel = intlPhone(e.phone);
+  const wa = `https://wa.me/${tel.slice(1)}?text=${encodeURIComponent(`जय श्री राधे 🙏 ${e.name} जी, बाल व्यास मानस जी महाराज के कार्यालय से। आपके कथा अनुरोध ${e.ref} के संबंध में संपर्क कर रहे हैं।`)}`;
+  const abroad = e.country !== "IN";
+  const place = [e.venue, e.city, stateName(e.state), abroad && `🌍 ${countryOf(e.country)?.name.hi ?? e.country}`].filter(Boolean).join(", ");
   return (
     <li className="rounded-lg border border-line bg-card p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -99,7 +102,7 @@ function Card({ e }: { e: Enquiry }) {
 
       <p className="mt-3"><span className="font-semibold">{e.name}</span>{e.org && <span className="text-ink-soft"> • {e.org}</span>}</p>
       <div className="mt-2 flex flex-wrap gap-2 text-sm font-semibold">
-        <a href={`tel:+91${e.phone}`} className="rounded-md bg-forest px-3 py-1.5 text-paper">📞 +91 {e.phone}</a>
+        <a href={`tel:${tel}`} className="rounded-md bg-forest px-3 py-1.5 text-paper">📞 {tel}</a>
         <a href={wa} rel="noopener" target="_blank" className="rounded-md bg-[#1d7a46] px-3 py-1.5 text-white">WhatsApp</a>
         {e.email && <a href={`mailto:${e.email}?subject=${encodeURIComponent(`कथा अनुरोध ${e.ref}`)}`} className="rounded-md border border-line px-3 py-1.5">✉️ ईमेल</a>}
       </div>

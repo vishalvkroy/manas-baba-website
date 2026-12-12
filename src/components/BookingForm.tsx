@@ -1,7 +1,8 @@
 "use client";
 
 import Script from "next/script";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { countries } from "@/content/countries";
 import { submitBooking, type BookingState } from "@/lib/booking";
 import type { Dictionary } from "@/i18n/dictionary";
 
@@ -12,15 +13,19 @@ type Key = keyof NonNullable<BookingState["errors"]>;
 const TURNSTILE = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 declare global { interface Window { turnstile?: { reset: () => void } } }
 
-export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, locale }: {
-  f: Dictionary["form"]; kathas: Option[]; states: Option[]; whatsapp: string; defaultKatha?: string; locale: string;
+export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, defaultCountry = "IN", locale }: {
+  f: Dictionary["form"]; kathas: Option[]; states: Option[]; whatsapp: string; defaultKatha?: string; defaultCountry?: string; locale: string;
 }) {
+  // Organisers abroad skip the Indian state and give an international number.
+  const [country, setCountry] = useState(defaultCountry);
+  const dial = countries.find((c) => c.code === country)?.dial;
+  const india = country === "IN";
   const [state, action, pending] = useActionState<BookingState, FormData>(submitBooking, { ok: false });
   // A Turnstile token works once, so a fresh one is needed after every attempt that comes back.
   useEffect(() => { if (!state.ok) window.turnstile?.reset(); }, [state]);
 
   const err = (k: Key) => state.errors?.[k];
-  const text = { phone: f.errPhone, email: f.errEmail, date: f.errDate, required: f.errRequired };
+  const text = { phone: india ? f.errPhone : f.errPhoneIntl, email: f.errEmail, date: f.errDate, required: f.errRequired };
   const msg = (k: Key) => err(k) && <span id={`${k}-err`} className="err">{text[err(k)!]}</span>;
   const aria = (k: Key) => (err(k) ? { "aria-invalid": true as const, "aria-describedby": `${k}-err` } : {});
   const wa = <a href={`https://wa.me/${whatsapp}`} rel="noopener" className="underline">WhatsApp</a>;
@@ -103,13 +108,23 @@ export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, locale 
       <fieldset className="grid gap-5 sm:grid-cols-2">
         {legend(1)}
         <div className="field">
-          <label htmlFor="state">{f.state} *</label>
-          <select id="state" name="state" required defaultValue="" {...aria("state")}>
+          <label htmlFor="country">{f.country} *</label>
+          <select id="country" name="country" required value={country} onChange={(e) => setCountry(e.target.value)} {...aria("country")}>
             <option value="" disabled>{f.select}</option>
-            {states.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {countries.map((c) => <option key={c.code} value={c.code}>{locale === "en" ? c.name.en : c.name.hi}</option>)}
           </select>
-          {msg("state")}
+          {msg("country")}
         </div>
+        {india && (
+          <div className="field">
+            <label htmlFor="state">{f.state} *</label>
+            <select id="state" name="state" required defaultValue="" {...aria("state")}>
+              <option value="" disabled>{f.select}</option>
+              {states.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+            {msg("state")}
+          </div>
+        )}
         <div className="field">
           <label htmlFor="city">{f.city} *</label>
           <input id="city" name="city" required autoComplete="address-level2" {...aria("city")} />
@@ -133,7 +148,11 @@ export function BookingForm({ f, kathas, states, whatsapp, defaultKatha, locale 
         </div>
         <div className="field">
           <label htmlFor="phone">{f.phone} *</label>
-          <input id="phone" name="phone" type="tel" inputMode="numeric" required autoComplete="tel" placeholder="98XXXXXXXX" {...aria("phone")} />
+          <div className="flex items-stretch gap-2">
+            {dial && <span className="flex items-center rounded-md border border-line bg-paper px-2 text-ink-soft" aria-hidden>+{dial}</span>}
+            <input id="phone" name="phone" type="tel" inputMode="tel" required autoComplete={india ? "tel-national" : "tel"} placeholder={india ? "98XXXXXXXX" : dial ? "" : "+…"} className="min-w-0 flex-1" {...aria("phone")} />
+          </div>
+          {!india && <span className="text-sm text-ink-soft">{f.phoneIntlHint}</span>}
           {msg("phone")}
         </div>
         <div className="field">

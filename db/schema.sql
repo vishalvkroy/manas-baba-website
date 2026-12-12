@@ -33,3 +33,11 @@ ALTER TABLE booking_requests ADD COLUMN IF NOT EXISTS days smallint CHECK (days 
 -- 2026-12-07: office dashboard (/admin) works enquiries here instead of the Studio (applied).
 ALTER TABLE booking_requests ADD COLUMN IF NOT EXISTS notes text, ADD COLUMN IF NOT EXISTS follow_up date, ADD COLUMN IF NOT EXISTS updated_at timestamptz;
 GRANT SELECT, UPDATE (status, notes, follow_up, updated_at) ON booking_requests TO site_writer;
+
+-- 2026-12-12: organisers abroad (applied). Country (ISO code, default IN); non-Indian numbers are stored as +<country code><number>; state only required in India.
+ALTER TABLE booking_requests ALTER COLUMN phone TYPE varchar(16);
+ALTER TABLE booking_requests DROP CONSTRAINT booking_requests_phone_check;
+ALTER TABLE booking_requests ADD CONSTRAINT booking_requests_phone_check CHECK (phone ~ '^([6-9][0-9]{9}|\+[1-9][0-9]{6,14})$');
+ALTER TABLE booking_requests ADD COLUMN IF NOT EXISTS country varchar(2) NOT NULL DEFAULT 'IN' CHECK (country ~ '^[A-Z]{2}$');
+ALTER TABLE booking_requests ALTER COLUMN state DROP NOT NULL;
+ALTER TABLE booking_requests ADD CONSTRAINT booking_requests_state_india CHECK (country <> 'IN' OR state IS NOT NULL);
