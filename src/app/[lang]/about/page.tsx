@@ -35,11 +35,14 @@ export default async function About() {
             </div>
           </figure>
           <div>
-            <ol className="relative space-y-8 border-l-2 border-gold/50 pl-6">
-              {p.bio.map((b) => (
-                <li key={b.hi} className="reveal relative">
+            <ol className="relative space-y-10 border-l-2 border-gold/50 pl-6">
+              {p.bio.map((ch) => (
+                <li key={ch.title.hi} className="reveal relative">
                   <span className="absolute -left-[33px] top-2 h-4 w-4 rounded-full border-2 border-gold bg-paper" aria-hidden />
-                  <p className="text-lg">{t(b, locale)}</p>
+                  <h3 className="font-display text-2xl text-accent">
+                    {t(ch.title, locale)}{ch.year && <span className="ml-2 text-base text-gold-ink">{ch.year}</span>}
+                  </h3>
+                  {ch.paras.map((para) => <p key={para.hi} className="mt-3 text-lg leading-relaxed">{t(para, locale)}</p>)}
                 </li>
               ))}
             </ol>
@@ -58,7 +61,15 @@ export default async function About() {
           </div>
         </div>
       </Section>
+      <Section id="honours" title={locale === "hi" ? "सम्मान एवं उपलब्धियाँ" : "Honours and recognition"}>
+        <ul className="mx-auto grid max-w-4xl gap-4">
+          {p.honours.map((h) => (
+            <li key={h.hi} className="reveal flex gap-3 rounded-2xl border border-gold/40 bg-card p-5 text-lg"><span className="text-gold" aria-hidden>✦</span><span>{t(h, locale)}</span></li>
+          ))}
+        </ul>
+      </Section>
       <Section id="mission" title={dict.home.missionTitle} tone="warm">
+        <p className="reveal mx-auto mb-8 max-w-3xl text-center font-display text-2xl italic leading-snug text-accent">{t(p.aim, locale)}</p>
         <ul className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
           {p.mission.map((m) => (
             <li key={m.hi} className="reveal rounded-2xl border border-line bg-card p-5"><span className="text-gold" aria-hidden>✦ </span>{t(m, locale)}</li>

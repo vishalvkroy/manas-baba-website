@@ -54,7 +54,7 @@ Direction A "Vrindavan Saffron" is the default; Direction B "Temple Ivory" is `[
 
 ### Placeholders to replace
 
-Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: biography, phone, WhatsApp, email, UPI, events, YouTube video IDs, and social links. Photos are real (from the client) and live in `src/assets/photos/`.
+Everything marked `[नमूना]`/`[Sample]` or `example.com` in `src/content/data.ts`: phone, WhatsApp, email, UPI, events, YouTube video IDs, and social links. Photos are real (from the client) and live in `src/assets/photos/`.
 
 ## Editing content (Sanity)
 

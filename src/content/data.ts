@@ -1,7 +1,6 @@
 /**
  * Built-in content: the katha catalogue, seva and profile, plus the fallback calendar used when
- * the Studio is unreachable. Biography lines stay limited to verifiable facts until the office
- * supplies the real text (see README → Content needed).
+ * the Studio is unreachable. The biography comes from the office's parichay; never add claims beyond it.
  */
 import type { Katha, KathaEvent, Profile, Seva, State } from "./types";
 import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangabad-2026.jpg";
@@ -9,20 +8,85 @@ import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangaba
 export const profile: Profile = {
   name: { hi: "बाल व्यास मानस जी महाराज", en: "Bal Vyas Manas Ji Maharaj" },
   shortBio: {
-    hi: "श्रीराम कथा एवं श्रीमद्भागवत कथा के माध्यम से देशभर में भक्ति, संस्कार और गौ सेवा का संदेश पहुँचाने वाले कथावाचक।",
-    en: "A katha vyas carrying the message of devotion, sanskar and gau seva across India through Shri Ram Katha and Shrimad Bhagwat Katha.",
+    hi: "गुरुकुल परम्परा में शिक्षित कथावाचक, जो 2009 से श्रीमद्भागवत कथा, श्रीराम कथा और गीता प्रवचन के माध्यम से देश-विदेश में भक्ति, संस्कार और राष्ट्रप्रेम का संदेश पहुँचा रहे हैं।",
+    en: "A katha vyas trained in the gurukul tradition who, since 2009, has carried devotion, sanskar and love of country across India and abroad through Shrimad Bhagwat Katha, Shri Ram Katha and Gita pravachan.",
   },
-  // Only facts verifiable from his official YouTube channel; the office's biography replaces this.
+
+  // From the parichay vishal recorded with Maharaj ji (Dec 12, 2026). Names the recording left unclear
+  // (birthplace village, gurus' names, father's name) stay out until the office confirms them.
   bio: [
     {
-      hi: "महाराज जी की कथाओं का सीधा प्रसारण उनके आधिकारिक यूट्यूब चैनल पर होता है, जो 2018 में आरंभ हुआ।",
-      en: "Maharaj ji's kathas are streamed live on his official YouTube channel, started in 2018.",
+      title: { hi: "प्रारंभिक जीवन", en: "Early life" },
+      paras: [{
+        hi: "बाल व्यास मानस तिवारी का जन्म मध्यप्रदेश के एक छोटे से गाँव में एक साधारण ब्राह्मण परिवार में हुआ। दिखावे और सांसारिक सुख-सुविधाओं से दूर, सादगी भरे इस परिवार में पढ़ने और सीखने की ललक उन्हें बचपन से ही मिली। बड़े भाई और तीन बड़ी बहनों की शिक्षा तथा पिताजी के प्रति समाज के सम्मान ने उनके मन में भी कुछ बड़ा करने की प्रेरणा जगाई।",
+        en: "Bal Vyas Manas Tiwari was born into a humble Brahmin family in a small village in Madhya Pradesh. Far from show and worldly comfort, the family gave him a hunger to read and learn from childhood. His elder brother's and three elder sisters' education, and the respect the community held for his father, inspired him to aim high too.",
+      }],
     },
     {
-      hi: "चैनल पर उत्तर प्रदेश, बिहार, मध्य प्रदेश, राजस्थान, हरियाणा, उत्तराखंड और दिल्ली में हुई कथाओं की पूरी रिकॉर्डिंग उपलब्ध है।",
-      en: "It holds full recordings of kathas held in Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana, Uttarakhand and Delhi.",
+      title: { hi: "गुरुकुल शिक्षा", en: "Gurukul education" },
+      paras: [
+        {
+          hi: "तीसरी कक्षा उत्तीर्ण करने के बाद, बहुत छोटी आयु में ही वे दिल्ली आए और कठिनाई से गुरुकुल में प्रवेश पाया। वहाँ से उन्होंने सीधे प्रथमा (कक्षा छह के समकक्ष) की पढ़ाई आरंभ की। व्याकरण पढ़ने की इच्छा उन्हें हरिद्वार ले गई, जहाँ उन्होंने पातंजल योग, वेदांत और धर्मसूत्रों का अध्ययन किया। इसी दौरान उन्हें सम्पूर्ण श्रीमद्भगवद्गीता कंठस्थ हो गई, पाणिनि की अष्टाध्यायी याद हो गई और सिद्धांत कौमुदी सूत्र-वृत्ति सहित पंच संधि से अजन्त पुल्लिंग तक कंठस्थ हो गई। कर्मकांड का भी अच्छा ज्ञान प्राप्त हुआ।",
+          en: "After passing class three, still very young, he came to Delhi and with difficulty won a place in a gurukul, starting straight at Prathama (equal to class six). The wish to study grammar took him to Haridwar, where he studied Patanjal Yoga, Vedanta and the Dharmasutras. There he learned the entire Shrimad Bhagavad Gita by heart, memorised Panini's Ashtadhyayi, and the Siddhanta Kaumudi with sutra and commentary from Panch Sandhi to Ajanta Pulling. He also gained a sound knowledge of karmakand.",
+        },
+        {
+          hi: "इसके बाद अपने गुरुजी के सान्निध्य में उन्होंने परम्परागत रूप से श्री पुराण, वाल्मीकि रामायण, श्रीरामचरितमानस और अंततः श्रीमद्भागवत महापुराण का अध्ययन किया। उनके गुरुजी अत्यंत विद्वान और कुशल वक्ता थे, जो बिना संगीत के कथा कहते थे और सोशल मीडिया, टीवी व प्रचार से सदा दूर रहे। गुरुजी ने ही उन्हें गीता प्रवचन के लिए प्रेरित किया और उसकी विधियाँ सिखाईं।",
+          en: "Next, under his Guru ji, he studied in the traditional way the Puranas, the Valmiki Ramayana, the Shri Ramcharitmanas and finally the Shrimad Bhagwat Mahapuran. His Guru ji was a deeply learned, gifted speaker who told katha without music and always stayed away from social media, television and publicity. It was Guru ji who inspired him to give Gita pravachan and taught him how.",
+        },
+        {
+          hi: "तत्पश्चात वाराणसी के अन्नपूर्णा ऋषिकुल गुरुकुल में तीन वर्ष रहकर उन्होंने व्याकरण तथा राम कथा, भागवत कथा और शिव महापुराण का गुरु-परम्परा से अध्ययन किया। बाद में स्वतंत्र रूप से गुरुजनों को खोज-खोजकर ज्योतिष, सामुद्रिक शास्त्र और वेद का अध्ययन किया। वे मानते हैं कि गुरुकुलों में मिली शिक्षा ही उनके जीवन की सबसे बड़ी पढ़ाई है।",
+          en: "He then spent three years at the Annapurna Rishikul Gurukul in Varanasi, studying grammar and, in the guru tradition, Ram Katha, Bhagwat Katha and the Shiv Mahapuran. Later he sought out teachers on his own to study jyotish, samudrik shastra and the Vedas. He holds that what the gurukuls gave him is the greatest learning of his life.",
+        },
+      ],
+    },
+    {
+      title: { hi: "संघर्ष और पहली कथा", en: "Struggle and the first katha" },
+      year: "2009",
+      paras: [
+        {
+          hi: "परिवार से कोई आर्थिक सहारा नहीं था। वाराणसी में शिवपुर से साइकिल चलाकर वे दुर्गा पाठ करने जाते थे, जिसके लिए महीने में 500 रुपये मिलते थे, जबकि कमरे का किराया ही 1200 रुपये था। गीता प्रवचन और कथाओं के ज्ञान के कारण बीच-बीच में मिलने वाली कथाओं से ही गुज़ारा चलता था।",
+          en: "There was no money from home. In Varanasi he cycled from Shivpur to recite the Durga Path for 500 rupees a month, while his room alone cost 1,200. The occasional katha, which came his way through his Gita pravachan and knowledge of the scriptures, kept him going.",
+        },
+        {
+          hi: "सन 2009 में उन्होंने डेहरी-ऑन-सोन में जगद्गुरु वेदांत मार्तण्ड जी को वाल्मीकि रामायण की राम कथा सुनाई। चंदौली के एक गाँव में वे पहली बार साइकिल से भागवत कथा कहने गए। पूर्वांचल की परम्परा में ऐसी कथा में लगभग आठ वक्ता होते हैं; वहाँ पहली बार भागवत वक्ता के रूप में उनकी कथा की सबने एकमत से प्रशंसा की। इसे वे अपने जीवन की पहली उपलब्धि मानते हैं।",
+          en: "In 2009, at Dehri-on-Sone, he recited the Ram Katha of the Valmiki Ramayana before Jagadguru Vedant Martand ji. He first cycled to a village in Chandauli to tell the Bhagwat Katha. In the Purvanchal tradition such a katha has about eight speakers; there, as a Bhagwat speaker for the first time, everyone praised his katha with one voice. He counts this as the first achievement of his life.",
+        },
+      ],
+    },
+    {
+      title: { hi: "आधुनिक शिक्षा", en: "Modern education" },
+      paras: [{
+        hi: "शास्त्री और आचार्य की उपाधियाँ प्राप्त करने के बाद उन्होंने अंग्रेज़ी में स्नातकोत्तर किया और फिर जेएनयू से हिंदी दर्शन में अध्ययन किया। वर्तमान में वे नेट और पीएचडी की तैयारी कर रहे हैं। धार्मिक कार्यों के साथ-साथ शिक्षा को भी वे उतना ही महत्त्व देते हैं।",
+        en: "After earning the Shastri and Acharya degrees, he took a postgraduate degree in English and went on to study Hindi philosophy at JNU. He is now preparing for NET and a PhD, and gives his education the same weight as his religious work.",
+      }],
+    },
+    {
+      title: { hi: "भारत गाथा", en: "Bharat Gatha" },
+      year: "2019–2023",
+      paras: [{
+        hi: "जिस प्रकार भागवत कथा, कृष्ण कथा और शिव महापुराण की कथा होती है, उसी प्रकार उन्होंने देश के स्वतंत्रता सेनानियों के लिए “भारत गाथा” का आयोजन किया। चंद्रशेखर आज़ाद, भगत सिंह, सुखदेव, राजगुरु और रामप्रसाद बिस्मिल जैसे वीरों की गाथा उन्होंने जगह-जगह जाकर, भारत की सीमाओं पर सैनिकों को सुनाई। श्रीनगर के लाल चौक पर लगभग एक हज़ार लोगों के बीच उन्होंने तिरंगा फहराकर प्रवचन किया और “वंदे मातरम्” सहित देशभक्ति गीत गाए।",
+        en: "Just as there is a Bhagwat Katha, a Krishna Katha and a Shiv Mahapuran Katha, he created the “Bharat Gatha” for India's freedom fighters. He told the stories of heroes such as Chandrashekhar Azad, Bhagat Singh, Sukhdev, Rajguru and Ramprasad Bismil from place to place, and to soldiers at India's borders. At Lal Chowk in Srinagar, before a crowd of about a thousand, he raised the Tricolour, gave a pravachan and sang patriotic songs including “Vande Mataram”.",
+      }],
+    },
+    {
+      title: { hi: "विदेश यात्राएँ", en: "Abroad" },
+      paras: [{
+        hi: "कथा और प्रवचन के लिए वे नीदरलैंड, इंडोनेशिया, मॉरीशस, सूरीनाम, वियतनाम और लंदन सहित कई देशों की यात्रा कर चुके हैं।",
+        en: "His katha and pravachan have taken him to many countries, including the Netherlands, Indonesia, Mauritius, Suriname, Vietnam and the UK (London).",
+      }],
     },
   ],
+  honours: [
+    { hi: "बाल व्यास की उपाधि (2009), गीता प्रवचन के लिए: ब्रज क्षेत्र के विद्वानों की सभा ने खड़े होकर माला पहनाई और घोषणा की, “यह मानस तिवारी नहीं, बाल व्यास मानस हैं।”", en: "The title Bal Vyas (2009) for Gita pravachan: an assembly of Braj scholars rose, garlanded him and declared, “This is not Manas Tiwari, this is Bal Vyas Manas.”" },
+    { hi: "अनेक संत सभाओं द्वारा धर्म रक्षक की उपाधि।", en: "The title Dharma Rakshak from many assemblies of saints." },
+    { hi: "पूज्य मोरारी बापू और पूज्य रमेशभाई ओझा के मंचों पर उद्बोधन।", en: "Addresses from the stages of Pujya Morari Bapu and Pujya Rameshbhai Oza." },
+    { hi: "वृंदावन में अनाथाश्रम का संचालन (2016–2020), नवजात शिशुओं की देखभाल सहित; इस सेवा के लिए राष्ट्रपति जी ने आमंत्रित कर व्यक्तिगत रूप से सम्मानित किया।", en: "Ran an orphanage in Vrindavan (2016–2020), including care for newborns; for this service the President of India invited and personally honoured him." },
+    { hi: "देश के प्रमुख टीवी चैनलों पर कार्यक्रम और साक्षात्कार।", en: "Programmes and interviews on India's leading TV channels." },
+  ],
+  aim: {
+    hi: "उनका लक्ष्य है कि भारत में संस्कृति, सभ्यता और राष्ट्रप्रेम की भावना प्रत्येक व्यक्ति के हृदय में सदा बनी रहे। भारत अपनी सांस्कृतिक और गौरवशाली परम्परा के लिए जाना जाता है, और वे मानते हैं कि इस गौरव की रक्षा करना हर भारतीय का कर्तव्य है।",
+    en: "His aim is that love of culture, civilisation and country lives on in every Indian heart. India is known for its rich cultural heritage, and he believes protecting that pride is every Indian's duty.",
+  },
   mission: [
     { hi: "श्रीराम कथा एवं श्रीमद्भागवत कथा द्वारा सनातन धर्म का प्रचार", en: "Spreading Sanatan Dharma through Shri Ram Katha and Shrimad Bhagwat Katha" },
     { hi: "गौ माता को राष्ट्रमाता का सम्मान दिलाने का अभियान", en: "Campaigning for Gau Mata to be honoured as Rashtramata" },

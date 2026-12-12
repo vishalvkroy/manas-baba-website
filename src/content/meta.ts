@@ -11,8 +11,8 @@ export const meta: Record<"home" | "about" | "katha" | "events" | "media" | "con
     en: { description: "Official website of Bal Vyas Manas Ji Maharaj: musical Shrimad Bhagwat Katha and Shri Ram Katha, upcoming katha schedule, live katha, videos and booking enquiries." },
   },
   about: {
-    hi: { title: "परिचय एवं जीवन यात्रा", description: "बाल व्यास मानस जी महाराज का परिचय: श्रीमद् भागवत कथा एवं श्रीराम कथा प्रवक्ता, उनका उद्देश्य, कथा यात्रा और आधिकारिक संपर्क।" },
-    en: { title: "About and biography", description: "About Bal Vyas Manas Ji Maharaj: Shrimad Bhagwat Katha and Shri Ram Katha speaker, his mission, katha journey and official contacts." },
+    hi: { title: "परिचय एवं जीवन यात्रा", description: "बाल व्यास मानस जी महाराज का जीवन परिचय: गुरुकुल शिक्षा, 2009 में बाल व्यास की उपाधि, भारत गाथा, सम्मान, विदेश कथा यात्राएँ और उद्देश्य।" },
+    en: { title: "About and biography", description: "Biography of Bal Vyas Manas Ji Maharaj: gurukul education, the Bal Vyas title in 2009, Bharat Gatha, honours, kathas abroad and his mission." },
   },
   katha: {
     hi: { title: "श्रीमद् भागवत कथा, श्रीराम कथा एवं शिव महापुराण कथा", description: "बाल व्यास मानस जी महाराज द्वारा श्रीमद् भागवत कथा, श्रीराम कथा, शिव महापुराण कथा और सत्संग: कथा कितने दिन की होती है, क्रम और आयोजन की जानकारी।" },

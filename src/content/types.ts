@@ -105,7 +105,11 @@ export type Teaching = {
 export type Profile = {
   name: L10n;
   shortBio: L10n;
-  bio: L10n[];
+  /** Life story in chapters, from the office's parichay (Dec 2026). */
+  bio: { title: L10n; year?: string; paras: L10n[] }[];
+  honours: L10n[];
+  /** His own statement of purpose. */
+  aim: L10n;
   mission: L10n[];
   phone: string;
   whatsapp: string;
