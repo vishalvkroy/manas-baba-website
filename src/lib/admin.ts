@@ -10,7 +10,7 @@ import { neon } from "@neondatabase/serverless";
  * changing the password signs everyone out and no extra secret is needed.
  */
 export const COOKIE = "mj_admin";
-const DAYS = 30;
+const DAYS = 7; // Sessions expire weekly; changing ADMIN_PASSWORD signs everyone out at once.
 
 const key = () => {
   const pw = process.env.ADMIN_PASSWORD;

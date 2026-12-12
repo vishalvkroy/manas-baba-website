@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 
 const cell = (v: unknown) => {
   const s = v == null ? "" : String(v);
-  // Quote everything; a leading = + - @ is prefixed so spreadsheets never run it as a formula.
-  return `"${(/^[=+\-@]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+  // Quote everything; a leading = + - @ tab or CR is prefixed so spreadsheets never run it as a formula.
+  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 };
 
 /** CSV of the current view (same filters as the board), opened by Excel with Hindi intact. */

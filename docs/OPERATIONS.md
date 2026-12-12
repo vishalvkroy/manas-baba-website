@@ -62,6 +62,19 @@ These can't be set on the workers.dev preview.
 4. **Enquiries not arriving:** /admin lists every saved enquiry; Neon console → booking_requests.
 5. **Uptime:** `.github/workflows/uptime.yml` checks the site every 3 hours once merged to `main`.
 
+## Security checklist (owner actions)
+
+- **Admin password:** 16+ characters, random, stored in a password manager. Change it if anyone
+  leaves the office team; that also signs everyone out.
+- **At launch, protect /admin with Cloudflare Access** (Zero Trust, free up to 50 users): office staff
+  log in with an email one-time code *before* the password page is even shown.
+- **Cloudflare API token:** limit it to this account and to Workers Scripts:Edit + Turnstile:Edit
+  (+ Workers Routes/Zone for the domain at launch), and set an expiry with a calendar reminder.
+- **Sanity "Website" token:** no longer used by the site; revoke it in sanity.io/manage → API → Tokens.
+- **GitHub:** 2FA on the account; branch protection on `main` (require the deploy checks).
+- **Neon / Sanity / Cloudflare / GitHub accounts:** 2FA on all of them.
+- **At launch:** Always Use HTTPS, Bot Fight Mode, one WAF rate-limit rule (see above).
+
 ## Secrets (never commit)
 
 Worker secrets: `DATABASE_URL`, `ADMIN_PASSWORD`, `TURNSTILE_SECRET_KEY`, `SANITY_WRITE_TOKEN`,

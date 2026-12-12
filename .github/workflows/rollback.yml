@@ -26,5 +26,11 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - run: npx --yes wrangler@4.167.0 rollback ${{ inputs.version }} --yes --message "${{ inputs.reason }}"
+      # Inputs go through env, never straight into the script, so they can't inject shell commands.
+      - env:
+          VERSION: ${{ inputs.version }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          [[ -z "$VERSION" || "$VERSION" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::Not a version id"; exit 1; }
+          npx --yes wrangler@4.167.0 rollback $VERSION --yes --message "${REASON:0:100}"
       - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astrastudio-in.workers.dev' }}"

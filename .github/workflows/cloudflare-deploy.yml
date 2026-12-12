@@ -19,9 +19,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The Cloudflare token is given only to the steps that deploy, never to npm install or the build,
+    # so a compromised package's install script can't read it.
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       NEXT_PUBLIC_NOINDEX: "1"
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astrastudio-in.workers.dev' }}
       # Public site key of the "manas-ji-maharaj booking" Turnstile widget; its secret is the Worker secret TURNSTILE_SECRET_KEY.
@@ -29,6 +29,9 @@ jobs:
     steps:
       - name: Skip until Cloudflare secrets exist
         id: gate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; skipping deploy."
@@ -44,7 +47,7 @@ jobs:
           node-version: 22
           cache: npm
       - if: steps.gate.outputs.ok == 'true'
-        run: npm ci
+        run: npm ci --ignore-scripts && npm rebuild esbuild workerd
       # Nothing ships unless types and lint pass.
       - name: Type check and lint
         if: steps.gate.outputs.ok == 'true'
@@ -76,10 +79,16 @@ jobs:
           echo "Static files deployed: $(find .open-next/assets/_next/static -type f | wc -l)"
       - name: Deploy
         if: steps.gate.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npm run cf:deploy
       # If the new version is unhealthy, put the previous one back (code and assets) and fail the run.
       - name: Health check (rolls back on failure)
         if: steps.gate.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if ! bash .github/scripts/health.sh "$NEXT_PUBLIC_SITE_URL"; then
             echo "::error::Health check failed; rolling back to the previous version."
