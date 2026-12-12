@@ -1,4 +1,4 @@
-# Read-only: check official visa pages we link to exist, and grab their titles.
+# Read-only checks of the live preview after the global SEO deploy.
 name: Smoke test live site
 on:
   push:
@@ -6,12 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
-  links:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - run: |
-          for u in https://www.gov.uk/check-uk-visa https://www.gov.uk/standard-visitor https://www.gov.uk/standard-visitor/permitted-activities https://travel.state.gov/content/travel/en/us-visas.html https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder https://www.netherlandsworldwide.nl/visa-the-netherlands https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa https://passport.govmu.org https://www.immigration.govt.nz/new-zealand-visas https://u.ae/en/information-and-services/visa-and-emirates-id https://www.timeanddate.com/worldclock/converter.html; do
-            printf "%s %s | %s\n" "$(curl -s -o p.html -L -m 25 -w '%{http_code}' -A 'Mozilla/5.0' $u)" "$u" "$(grep -o '<title[^>]*>[^<]*' p.html | head -1 | sed 's/<title[^>]*>//' | tr -s ' \n' ' ' | cut -c1-90)"
+          B=https://manas-ji-maharaj.astrastudio-in.workers.dev
+          for u in /en/katha-abroad /en/blog /en/blog/host-bhagwat-katha-abroad /en/blog/bhagwat-katha-cost-abroad /en/blog/watch-bhagwat-katha-live-abroad /en/blog/bhagwat-saptah-invitation-wording /en/blog/what-is-a-kathavachak /en/blog/katha-for-children-abroad /en/blog/bharat-gatha /en/blog/bhagwat-saptah-seven-days /blog /katha-abroad /en/blog/nope /katha-aayojan /sitemap.xml; do
+            printf "%s %s %s\n" "$(curl -s -o p.html -m 25 -w '%{http_code} %{redirect_url}' $B$u)" "$u" "$(grep -o '<title>[^<]*' p.html | head -1 | cut -c8-90)"
           done
-          curl -s -L -A 'Mozilla/5.0' https://www.gov.uk/standard-visitor/permitted-activities | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o -i '.\{300\}religious.\{500\}' | head -3
+          curl -s $B/en/katha-abroad > hub.html
+          echo "hub: form=$(grep -c 'name="country"' hub.html) turnstile=$(grep -o 'data-sitekey="[^"]*"' hub.html | head -1) faqld=$(grep -c FAQPage hub.html)"
+          curl -s $B/en/blog/bhagwat-saptah-seven-days | grep -o '<meta name="robots"[^>]*>'
+          curl -s $B/sitemap.xml | grep -o '<loc>[^<]*/en/\(blog\|katha-abroad\)[^<]*' | wc -l
+          curl -s -o /dev/null -w "css %{http_code}\n" "$B$(grep -o '/_next/static/[^"]*\.css' hub.html | head -1)"
