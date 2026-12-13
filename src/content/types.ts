@@ -120,4 +120,6 @@ export type Profile = {
   /** Name the payment app shows for the UPI ID. */
   upiName?: string;
   social: { youtube?: string; facebook?: string; instagram?: string };
+  /** "Live now" switched on in the admin panel: shown until `until` (ISO). */
+  liveNow?: { url: string; title: string; until: string };
 };

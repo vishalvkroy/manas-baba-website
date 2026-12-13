@@ -82,19 +82,3 @@ export function AnnouncementBar({ promo, locale }: { promo?: Promo; locale: Loca
 }
 
 /** Red bar above the header while a katha is streaming; takes the strip's place. */
-export function LiveBar({ e, locale }: { e: KathaEvent; locale: Locale }) {
-  const dict = getDictionary(locale);
-  return (
-    <aside aria-label={dict.events.liveNow} className="bg-red-700 text-white">
-      <a href={e.liveUrl} rel="noopener" className="group mx-auto flex max-w-6xl items-center justify-center gap-2.5 px-4 py-2 text-sm font-semibold sm:text-base">
-        <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden>
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
-        </span>
-        <span className="shrink-0 uppercase tracking-wide">{dict.events.liveNow}</span>
-        <span className="truncate font-normal">{t(e.title, locale)}</span>
-        <span className="shrink-0 rounded-full bg-white px-3 py-0.5 text-red-700 group-hover:bg-red-50">{dict.cta.watch} →</span>
-      </a>
-    </aside>
-  );
-}

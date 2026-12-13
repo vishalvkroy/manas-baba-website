@@ -73,6 +73,7 @@
     { name: 'organiserHi', group: 'basic', title: 'Organiser (Hindi)', type: 'string' },
     { name: 'organiserEn', group: 'basic', title: 'Organiser (English)', type: 'string' },
     { name: 'contact', group: 'basic', title: 'Organiser mobile', type: 'string', description: '10 digits, without +91', validation: (Rule) => Rule.regex(/^[6-9][0-9]{9}$/) },
+    { name: 'hidden', group: 'basic', title: 'Hide from website / वेबसाइट से छुपाएँ', type: 'boolean', initialValue: false, description: 'Switch on to take the event off the website without deleting it.' },
     { name: 'liveUrl', group: 'basic', title: 'Live stream link', type: 'url', description: 'Paste the YouTube live link, or the channel link ending in /live. A red "Live now" button then shows across the site on each katha day, from the first session time for 4 hours.' },
   ],
   orderings: [{ title: 'First day, newest', name: 'startDesc', by: [{ field: 'start', direction: 'desc' }] }],
@@ -129,6 +130,9 @@
     { name: 'youtube', title: 'YouTube channel link', type: 'url', description: 'e.g. https://www.youtube.com/@channelname. The latest videos then appear on the site by themselves.' },
     { name: 'facebook', title: 'Facebook page link', type: 'url' },
     { name: 'instagram', title: 'Instagram link', type: 'url' },
+    { name: 'liveNowUrl', title: 'Live now: YouTube link', type: 'url', description: 'Set from the admin panel (Abhi live hain). Shows the red live bar until the time below.' },
+    { name: 'liveNowTitle', title: 'Live now: text on the bar', type: 'string' },
+    { name: 'liveNowUntil', title: 'Live now: until', type: 'datetime' },
   ],
 }
 

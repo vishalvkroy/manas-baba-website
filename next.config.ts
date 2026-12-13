@@ -34,6 +34,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Which branch the admin panel's "publish" rebuilds: the one this build came from.
+  env: { DEPLOY_REF: process.env.GITHUB_REF_NAME || "main" },
+  // Poster and banner photos are sent through server actions (compressed in the browser first).
+  experimental: { serverActions: { bodySizeLimit: "8mb" } },
   reactStrictMode: true,
   // Photos are pre-sized at build (scripts/resize-images.mjs) and served as static files; see the loader.
   images: {

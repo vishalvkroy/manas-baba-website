@@ -3,12 +3,13 @@ import { Cormorant_Garamond, DM_Sans, Mukta, Tiro_Devanagari_Hindi } from "next/
 import { locales, localePath, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
-import { getLiveEvent, getProfile, getPromos } from "@/lib/content";
+import { getLiveWindows, getProfile, getPromos } from "@/lib/content";
 import { abs } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AnnouncementBar, LiveBar } from "@/components/Promo";
+import { AnnouncementBar } from "@/components/Promo";
+import { LiveNow } from "@/components/LiveNow";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
 import "../globals.css";
@@ -44,7 +45,8 @@ const RELOAD_ON_CSS_ERROR = `addEventListener("error",function(e){var t=e.target
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
-  const [p, [strip], live] = await Promise.all([getProfile(), getPromos("strip"), getLiveEvent()]);
+  const [p, [strip], live] = await Promise.all([getProfile(), getPromos("strip"), getLiveWindows()]);
+  const dict = getDictionary(locale);
   return (
     <html lang={locale === "hi" ? "hi-IN" : "en-IN"} className={`${body.variable} ${deva.variable} ${serif.variable} ${display.variable}`}>
       <head>
@@ -55,7 +57,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:px-4 focus:py-2">
           Skip to content
         </a>
-        {live ? <LiveBar e={live} locale={locale} /> : <AnnouncementBar promo={strip} locale={locale} />}
+        <LiveNow windows={live.map((w) => ({ ...w, title: t(w.title, locale) }))} label={dict.events.liveNow} watch={dict.cta.watch}>
+          <AnnouncementBar promo={strip} locale={locale} />
+        </LiveNow>
         <Header locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />

@@ -6,6 +6,10 @@ on:
   push:
     branches: [feat/nextjs-prototype, main]
   workflow_dispatch:
+  # Nightly rebuild just after midnight IST, so finished kathas move to "past" and banner dates roll over.
+  # (GitHub runs schedules from the default branch only.)
+  schedule:
+    - cron: "40 18 * * *"
 
 # Deploys queue instead of cancelling each other, so a deploy is never cut off halfway.
 concurrency:

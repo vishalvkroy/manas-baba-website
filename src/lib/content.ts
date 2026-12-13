@@ -116,19 +116,26 @@ export async function getSpotlight(place: "home" | "events"): Promise<{ promo?: 
 /** Hours a katha session is treated as live after its start time. */
 const SESSION_HOURS = 4;
 
+export type LiveWindow = { url: string; title: L10n; from: number; until: number };
+
 /**
- * The event streaming right now: one with a live link, on one of its days, within SESSION_HOURS
- * of its first session time (IST). Rechecked with the rest of the content every few minutes.
+ * When the red "Live now" bar should show: each katha day of an event with a live link, from its
+ * first session time for SESSION_HOURS (IST), plus the admin panel's manual "live now" switch.
+ * Pages are prebuilt, so the browser checks these windows against the clock (LiveNow component)
+ * instead of the server deciding at build time.
  */
-export async function getLiveEvent(): Promise<KathaEvent | null> {
-  const { upcoming } = await getEventsSplit();
-  const now = Date.now();
-  const today = todayIST();
-  return upcoming.find((e) => {
-    if (!e.liveUrl || e.start > today || e.end < today) return false;
-    const from = Date.parse(`${today}T${e.startTime ?? "13:00"}:00+05:30`);
-    return now >= from && now < from + SESSION_HOURS * 36e5;
-  }) ?? null;
+export async function getLiveWindows(): Promise<LiveWindow[]> {
+  const [{ upcoming }, p] = await Promise.all([getEventsSplit(), getProfile()]);
+  const out: LiveWindow[] = [];
+  for (const e of upcoming) {
+    if (!e.liveUrl) continue;
+    for (let d = e.start, n = 0; d <= e.end && n < 15; d = new Date(Date.parse(`${d}T00:00:00Z`) + 864e5).toISOString().slice(0, 10), n++) {
+      const from = Date.parse(`${d}T${e.startTime ?? "13:00"}:00+05:30`);
+      out.push({ url: e.liveUrl, title: e.title, from, until: from + SESSION_HOURS * 36e5 });
+    }
+  }
+  if (p.liveNow) out.unshift({ url: p.liveNow.url, title: p.liveNow.title ? { hi: p.liveNow.title } : p.name, from: 0, until: Date.parse(p.liveNow.until) });
+  return out.filter((w) => w.until > Date.now());
 }
 
 /** All published messages from Maharaj ji, newest first. */

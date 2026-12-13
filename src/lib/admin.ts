@@ -109,3 +109,6 @@ export async function listEnquiries(f: Filter, limit = 300) {
   }
   return { rows: rows as unknown as Enquiry[], count };
 }
+
+/** Current time, for server-rendered admin pages (always dynamic, so render-time clocks are fine). */
+export const nowMs = () => Date.now();

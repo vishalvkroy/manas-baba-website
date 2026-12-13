@@ -25,7 +25,7 @@ let eventCache: { at: number; slugs: Set<string> } | null = null;
 async function eventSlugs(): Promise<Set<string> | null> {
   if (eventCache && Date.now() - eventCache.at < 300_000) return eventCache.slugs;
   try {
-    const q = encodeURIComponent(`*[_type == "event" && defined(slug.current)].slug.current`);
+    const q = encodeURIComponent(`*[_type == "event" && defined(slug.current) && hidden != true].slug.current`);
     const res = await fetch(`https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?query=${q}&perspective=published`, { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return null;
     const list = ((await res.json()) as { result: string[] }).result;

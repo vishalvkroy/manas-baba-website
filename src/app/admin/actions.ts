@@ -39,7 +39,7 @@ export async function setStatus(form: FormData) {
   const status = String(form.get("status")) as Status;
   if (!STATUSES.includes(status)) throw new Error("bad status");
   await db()`UPDATE booking_requests SET status = ${status}, updated_at = now() WHERE id = ${idOf(form)}`;
-  revalidatePath("/admin");
+  revalidatePath("/admin/enquiries");
 }
 
 export async function saveNote(form: FormData) {
@@ -48,5 +48,5 @@ export async function saveNote(form: FormData) {
   const fu = String(form.get("follow_up") ?? "");
   const followUp = /^\d{4}-\d{2}-\d{2}$/.test(fu) ? fu : null;
   await db()`UPDATE booking_requests SET notes = ${notes}, follow_up = ${followUp}, updated_at = now() WHERE id = ${idOf(form)}`;
-  revalidatePath("/admin");
+  revalidatePath("/admin/enquiries");
 }

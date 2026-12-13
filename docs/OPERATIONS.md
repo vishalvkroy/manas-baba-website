@@ -44,6 +44,17 @@ after 60 requests in 10 s on `/*`, excluding `/_next/static/*`. WAF runs before 
 scraper or flood is stopped without spending the daily Worker quota. Also turn on Bot Fight Mode.
 These can't be set on the workers.dev preview.
 
+## Office admin panel (/admin)
+
+Hindi, phone-first: add/edit/hide events (poster upload, live link), "live now" switch, banners,
+booking enquiries. Saves go to Sanity with Worker secret `SANITY_EDITOR_TOKEN` (Editor role only),
+then start a rebuild through the GitHub API with Worker secret `GH_DEPLOY_TOKEN` (fine-grained,
+this repo, Actions read/write only), so changes are live in ~5 minutes. The red live bar is decided
+in the browser from the event/live windows, so it switches on and off on time on prebuilt pages.
+A nightly rebuild (00:10 IST, from `main`) rolls finished kathas into "past" and banner dates over.
+
+Worker bundle is ~2.7 MB gzip against the 3 MB free limit: keep new dependencies out of the server.
+
 ## Deploys
 
 - Push to `feat/nextjs-prototype` or `main` → `.github/workflows/cloudflare-deploy.yml`:

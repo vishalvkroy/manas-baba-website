@@ -168,7 +168,7 @@ async function alertOffice(ref: string, d: Booking) {
     d.travel && `🚆 यात्रा: ${d.travel}`,
     d.email && `✉️ ${d.email}`,
     d.message && `💬 ${d.message}`,
-    `\n${SITE_URL}/admin?view=new&q=${ref}`,
+    `\n${SITE_URL}/admin/enquiries?view=new&q=${ref}`,
   ].filter(Boolean).join("\n");
   const results = await Promise.allSettled(chats.split(",").map((chat) =>
     fetch(`https://api.telegram.org/bot${bot}/sendMessage`, {
