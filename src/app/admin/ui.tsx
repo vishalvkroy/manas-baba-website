@@ -41,7 +41,7 @@ export function SetupNote() {
     <div className="mt-4 rounded-lg border border-gold/40 bg-gold/10 p-4 text-sm">
       <p className="font-semibold text-gold-ink">सेटअप बाकी है</p>
       <ul className="mt-1 list-disc pl-5 text-ink-soft">
-        {!cmsConfigured() && <li>SANITY_EDITOR_TOKEN नहीं है: अभी बदलाव सहेजे नहीं जा सकते।</li>}
+        {!cmsConfigured() && <li>Sanity की चाबी नहीं है: अभी बदलाव सहेजे नहीं जा सकते।</li>}
         {!publishConfigured() && <li>GH_DEPLOY_TOKEN नहीं है: बदलाव सहेजे जाएँगे, पर वेबसाइट पर अगली तैनाती के बाद दिखेंगे।</li>}
       </ul>
     </div>

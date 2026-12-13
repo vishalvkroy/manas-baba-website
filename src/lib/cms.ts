@@ -8,7 +8,8 @@ import { SANITY } from "./sanity";
  */
 // CMS_API_BASE only points tests at a local stand-in.
 const API = process.env.CMS_API_BASE || `https://${SANITY.projectId}.api.sanity.io/v${SANITY.apiVersion}`;
-const token = () => process.env.SANITY_EDITOR_TOKEN;
+// Falls back to the older SANITY_WRITE_TOKEN (wider rights) until an Editor-only key is added.
+const token = () => process.env.SANITY_EDITOR_TOKEN || process.env.SANITY_WRITE_TOKEN;
 export const cmsConfigured = () => Boolean(token());
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
