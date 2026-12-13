@@ -1,4 +1,4 @@
-# Read-only: list Worker secret names (no values) and check the admin login page.
+# Read-only: which admin-panel secrets exist as repo secrets (yes/no only, values never printed).
 name: Smoke test live site
 on:
   push:
@@ -8,11 +8,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          A: ${{ secrets.SANITY_EDITOR_TOKEN }}
+          B: ${{ secrets.GH_DEPLOY_TOKEN }}
+          C: ${{ secrets.SANITY_READ_TOKEN }}
+          D: ${{ secrets.SANITY_WRITE_TOKEN }}
         run: |
-          npx --yes wrangler@4.167.0 secret list --name manas-ji-maharaj 2>/dev/null | grep -o '"name": *"[^"]*"'
-          curl -s -o /dev/null -w "login %{http_code}\n" https://manas-ji-maharaj.astrastudio-in.workers.dev/admin/login
+          for v in A B C D; do printf "%s %s\n" $v "$([ -n "${!v}" ] && echo yes || echo no)"; done
