@@ -1,4 +1,4 @@
-# Read-only: which admin-panel secrets exist as repo secrets (yes/no only, values never printed).
+# Read-only: list Worker secret names (no values).
 name: Smoke test live site
 on:
   push:
@@ -11,9 +11,6 @@ jobs:
     timeout-minutes: 3
     steps:
       - env:
-          A: ${{ secrets.SANITY_EDITOR_TOKEN }}
-          B: ${{ secrets.GH_DEPLOY_TOKEN }}
-          C: ${{ secrets.SANITY_READ_TOKEN }}
-          D: ${{ secrets.SANITY_WRITE_TOKEN }}
-        run: |
-          for v in A B C D; do printf "%s %s\n" $v "$([ -n "${!v}" ] && echo yes || echo no)"; done
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.167.0 secret list --name manas-ji-maharaj 2>/dev/null | grep -o '"name": *"[^"]*"'
