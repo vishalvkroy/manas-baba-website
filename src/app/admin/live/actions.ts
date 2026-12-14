@@ -18,7 +18,7 @@ export async function startLive(_prev: FormState, f: FormData): Promise<FormStat
   try {
     const id = await settingsId();
     if (!id) return { error: "संपर्क विवरण (settings) नहीं मिला।" };
-    await cmsMutate([{ patch: { id, set: { liveNowUrl: url, liveNowTitle: String(f.get("title") ?? "").trim().slice(0, 100), liveNowUntil: new Date(Date.now() + hours * 36e5).toISOString() } } }]);
+    await cmsMutate([{ patch: { id, set: { liveNowUrl: url, liveNowTitle: String(f.get("title") ?? "").trim().slice(0, 100), liveNowUntil: new Date(Date.now() + hours * 36e5).toISOString() } } }], "लाइव चालू");
   } catch (err) {
     console.error("[admin] startLive", err);
     return { error: "सहेजा नहीं जा सका। फिर से कोशिश करें।" };
@@ -31,7 +31,7 @@ export async function stopLive() {
   await requireAdmin();
   const id = cmsConfigured() ? await settingsId() : null;
   if (!id) return;
-  await cmsMutate([{ patch: { id, unset: ["liveNowUrl", "liveNowTitle", "liveNowUntil"] } }]);
+  await cmsMutate([{ patch: { id, unset: ["liveNowUrl", "liveNowTitle", "liveNowUntil"] } }], "लाइव बंद");
   await publishSite();
   redirect("/admin/live?ok=1");
 }

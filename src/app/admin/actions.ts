@@ -18,7 +18,7 @@ export async function login(_prev: string | null, form: FormData): Promise<strin
     loginBlocked(ip, true);
     return "पासवर्ड सही नहीं है।";
   }
-  const s = newSession();
+  const s = newSession(String(form.get("name") ?? "").trim());
   (await cookies()).set(COOKIE, s.value, { httpOnly: true, secure: true, sameSite: "strict", path: "/admin", maxAge: s.maxAge });
   redirect("/admin");
 }

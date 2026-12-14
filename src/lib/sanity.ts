@@ -73,7 +73,7 @@ export async function sanityEvents(): Promise<KathaEvent[] | null> {
 
 export async function sanityGallery(): Promise<Photo[] | null> {
   const rows = await query<{ altHi: string; altEn?: string; kind?: Photo["kind"]; image: RawImage; eventSlug?: string }[]>(
-    `*[_type == "photo" && defined(image.asset)] | order(coalesce(order, 9999) asc, _createdAt desc) {altHi, altEn, kind, "image": image{${IMG}}, "eventSlug": event->slug.current}`,
+    `*[_type == "photo" && defined(image.asset) && hidden != true] | order(coalesce(order, 9999) asc, _createdAt desc) {altHi, altEn, kind, "image": image{${IMG}}, "eventSlug": event->slug.current}`,
   );
   if (!rows?.length) return null;
   return rows.flatMap((r) => {
@@ -87,7 +87,7 @@ const youtubeId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|
 
 export async function sanityVideos(): Promise<Video[] | null> {
   const rows = await query<{ titleHi: string; titleEn?: string; youtubeUrl: string; katha?: string; eventSlug?: string; kind?: VideoKind }[]>(
-    `*[_type == "video" && defined(youtubeUrl)] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha, kind, "eventSlug": event->slug.current}`,
+    `*[_type == "video" && defined(youtubeUrl) && hidden != true] | order(coalesce(order, 9999) asc, _createdAt desc) {titleHi, titleEn, youtubeUrl, katha, kind, "eventSlug": event->slug.current}`,
   );
   const list = rows?.map((v) => ({
     youtubeId: youtubeId(v.youtubeUrl), title: l(v.titleHi, v.titleEn), katha: v.katha, eventSlug: v.eventSlug,
@@ -143,7 +143,7 @@ type RawMessage = {
 
 /** Messages newest first; a message needs a video, a YouTube link or some text to be shown. */
 export async function sanityMessages(): Promise<Message[] | null> {
-  const rows = await query<RawMessage[]>(`*[_type == "message" && defined(date) && (defined(video.asset) || defined(youtubeUrl) || defined(textHi))] | order(date desc) {
+  const rows = await query<RawMessage[]>(`*[_type == "message" && defined(date) && hidden != true && (defined(video.asset) || defined(youtubeUrl) || defined(textHi))] | order(date desc) {
     _id, titleHi, titleEn, textHi, textEn, "videoUrl": video.asset->url, youtubeUrl, "cover": cover{${IMG}},
     "eventSlug": event->slug.current, date, pinHome, showUntil
   }`);

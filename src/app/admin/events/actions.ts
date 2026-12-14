@@ -84,14 +84,14 @@ export async function saveEvent(_prev: FormState, f: FormData): Promise<FormStat
     else if (f.get("removePoster") === "on") unset.push("poster");
 
     if (id) {
-      await cmsMutate([{ patch: { id, set, ...(unset.length && { unset }) } }]);
+      await cmsMutate([{ patch: { id, set, ...(unset.length && { unset }) } }], "कार्यक्रम बदला");
     } else {
       // Web address: 2027-01-jaipur-shri-ram-katha; a number is added if it is taken.
       const base = `${start.slice(0, 7)}-${slugify(cityEn) || slugify(romanise(cityHi)) || "katha"}-${katha.slug}`;
       const taken = await cmsQuery<string[]>(`*[_type == "event" && slug.current match $p].slug.current`, { p: `${base}*` });
       let slug = base;
       for (let n = 2; taken.includes(slug); n++) slug = `${base}-${n}`;
-      await cmsMutate([{ create: { _type: "event", slug: { _type: "slug", current: slug }, ...set } }]);
+      await cmsMutate([{ create: { _type: "event", slug: { _type: "slug", current: slug }, ...set } }], "नया कार्यक्रम");
     }
   } catch (err) {
     console.error("[admin] saveEvent", err);
@@ -106,7 +106,7 @@ export async function setEventHidden(f: FormData) {
   await requireAdmin();
   const id = cleanId(f.get("id"));
   if (!id || !cmsConfigured()) return;
-  await cmsMutate([{ patch: { id, set: { hidden: f.get("hidden") === "1" } } }]);
+  await cmsMutate([{ patch: { id, set: { hidden: f.get("hidden") === "1" } } }], f.get("hidden") === "1" ? "कार्यक्रम छुपाया" : "कार्यक्रम दिखाया");
   await publishSite();
   redirect("/admin/events?ok=1");
 }

@@ -36,8 +36,8 @@ export async function saveBanner(_prev: FormState, f: FormData): Promise<FormSta
     const image = await cmsImage(f.get("image"));
     if (image) set.image = image;
     else if (f.get("removeImage") === "on") unset.push("image");
-    if (id) await cmsMutate([{ patch: { id, set, ...(unset.length && { unset }) } }]);
-    else await cmsMutate([{ create: { _type: "promo", ...set } }]);
+    if (id) await cmsMutate([{ patch: { id, set, ...(unset.length && { unset }) } }], "बैनर बदला");
+    else await cmsMutate([{ create: { _type: "promo", ...set } }], "नया बैनर");
   } catch (err) {
     console.error("[admin] saveBanner", err);
     return { error: err instanceof Error && /फ़ोटो/.test(err.message) ? err.message : "सहेजा नहीं जा सका। फिर से कोशिश करें।" };
@@ -50,7 +50,7 @@ export async function setBannerActive(f: FormData) {
   await requireAdmin();
   const id = cleanId(f.get("id"));
   if (!id || !cmsConfigured()) return;
-  await cmsMutate([{ patch: { id, set: { active: f.get("active") === "1" } } }]);
+  await cmsMutate([{ patch: { id, set: { active: f.get("active") === "1" } } }], f.get("active") === "1" ? "बैनर चालू" : "बैनर बंद");
   await publishSite();
   redirect("/admin/banners?ok=1");
 }

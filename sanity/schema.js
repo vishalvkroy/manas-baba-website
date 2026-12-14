@@ -92,6 +92,7 @@
     ], layout: 'radio' }, initialValue: 'katha' },
     { name: 'order', title: 'Position', type: 'number', description: 'Lower numbers show first. Leave empty to show newest first after numbered photos.' },
     { name: 'event', title: 'From which katha? (optional)', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the photo also shows in its gallery on the event page.' },
+    { name: 'hidden', title: 'Hide from website / वेबसाइट से छुपाएँ', type: 'boolean', initialValue: false },
   ],
   orderings: [{ title: 'Position', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
 }
@@ -111,6 +112,7 @@
     { name: 'kind', title: 'Type of video', type: 'string', options: { list: [ { title: 'कथा / Katha', value: 'katha' }, { title: 'प्रवचन / Pravachan', value: 'pravachan' }, { title: 'भजन / Bhajan', value: 'bhajan' }, { title: 'छोटी क्लिप / Short clip', value: 'short' } ], layout: 'radio', direction: 'horizontal' }, description: 'Used for the category filters in the media library.' },
     { name: 'order', title: 'Position', type: 'number', description: 'Lower numbers show first.' },
     { name: 'event', title: 'Recording of which katha? (optional)', type: 'reference', to: [{ type: 'event' }], description: 'Pick the event and the video shows under Recordings on the event page.' },
+    { name: 'hidden', title: 'Hide from website / वेबसाइट से छुपाएँ', type: 'boolean', initialValue: false },
   ],
 }
 
@@ -214,6 +216,7 @@
     { name: 'date', title: 'Date', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (Rule) => Rule.required() },
     { name: 'pinHome', title: 'Show on home page', type: 'boolean', initialValue: true, description: 'The newest message with this on shows on the home page.' },
     { name: 'showUntil', title: 'Show on home page until', type: 'datetime', description: 'Optional. It stays on the media page and event page after this.', hidden: ({ document }) => !document?.pinHome },
+    { name: 'hidden', title: 'Hide from website / वेबसाइट से छुपाएँ', type: 'boolean', initialValue: false },
   ],
   orderings: [{ title: 'Newest first', name: 'dateDesc', by: [{ field: 'date', direction: 'desc' }] }],
 }

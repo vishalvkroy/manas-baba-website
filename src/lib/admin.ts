@@ -2,7 +2,10 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { neon } from "@neondatabase/serverless";
+import { neon, neonConfig } from "@neondatabase/serverless";
+
+// NEON_TEST_ENDPOINT only points local tests at a stand-in for Neon's HTTP API.
+if (process.env.NEON_TEST_ENDPOINT) neonConfig.fetchEndpoint = process.env.NEON_TEST_ENDPOINT;
 
 /*
  * Office dashboard auth: one shared password (Worker secret ADMIN_PASSWORD), and a signed,
@@ -29,19 +32,22 @@ export function passwordMatches(input: string) {
   return Boolean(pw) && same(input, pw!);
 }
 
-export function newSession() {
+/** Cookie: expiry.name.mac, where the name (base64url) is who signed in, shown in the change history. */
+export function newSession(name: string) {
   const k = key()!;
-  const exp = String(Date.now() + DAYS * 86_400_000);
-  return { value: `${exp}.${sign(k, exp)}`, maxAge: DAYS * 86_400 };
+  const body = `${Date.now() + DAYS * 86_400_000}.${Buffer.from(name.slice(0, 40)).toString("base64url")}`;
+  return { value: `${body}.${sign(k, body)}`, maxAge: DAYS * 86_400 };
 }
 
-export async function isAdmin() {
+async function session() {
   const k = key();
-  const raw = (await cookies()).get(COOKIE)?.value;
-  if (!k || !raw) return false;
-  const [exp, mac] = raw.split(".");
-  return Boolean(exp && mac) && Number(exp) > Date.now() && same(mac, sign(k, exp));
+  const [exp, who, mac] = (await cookies()).get(COOKIE)?.value.split(".") ?? [];
+  if (!k || !exp || who === undefined || !mac || Number(exp) <= Date.now() || !same(mac, sign(k, `${exp}.${who}`))) return null;
+  return Buffer.from(who, "base64url").toString() || "कार्यालय";
 }
+export const isAdmin = async () => (await session()) !== null;
+/** Who is signed in, for the change history. */
+export const adminName = async () => (await session()) ?? "?";
 
 /** Call first in every admin page, route and action. */
 export async function requireAdmin() {

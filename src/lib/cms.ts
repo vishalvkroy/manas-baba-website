@@ -1,5 +1,6 @@
 import "server-only";
 import { SANITY } from "./sanity";
+import { adminName, db } from "./admin";
 
 /*
  * Writes for the Hindi admin panel. Talks to the Sanity HTTP API directly (no SDK) with the Worker
@@ -17,7 +18,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     ...init,
     headers: { authorization: `Bearer ${token()}`, ...(init.headers ?? {}) },
     cache: "no-store",
-    signal: AbortSignal.timeout(20_000),
+    signal: init.signal ?? AbortSignal.timeout(20_000),
   });
   if (!res.ok) throw new Error(`Sanity ${res.status}: ${(await res.text()).slice(0, 200)}`);
   return (await res.json()) as T;
@@ -34,12 +35,34 @@ export type Mutation =
   | { createOrReplace: Record<string, unknown> }
   | { patch: { id: string; set?: Record<string, unknown>; unset?: string[] } };
 
-export async function cmsMutate(mutations: Mutation[]) {
-  return call<{ results: { id: string }[] }>(`/data/mutate/${SANITY.dataset}?returnIds=true&visibility=sync`, {
+const idOf = (m: Mutation) => ("patch" in m ? m.patch.id : "createOrReplace" in m ? String(m.createOrReplace._id) : null);
+
+/**
+ * Applies the mutations, then records each touched document in Neon admin_log with its copy from
+ * before the change (none for a new document), so /admin/history can show and undo it.
+ */
+export async function cmsMutate(mutations: Mutation[], action: string) {
+  const ids = mutations.map(idOf).filter((x): x is string => Boolean(x));
+  const before = ids.length ? await cmsQuery<Record<string, unknown>[]>(`*[_id in $ids]`, { ids }) : [];
+  const res = await call<{ results: { id: string }[] }>(`/data/mutate/${SANITY.dataset}?returnIds=true&visibility=sync`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ mutations }),
   });
+  try {
+    const who = await adminName(), sql = db();
+    await Promise.all(mutations.map((m, i) => {
+      const id = idOf(m) ?? res.results[i]?.id;
+      const doc = before.find((d) => d._id === id);
+      const type = "create" in m ? m.create._type : doc?._type;
+      const t = ("create" in m ? m.create : "createOrReplace" in m ? m.createOrReplace : { ...doc, ...m.patch.set }) as Record<string, unknown>;
+      return sql`INSERT INTO admin_log (who, action, doc_type, doc_id, title, before)
+                 VALUES (${who}, ${action}, ${type ?? null}, ${id ?? null}, ${String(t.titleHi ?? t.altHi ?? t.liveNowTitle ?? "").slice(0, 200) || null}, ${doc ? JSON.stringify(doc) : null})`;
+    }));
+  } catch (err) {
+    console.error("[admin] log", err); // The change itself went through; only its history line is missing.
+  }
+  return res;
 }
 
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -62,3 +85,19 @@ export const cleanId = (v: FormDataEntryValue | null) => {
   const id = String(v ?? "");
   return /^[\w.-]{1,128}$/.test(id) && !id.startsWith("drafts.") ? id : null;
 };
+
+export const VIDEO_TYPES = new Set(["video/mp4", "video/quicktime", "video/webm"]);
+export const VIDEO_MAX = 50 * 1024 * 1024;
+/** Streams an uploaded video straight to Sanity (no buffering in the Worker) and returns its asset id. */
+export async function cmsVideo(body: ReadableStream<Uint8Array>, type: string, length: number, name: string) {
+  const safe = name.replace(/[^\w.-]/g, "_").slice(-60) || "video.mp4";
+  const { document } = await call<{ document: { _id: string } }>(`/assets/files/${SANITY.dataset}?filename=${encodeURIComponent(safe)}`, {
+    method: "POST",
+    headers: { "content-type": type, "content-length": String(length) },
+    body,
+    // Node's fetch (local dev) needs this for a streamed body; Workers ignore it.
+    ...({ duplex: "half" } as object),
+    signal: AbortSignal.timeout(300_000),
+  });
+  return document._id;
+}

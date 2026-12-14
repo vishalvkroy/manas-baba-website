@@ -9,7 +9,11 @@ const TILES = [
   { href: "/admin/events", icon: "📅", title: "कार्यक्रम", text: "बदलें, छुपाएँ या दिखाएँ" },
   { href: "/admin/live", icon: "🔴", title: "अभी लाइव हैं", text: "वेबसाइट पर लाइव पट्टी चालू/बंद" },
   { href: "/admin/banners", icon: "📢", title: "सूचना / बैनर", text: "घोषणा और विज्ञापन" },
+  { href: "/admin/messages", icon: "🎙️", title: "संदेश", text: "महाराज जी का वीडियो या संदेश" },
+  { href: "/admin/videos", icon: "▶️", title: "वीडियो", text: "YouTube के कथा वीडियो" },
+  { href: "/admin/photos", icon: "🖼️", title: "फ़ोटो", text: "कथा की फ़ोटो जोड़ें या छुपाएँ" },
   { href: "/admin/enquiries", icon: "🙏", title: "बुकिंग अनुरोध", text: "कथा आयोजन के अनुरोध" },
+  { href: "/admin/history", icon: "🕘", title: "बदलावों की सूची", text: "किसने क्या बदला, और वापस करें" },
 ];
 
 /** Office home: one big tile per job, readable on a phone. */

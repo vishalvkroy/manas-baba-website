@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import { cmsConfigured } from "@/lib/cms";
 import { publishConfigured, publishState } from "@/lib/publish";
+import { setMediaHidden } from "./media-actions";
 
 const CHIP = {
   busy: ["bg-gold/20 text-gold-ink", "⏳ वेबसाइट अपडेट हो रही है (लगभग 5 मिनट)"],
@@ -48,7 +49,19 @@ export function SetupNote() {
   );
 }
 
-export const input = "mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-lg outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
-export const label = "block text-base font-semibold";
-export const hint = "mt-1 block text-sm font-normal text-ink-soft";
-export const bigButton = "w-full rounded-xl bg-brand px-5 py-4 text-lg font-semibold text-brand-ink shadow-sm active:scale-[.99] disabled:opacity-60";
+export { input, label, hint, bigButton } from "./fields";
+
+/** "Hide / show on website" button for messages, videos and photos. */
+export function HideButton({ id, type, hidden }: { id: string; type: "message" | "video" | "photo"; hidden?: boolean }) {
+  return (
+    <form action={setMediaHidden}>
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="type" value={type} />
+      <input type="hidden" name="hidden" value={hidden ? "0" : "1"} />
+      <button className="rounded-lg border border-line px-4 py-2 font-semibold">{hidden ? "👁 दिखाएँ" : "🙈 छुपाएँ"}</button>
+    </form>
+  );
+}
+
+export const HiddenTag = ({ hidden }: { hidden?: boolean }) =>
+  hidden ? <span className="rounded-sm bg-ink/70 px-1.5 py-0.5 text-xs font-semibold text-paper">छुपा हुआ</span> : null;
