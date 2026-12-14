@@ -5,6 +5,7 @@ import { kathas, states } from "@/content/data";
 import { requireAdmin } from "@/lib/admin";
 import { cleanId, cmsConfigured, cmsImage, cmsMutate, cmsQuery } from "@/lib/cms";
 import { publishSite } from "@/lib/publish";
+import { adminT } from "../lang";
 
 export type FormState = { error?: string } | null;
 
@@ -45,24 +46,25 @@ function romanise(hi: string) {
 }
 
 export async function saveEvent(_prev: FormState, f: FormData): Promise<FormState> {
+  const t = await adminT();
   await requireAdmin();
-  if (!cmsConfigured()) return { error: "सेटअप बाकी है: अभी सहेजा नहीं जा सकता।" };
+  if (!cmsConfigured()) return { error: t("सेटअप बाकी है: अभी सहेजा नहीं जा सकता।") };
   const id = f.get("id") ? cleanId(f.get("id")) : null;
-  if (f.get("id") && !id) return { error: "कार्यक्रम पहचाना नहीं गया।" };
+  if (f.get("id") && !id) return { error: t("कार्यक्रम पहचाना नहीं गया।") };
 
   const katha = kathas.find((k) => k.slug === s(f, "katha"));
   const state = states.find((x) => x.slug === s(f, "state"));
   const start = s(f, "start", 10), end = s(f, "end", 10) || start, time = s(f, "startTime", 5) || "15:00";
   const cityHi = s(f, "cityHi", 80), venueHi = s(f, "venueHi", 120), contact = s(f, "contact", 10), liveUrl = s(f, "liveUrl", 300);
-  if (!katha) return { error: "कौन सी कथा है, चुनें।" };
-  if (!DATE.test(start)) return { error: "पहले दिन की तिथि चुनें।" };
-  if (!DATE.test(end) || end < start) return { error: "अंतिम दिन, पहले दिन के बाद का होना चाहिए।" };
-  if (!TIME.test(time)) return { error: "कथा का समय सही नहीं है।" };
-  if (!state) return { error: "राज्य चुनें।" };
-  if (!cityHi) return { error: "शहर या गाँव का नाम लिखें।" };
-  if (!venueHi) return { error: "कथा स्थल (पंडाल, मंदिर, मैदान) लिखें।" };
-  if (contact && !/^[6-9]\d{9}$/.test(contact)) return { error: "आयोजक का मोबाइल 10 अंकों का होना चाहिए।" };
-  if (liveUrl && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(liveUrl)) return { error: "लाइव लिंक YouTube का होना चाहिए (https://youtube.com/…)." };
+  if (!katha) return { error: t("कौन सी कथा है, चुनें।") };
+  if (!DATE.test(start)) return { error: t("पहले दिन की तिथि चुनें।") };
+  if (!DATE.test(end) || end < start) return { error: t("अंतिम दिन, पहले दिन के बाद का होना चाहिए।") };
+  if (!TIME.test(time)) return { error: t("कथा का समय सही नहीं है।") };
+  if (!state) return { error: t("राज्य चुनें।") };
+  if (!cityHi) return { error: t("शहर या गाँव का नाम लिखें।") };
+  if (!venueHi) return { error: t("कथा स्थल (पंडाल, मंदिर, मैदान) लिखें।") };
+  if (contact && !/^[6-9]\d{9}$/.test(contact)) return { error: t("आयोजक का मोबाइल 10 अंकों का होना चाहिए।") };
+  if (liveUrl && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(liveUrl)) return { error: t("लाइव लिंक YouTube का होना चाहिए (https://youtube.com/…).") };
 
   const cityEn = s(f, "cityEn", 80), venueEn = s(f, "venueEn", 120);
   const lines = timeLines(time);
@@ -95,7 +97,7 @@ export async function saveEvent(_prev: FormState, f: FormData): Promise<FormStat
     }
   } catch (err) {
     console.error("[admin] saveEvent", err);
-    return { error: err instanceof Error && /फ़ोटो/.test(err.message) ? err.message : "सहेजा नहीं जा सका। इंटरनेट देखकर फिर से कोशिश करें।" };
+    return { error: err instanceof Error && /फ़ोटो/.test(err.message) ? t(err.message) : t("सहेजा नहीं जा सका। इंटरनेट देखकर फिर से कोशिश करें।") };
   }
   await publishSite();
   redirect("/admin/events?ok=1");

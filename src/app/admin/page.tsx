@@ -3,6 +3,7 @@ import Link from "@/components/Link";
 import { listEnquiries, requireAdmin } from "@/lib/admin";
 import { AdminTop, SetupNote } from "./ui";
 import { logout } from "./actions";
+import { adminT } from "./lang";
 
 const TILES = [
   { href: "/admin/events/new", icon: "➕", title: "नया कार्यक्रम जोड़ें", text: "कथा की तिथि, स्थान और पोस्टर" },
@@ -18,6 +19,7 @@ const TILES = [
 
 /** Office home: one big tile per job, readable on a phone. */
 export default async function AdminHome({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const t = await adminT();
   await requireAdmin();
   const sp = await searchParams;
   // Old links (Telegram alerts, bookmarks) pointed at the enquiries board here.
@@ -25,25 +27,25 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const fresh = await listEnquiries({ view: "new" }, 1).then((d) => d.count.new ?? 0, () => 0);
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16">
-      <AdminTop title="जय श्री राधे 🙏" back={null} />
+      <AdminTop title={t("जय श्री राधे 🙏")} back={null} />
       <SetupNote />
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-        {TILES.map((t) => (
-          <li key={t.href}>
-            <Link href={t.href} className="flex h-full items-center gap-4 rounded-2xl border border-line bg-card p-5 shadow-sm hover:border-brand active:scale-[.99]">
-              <span aria-hidden className="text-4xl">{t.icon}</span>
+        {TILES.map((tile) => (
+          <li key={tile.href}>
+            <Link href={tile.href} className="flex h-full items-center gap-4 rounded-2xl border border-line bg-card p-5 shadow-sm hover:border-brand active:scale-[.99]">
+              <span aria-hidden className="text-4xl">{tile.icon}</span>
               <span>
                 <span className="block text-xl font-semibold text-accent">
-                  {t.title}
-                  {t.href === "/admin/enquiries" && fresh > 0 && <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-sm text-brand-ink">{fresh} नए</span>}
+                  {t(tile.title)}
+                  {tile.href === "/admin/enquiries" && fresh > 0 && <span className="ml-2 rounded-full bg-brand px-2 py-0.5 text-sm text-brand-ink">{fresh} {t("नए")}</span>}
                 </span>
-                <span className="mt-0.5 block text-ink-soft">{t.text}</span>
+                <span className="mt-0.5 block text-ink-soft">{t(tile.text)}</span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <form action={logout} className="mt-8 text-center"><button className="text-ink-soft underline">लॉग आउट</button></form>
+      <form action={logout} className="mt-8 text-center"><button className="text-ink-soft underline">{t("लॉग आउट")}</button></form>
     </main>
   );
 }

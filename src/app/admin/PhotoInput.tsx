@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useT } from "./LangProvider";
 
 /**
  * Photo picker that opens the gallery or camera on a phone and shrinks the photo in the browser
  * (longest side 1600 px, JPEG) before upload, so even 10 MB camera photos send quickly.
  */
 export function PhotoInput({ name, onPreview }: { name: string; onPreview?: (url?: string) => void }) {
+  const t = useT();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [picked, setPicked] = useState("");
@@ -41,8 +43,8 @@ export function PhotoInput({ name, onPreview }: { name: string; onPreview?: (url
   return (
     <label className="flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-dashed border-line bg-card p-5 text-center hover:border-brand">
       <span aria-hidden className="text-3xl">📷</span>
-      <span className="text-lg font-semibold">{busy ? "तैयार हो रहा है…" : picked ? "दूसरी फ़ोटो चुनें" : "फ़ोटो चुनें"}</span>
-      <span className="text-sm text-ink-soft">{picked || "गैलरी या कैमरे से"}</span>
+      <span className="text-lg font-semibold">{busy ? t("तैयार हो रहा है…") : picked ? t("दूसरी फ़ोटो चुनें") : t("फ़ोटो चुनें")}</span>
+      <span className="text-sm text-ink-soft">{picked || t("गैलरी या कैमरे से")}</span>
       <input ref={ref} type="file" name={name} accept="image/jpeg,image/png,image/webp" className="sr-only"
         onChange={(ev) => { const f = ev.target.files?.[0]; if (f) void shrink(f); }} />
     </label>

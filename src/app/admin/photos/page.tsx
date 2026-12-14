@@ -4,22 +4,24 @@ import { EventSelect, input } from "../fields";
 import { PHOTO_KINDS, adminPhotos, pickEvents } from "../media-data";
 import { savePhoto } from "../media-actions";
 import { PhotoUploader } from "./PhotoUploader";
+import { adminT } from "../lang";
 
 export default async function PhotosAdmin({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  const t = await adminT();
   await requireAdmin();
   const { ok } = await searchParams;
   const [list, events] = await Promise.all([adminPhotos(), pickEvents()]);
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16">
-      <AdminTop title="🖼️ फ़ोटो" />
+      <AdminTop title={t("🖼️ फ़ोटो")} />
       <Saved show={ok === "1"} />
       <SetupNote />
       <PhotoUploader events={events} kinds={PHOTO_KINDS} />
-      {list === null ? <p className="mt-8 text-center text-ink-soft">फ़ोटो अभी लोड नहीं हो पाईं।</p>
-        : list.length === 0 ? <p className="mt-8 text-center text-ink-soft">अभी कोई फ़ोटो नहीं है।</p>
+      {list === null ? <p className="mt-8 text-center text-ink-soft">{t("फ़ोटो अभी लोड नहीं हो पाईं।")}</p>
+        : list.length === 0 ? <p className="mt-8 text-center text-ink-soft">{t("अभी कोई फ़ोटो नहीं है।")}</p>
         : (
           <>
-            <h2 className="mt-8 text-lg font-semibold">सब फ़ोटो ({list.length})</h2>
+            <h2 className="mt-8 text-lg font-semibold">{t("सब फ़ोटो (")}{list.length})</h2>
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {list.map((p) => (
                 <li key={p._id} className={`overflow-hidden rounded-xl border border-line bg-card shadow-sm ${p.hidden ? "opacity-60" : ""}`}>
@@ -29,12 +31,12 @@ export default async function PhotosAdmin({ searchParams }: { searchParams: Prom
                     <p className="line-clamp-2 text-sm">{p.altHi} <HiddenTag hidden={p.hidden} /></p>
                     <HideButton id={p._id} type="photo" hidden={p.hidden} />
                     <details>
-                      <summary className="cursor-pointer text-sm font-semibold text-accent">✏️ बदलें</summary>
+                      <summary className="cursor-pointer text-sm font-semibold text-accent">{t("✏️ बदलें")}</summary>
                       <form action={savePhoto} className="mt-2 space-y-2">
                         <input type="hidden" name="id" value={p._id} />
-                        <input name="altHi" defaultValue={p.altHi} maxLength={150} aria-label="फ़ोटो के बारे में" className={input} />
-                        <EventSelect events={events} value={p.eventId} />
-                        <button className="w-full rounded-lg bg-brand px-3 py-2 font-semibold text-brand-ink">✓ सहेजें</button>
+                        <input name="altHi" defaultValue={p.altHi} maxLength={150} aria-label={t("फ़ोटो के बारे में")} className={input} />
+                        <EventSelect events={events} value={p.eventId} t={t} />
+                        <button className="w-full rounded-lg bg-brand px-3 py-2 font-semibold text-brand-ink">{t("✓ सहेजें")}</button>
                       </form>
                     </details>
                   </div>
