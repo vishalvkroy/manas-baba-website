@@ -6,6 +6,8 @@
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
 	// Real domain, attached Dec 16 2026. Listed here so every deploy keeps it.
+	"workers_dev": true,
+	"preview_urls": false,
 	"routes": [
 		{ "pattern": "manasjimaharaj.com", "custom_domain": true },
 		{ "pattern": "www.manasjimaharaj.com", "custom_domain": true }
