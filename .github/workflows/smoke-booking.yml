@@ -1,3 +1,4 @@
+# run 2
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
