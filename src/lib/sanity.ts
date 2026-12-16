@@ -53,7 +53,7 @@ export async function sanityEvents(): Promise<KathaEvent[] | null> {
     programme[]{whatHi, whatEn, whenHi, whenEn, on, at},
     guests[]{nameHi, nameEn, roleHi, roleEn}
   }`);
-  if (!rows?.length) return null;
+  if (!rows) return null; // Sanity unreachable: use built-in events. Reachable but empty means no events.
   return rows.map((e) => {
     const poster = img(e.poster);
     return {
