@@ -1,4 +1,4 @@
-# run 3: secrets + domain
+# run 4: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -26,6 +26,10 @@ jobs:
           ZID=$(echo "$Z" | jq -r '.result[0].id // empty')
           [ -z "$ZID" ] && { echo "no zone visible to token"; exit 0; }
           echo "dns: $(api "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records?per_page=50" | jq -c '{success, errors, r: [.result[]? | {type, name, content, proxied}]}')"
+          # Remove the registrar's parking records (A 15.197.148.33 / 3.33.130.190 and www CNAME) so the Worker can own the hostnames.
+          api "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records?per_page=50" \
+            | jq -r '.result[] | select((.name=="manasjimaharaj.com" and .type=="A" and (.content=="15.197.148.33" or .content=="3.33.130.190")) or (.name=="www.manasjimaharaj.com" and .type=="CNAME" and .content=="manasjimaharaj.com")) | .id' \
+            | while read -r id; do echo "delete $id: $(api -X DELETE "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records/$id" | jq -c '{success, errors}')"; done
           for h in manasjimaharaj.com www.manasjimaharaj.com; do
             r=$(api -X PUT "$B/workers/domains" --data "{\"hostname\":\"$h\",\"service\":\"manas-ji-maharaj\",\"environment\":\"production\",\"zone_id\":\"$ZID\"}")
             echo "attach $h: $(echo "$r" | jq -c '{success, errors, r: .result.hostname}')"
