@@ -1,4 +1,4 @@
-# run 5: check domain: secrets + domain
+# run 6: event gone: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Check domain
         run: |
-          sleep 60
-          for u in https://manasjimaharaj.com/ https://www.manasjimaharaj.com/ https://manasjimaharaj.com/admin/login; do
-            echo "GET $u: $(curl -sS -o /tmp/b -w '%{http_code}' "$u") title=$(grep -o '<title>[^<]*' /tmp/b | head -1) robots=$(grep -o '<meta name="robots"[^>]*' /tmp/b | head -1)"
+          sleep 5
+          for u in https://manasjimaharaj.com/ https://manasjimaharaj.com/events https://manasjimaharaj.com/en; do
+            echo "GET $u: $(curl -sSL -o /tmp/b -w '%{http_code}' "$u") aurangabad=$(grep -o 'औरंगाबाद\|Aurangabad' /tmp/b | wc -l)"
           done
