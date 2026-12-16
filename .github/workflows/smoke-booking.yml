@@ -1,4 +1,4 @@
-# run 8: R2 + D1 retry: secrets + domain
+# run 9: cache check: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,13 +15,8 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Create R2 bucket and D1 tag store
+      - name: Cache check
         run: |
-          set -u
-          api() { curl -sS -H "Authorization: Bearer $T" -H "Content-Type: application/json" "$@"; }
-          B="https://api.cloudflare.com/client/v4/accounts/$A"
-          echo "r2 list: $(api "$B/r2/buckets" | jq -c '{success, errors, b: [.result.buckets[]?.name]}')"
-          echo "r2 create: $(api -X POST "$B/r2/buckets" --data '{"name":"manas-next-cache"}' | jq -c '{success, errors}')"
-          echo "d1 list: $(api "$B/d1/database" | jq -c '{success, errors, d: [.result[]? | {name, uuid}]}')"
-          echo "d1 create: $(api -X POST "$B/d1/database" --data '{"name":"manas-next-tags"}' | jq -c '{success, errors, uuid: .result.uuid}')"
-          echo "d1 list2: $(api "$B/d1/database" | jq -c '[.result[]? | {name, uuid}]')"
+          for u in https://manasjimaharaj.com/ https://manasjimaharaj.com/ https://manasjimaharaj.com/events https://manasjimaharaj.com/en/gallery; do
+            echo "GET $u: $(curl -sS -D /tmp/h -o /tmp/b -w '%{http_code} %{time_total}s' "$u") cache=$(grep -i '^x-nextjs-cache\|^cf-cache-status' /tmp/h | tr -d '\r' | tr '\n' ' ') admin_link=$(grep -c 'href="/admin"' /tmp/b)"
+          done
