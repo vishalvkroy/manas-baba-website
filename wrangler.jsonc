@@ -5,6 +5,11 @@
 	"compatibility_date": "2026-11-20",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+	// Real domain, attached Dec 16 2026. Listed here so every deploy keeps it.
+	"routes": [
+		{ "pattern": "manasjimaharaj.com", "custom_domain": true },
+		{ "pattern": "www.manasjimaharaj.com", "custom_domain": true }
+	],
 	"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "manas-ji-maharaj" }],
 	// Not used for site photos any more (pre-sized at build, see scripts/resize-images.mjs); kept as a fallback.
 	"images": { "binding": "IMAGES" },
