@@ -25,7 +25,7 @@ export async function startLive(_prev: FormState, f: FormData): Promise<FormStat
     console.error("[admin] startLive", err);
     return { error: t("सहेजा नहीं जा सका। फिर से कोशिश करें।") };
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/live?ok=1");
 }
 
@@ -34,6 +34,6 @@ export async function stopLive() {
   const id = cmsConfigured() ? await settingsId() : null;
   if (!id) return;
   await cmsMutate([{ patch: { id, unset: ["liveNowUrl", "liveNowTitle", "liveNowUntil"] } }], "लाइव बंद");
-  await publishSite();
+  publishSite();
   redirect("/admin/live?ok=1");
 }

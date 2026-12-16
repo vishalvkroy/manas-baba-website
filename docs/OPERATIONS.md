@@ -48,8 +48,10 @@ These can't be set on the workers.dev preview.
 
 Hindi, phone-first: add/edit/hide events (poster upload, live link), "live now" switch, banners,
 booking enquiries. Saves go to Sanity with Worker secret `SANITY_EDITOR_TOKEN` (Editor role only),
-then start a rebuild through the GitHub API with Worker secret `GH_DEPLOY_TOKEN` (fine-grained,
-this repo, Actions read/write only), so changes are live in ~5 minutes. The red live bar is decided
+then expire the `cms` cache tag, so the next visit renders the change (seconds, no rebuild).
+Pages are cached in R2 bucket `manas-next-cache` (with each data centre's free Cache API in front)
+and cache tags live in D1 database `manas-next-tags`; otherwise pages re-render at most hourly,
+which keeps R2 well inside its free tier. `GH_DEPLOY_TOKEN` is no longer used and can be deleted. The red live bar is decided
 in the browser from the event/live windows, so it switches on and off on time on prebuilt pages.
 A nightly rebuild (00:10 IST, from `main`) rolls finished kathas into "past" and banner dates over.
 

@@ -41,7 +41,6 @@ export default async function LiveAdmin({ searchParams }: { searchParams: Promis
       ) : (
         <LiveForm url={channel} />
       )}
-      <p className="mt-6 text-sm text-ink-soft">{t("बदलाव वेबसाइट पर लगभग 5 मिनट में दिखता है, इसलिए लाइव शुरू होने से थोड़ा पहले चालू करें।")}</p>
     </main>
   );
 }

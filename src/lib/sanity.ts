@@ -10,12 +10,14 @@ import type { Photo } from "@/content/photos";
  * back to the built-in content instead of breaking.
  */
 export const SANITY = { projectId: "19qpshhp", dataset: "production", apiVersion: "2025-02-19" } as const;
+/** Every Sanity read carries this tag; an admin save expires it so pages re-render with the change. */
+export const CMS_TAG = "cms";
 const ENDPOINT = `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}`;
 
 async function query<T>(groq: string): Promise<T | null> {
   try {
     const url = `${ENDPOINT}?query=${encodeURIComponent(groq)}&perspective=published`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 300 } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 3600, tags: [CMS_TAG] } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return ((await res.json()) as { result: T }).result;
   } catch (err) {

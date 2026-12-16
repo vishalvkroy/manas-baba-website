@@ -22,8 +22,12 @@ const deva = Mukta({ subsets: ["devanagari"], weight: ["400", "600"], variable: 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap", preload: false });
 const display = Tiro_Devanagari_Hindi({ subsets: ["devanagari"], weight: "400", variable: "--font-display-deva", display: "swap" });
 
-/** Pages rebuild in the background at most every five minutes, picking up Studio edits. */
-export const revalidate = 300;
+/**
+ * Admin saves refresh pages at once (CMS tag). Otherwise pages re-render in the background at most
+ * hourly, which picks up direct Studio edits and banner start/end dates. Hourly keeps R2 writes far
+ * inside the free tier.
+ */
+export const revalidate = 3600;
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 

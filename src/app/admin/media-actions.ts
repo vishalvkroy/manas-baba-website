@@ -38,7 +38,7 @@ export async function setMediaHidden(f: FormData) {
   const id = cleanId(f.get("id")), type = s(f, "type"), hidden = f.get("hidden") === "1";
   if (!id || !BACK[type] || !cmsConfigured()) return;
   await cmsMutate([{ patch: { id, set: { hidden } } }], said(type, hidden ? "छुपाया" : "दिखाया"));
-  await publishSite();
+  publishSite();
   redirect(`${BACK[type]}?ok=1`);
 }
 
@@ -70,7 +70,7 @@ export async function saveMessage(_prev: FormState, f: FormData): Promise<FormSt
     console.error("[admin] saveMessage", err);
     return { error: t(failed(err)) };
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/messages?ok=1");
 }
 
@@ -105,7 +105,7 @@ export async function saveVideo(_prev: FormState, f: FormData): Promise<FormStat
     console.error("[admin] saveVideo", err);
     return { error: t(FAILED) };
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/videos?ok=1");
 }
 
@@ -132,7 +132,7 @@ export async function addPhoto(f: FormData): Promise<FormState> {
 /** Called once after a batch of photos, so the site rebuilds once. */
 export async function photosDone() {
   await requireAdmin();
-  await publishSite();
+  publishSite();
 }
 
 export async function savePhoto(f: FormData) {
@@ -141,6 +141,6 @@ export async function savePhoto(f: FormData) {
   const id = cleanId(f.get("id"));
   if (!id || !cmsConfigured()) return;
   await save("photo", id, { altHi: s(f, "altHi", 150) || t("महाराज जी की कथा से"), event: ref(f, "event") });
-  await publishSite();
+  publishSite();
   redirect("/admin/photos?ok=1");
 }

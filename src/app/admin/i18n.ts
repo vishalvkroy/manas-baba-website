@@ -39,13 +39,9 @@ const EN: Record<string, string> = {
   "➕ वीडियो जोड़ें": "➕ Add a video", "➕ YouTube वीडियो जोड़ें": "➕ Add a YouTube video", "✏️ वीडियो बदलें": "✏️ Edit video",
 
   // Shared status and buttons
-  "⏳ वेबसाइट अपडेट हो रही है (लगभग 5 मिनट)": "⏳ Website is updating (about 5 minutes)",
-  "✓ वेबसाइट अप-टू-डेट है": "✓ Website is up to date",
-  "⚠ पिछला अपडेट नहीं हो पाया, फिर से सहेजें": "⚠ The last update failed, please save again",
-  "✓ हो गया!": "✓ Done!", "बदलाव लगभग 5 मिनट में वेबसाइट पर दिखेगा।": "The change will show on the website in about 5 minutes.",
+  "✓ हो गया!": "✓ Done!", "बदलाव अब वेबसाइट पर दिख रहा है।": "The change is now on the website.",
   "सहेज लिया गया।": "Saved.", "सेटअप बाकी है": "Setup pending",
   "Sanity की चाबी नहीं है: अभी बदलाव सहेजे नहीं जा सकते।": "No Sanity key: changes can't be saved yet.",
-  "GH_DEPLOY_TOKEN नहीं है: बदलाव सहेजे जाएँगे, पर वेबसाइट पर अगली तैनाती के बाद दिखेंगे।": "No GH_DEPLOY_TOKEN: changes are saved but show on the website only after the next deploy.",
   "✏️ बदलें": "✏️ Edit", "👁 दिखाएँ": "👁 Show", "🙈 छुपाएँ": "🙈 Hide", "छुपा हुआ": "Hidden", "होम पेज पर": "On home page",
   "सहेजा जा रहा है…": "Saving…", "✓ सहेजें": "✓ Save", "सहेजें": "Save", "✓ बदलाव सहेजें": "✓ Save changes",
   "कोई नहीं": "None", "ऐसा दिखेगा": "Preview", "वेबसाइट पर ऐसा दिखेगा": "How it will look on the website",
@@ -93,7 +89,6 @@ const EN: Record<string, string> = {
   "आज के कार्यक्रम में लाइव लिंक है, इसलिए पट्टी अपने आप दिखेगी:": "Today's event has a live link, so the strip shows by itself:",
   "{time} बजे से 4 घंटे": "4 hours from {time}", "अलग समय पर लाइव हों तो नीचे से चालू करें।": "If you go live at another time, switch it on below.",
   "🔴 लाइव पट्टी चालू है": "🔴 The live strip is on", "मानस जी महाराज लाइव": "Manas Ji Maharaj live", "⏹ लाइव पट्टी बंद करें": "⏹ Turn the live strip off",
-  "बदलाव वेबसाइट पर लगभग 5 मिनट में दिखता है, इसलिए लाइव शुरू होने से थोड़ा पहले चालू करें।": "Changes take about 5 minutes to show, so switch it on a little before going live.",
   "चैनल का लिंक जिसके अंत में /live हो, या उस दिन के लाइव वीडियो का लिंक।": "The channel link ending in /live, or the link to that day's live video.",
   "पट्टी पर क्या लिखें? (वैकल्पिक)": "What should the strip say? (optional)", "जैसे: श्रीराम कथा, औरंगाबाद (दिन 3)": "e.g. Shri Ram Katha, Aurangabad (day 3)",
   "कितनी देर लाइव रहेंगे?": "How long will you be live?", "घंटे": "hours", "इतने समय बाद पट्टी अपने आप हट जाएगी।": "After this the strip goes away by itself.",

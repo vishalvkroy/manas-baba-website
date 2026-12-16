@@ -99,7 +99,7 @@ export async function saveEvent(_prev: FormState, f: FormData): Promise<FormStat
     console.error("[admin] saveEvent", err);
     return { error: err instanceof Error && /फ़ोटो/.test(err.message) ? t(err.message) : t("सहेजा नहीं जा सका। इंटरनेट देखकर फिर से कोशिश करें।") };
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/events?ok=1");
 }
 
@@ -109,6 +109,6 @@ export async function setEventHidden(f: FormData) {
   const id = cleanId(f.get("id"));
   if (!id || !cmsConfigured()) return;
   await cmsMutate([{ patch: { id, set: { hidden: f.get("hidden") === "1" } } }], f.get("hidden") === "1" ? "कार्यक्रम छुपाया" : "कार्यक्रम दिखाया");
-  await publishSite();
+  publishSite();
   redirect("/admin/events?ok=1");
 }

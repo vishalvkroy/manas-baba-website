@@ -44,7 +44,7 @@ export async function saveBanner(_prev: FormState, f: FormData): Promise<FormSta
     console.error("[admin] saveBanner", err);
     return { error: err instanceof Error && /फ़ोटो/.test(err.message) ? t(err.message) : t("सहेजा नहीं जा सका। फिर से कोशिश करें।") };
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/banners?ok=1");
 }
 
@@ -53,6 +53,6 @@ export async function setBannerActive(f: FormData) {
   const id = cleanId(f.get("id"));
   if (!id || !cmsConfigured()) return;
   await cmsMutate([{ patch: { id, set: { active: f.get("active") === "1" } } }], f.get("active") === "1" ? "बैनर चालू" : "बैनर बंद");
-  await publishSite();
+  publishSite();
   redirect("/admin/banners?ok=1");
 }

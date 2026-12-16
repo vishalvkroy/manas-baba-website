@@ -2,8 +2,7 @@
  * The only module that knows where content comes from. Events, gallery photos, videos and
  * contact details come from Sanity when it has any; otherwise the built-in content in
  * src/content is used, so the site never breaks if Sanity is empty or unreachable.
- * Sanity reads are cached and refreshed every 5 minutes, so Studio edits (and banner schedules)
- * go live by themselves within about 5 minutes.
+ * Admin saves show at once; direct Studio edits and banner schedules within the hour.
  */
 import { events as localEvents, kathas, profile, seva, states } from "@/content/data";
 import { gallery as localGallery } from "@/content/photos";

@@ -1,5 +1,5 @@
 import { archive } from "@/content/archive";
-import { events, kathas, states } from "@/content/data";
+import { kathas, states } from "@/content/data";
 import { guides } from "@/content/guides";
 import { posts } from "@/content/blog";
 import { SANITY } from "./sanity";
@@ -7,7 +7,7 @@ import { SANITY } from "./sanity";
 /**
  * Which dynamic URLs exist, checked in the proxy before rendering. With streamed rendering a page
  * that calls notFound() has often already sent "200", so unknown slugs are answered with a real 404
- * here (audit H1). Event slugs come from Sanity, cached in memory for five minutes.
+ * here (audit H1). Event slugs come from Sanity, cached in memory for a minute.
  */
 const perDistrict = new Map<string, number>();
 for (const a of archive) if (a.district) perDistrict.set(`${a.state}/${a.district.slug}`, (perDistrict.get(`${a.state}/${a.district.slug}`) ?? 0) + 1);
@@ -23,14 +23,13 @@ const archiveSlugs = new Set(archive.map((a) => a.slug));
 
 let eventCache: { at: number; slugs: Set<string> } | null = null;
 async function eventSlugs(): Promise<Set<string> | null> {
-  if (eventCache && Date.now() - eventCache.at < 300_000) return eventCache.slugs;
+  if (eventCache && Date.now() - eventCache.at < 60_000) return eventCache.slugs;
   try {
     const q = encodeURIComponent(`*[_type == "event" && defined(slug.current) && hidden != true].slug.current`);
     const res = await fetch(`https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?query=${q}&perspective=published`, { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return null;
     const list = ((await res.json()) as { result: string[] }).result;
-    // Same rule as the site: Sanity events when there are any, otherwise the built-in ones.
-    eventCache = { at: Date.now(), slugs: new Set([...(list.length ? list : events.map((e) => e.slug)), ...archive.map((a) => a.slug)]) };
+    eventCache = { at: Date.now(), slugs: new Set([...list, ...archive.map((a) => a.slug)]) };
     return eventCache.slugs;
   } catch {
     return null; // Unknown: let the page decide rather than 404 a real event.

@@ -25,6 +25,6 @@ export async function undoChange(f: FormData) {
   } else {
     await cmsMutate([{ patch: { id: row.doc_id, set: row.doc_type === "promo" ? { active: false } : { hidden: true } } }], note);
   }
-  await publishSite();
+  publishSite();
   redirect("/admin/history?ok=1");
 }

@@ -13,6 +13,9 @@
 		{ "pattern": "www.manasjimaharaj.com", "custom_domain": true }
 	],
 	"services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "manas-ji-maharaj" }],
+	// Page cache (open-next.config.ts). Both stay inside the free tier: pages refresh at most hourly.
+	"r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "manas-next-cache" }],
+	"d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "manas-next-tags", "database_id": "d7de5fe0-9a5d-422e-a2e0-b3f45671e4a2" }],
 	// Not used for site photos any more (pre-sized at build, see scripts/resize-images.mjs); kept as a fallback.
 	"images": { "binding": "IMAGES" },
 	// Request logs and errors in the dashboard (Workers -> manas-ji-maharaj -> Logs). Free: 200,000 events a day.
