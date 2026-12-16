@@ -1,4 +1,4 @@
-# run 2
+# run 3: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,37 +15,19 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Set up account
+      - name: Check secrets and connect domain
         run: |
           set -u
           api() { curl -sS -H "Authorization: Bearer $T" -H "Content-Type: application/json" "$@"; }
           B="https://api.cloudflare.com/client/v4/accounts/$A"
-          echo "token check: $(api https://api.cloudflare.com/client/v4/user/tokens/verify | jq -c '{success, status: .result.status}')"
-          echo "account: $(api "$B" | jq -c '{success, name: .result.name, errors}')"
-          SUB=$(api "$B/workers/subdomain" | jq -r '.result.subdomain // empty')
-          if [ -z "$SUB" ]; then
-            for name in manasjimaharaj manas-ji-maharaj balvyasmanasji; do
-              r=$(api -X PUT "$B/workers/subdomain" --data "{\"subdomain\":\"$name\"}")
-              echo "create subdomain $name: $(echo "$r" | jq -c '{success, errors}')"
-              [ "$(echo "$r" | jq -r .success)" = true ] && SUB=$name && break
-            done
-          fi
-          echo "SUBDOMAIN=$SUB"
-          HOST="manas-ji-maharaj.$SUB.workers.dev"
-          echo "SITE_URL=https://$HOST"
-          W=$(api "$B/challenges/widgets?per_page=50" | jq -c '[.result[]? | select(.name=="manas-ji-maharaj booking")][0] // empty')
-          if [ -z "$W" ]; then
-            W=$(api -X POST "$B/challenges/widgets" --data "{\"name\":\"manas-ji-maharaj booking\",\"mode\":\"managed\",\"domains\":[\"$HOST\",\"manasjimaharaj.com\"],\"clearance_level\":\"interactive\"}" | jq -c '.result // empty')
-          fi
-          [ -z "$W" ] && { echo "Turnstile: could not create (token may lack Turnstile Edit)"; exit 0; }
-          KEY=$(echo "$W" | jq -r .sitekey)
-          echo "TURNSTILE_SITE_KEY=$KEY"
-          SECRET=$(api "$B/challenges/widgets/$KEY" | jq -r '.result.secret // empty')
-          echo "::add-mask::$SECRET"
-          if [ "$(api "$B/workers/scripts/manas-ji-maharaj/settings" | jq -r .success)" = true ]; then
-            jq -n --arg v "$SECRET" '{name:"TURNSTILE_SECRET_KEY",text:$v,type:"secret_text"}' \
-              | api -X PUT "$B/workers/scripts/manas-ji-maharaj/secrets" --data @- | jq -c '{secret_set: .success, errors}'
-            echo "worker secrets: $(api "$B/workers/scripts/manas-ji-maharaj/secrets" | jq -c '[.result[]?.name]')"
-          else
-            echo "Worker not deployed yet; run again after the first deploy to set TURNSTILE_SECRET_KEY."
-          fi
+          echo "worker secrets: $(api "$B/workers/scripts/manas-ji-maharaj/secrets" | jq -c '[.result[]?.name]')"
+          Z=$(api "https://api.cloudflare.com/client/v4/zones?name=manasjimaharaj.com")
+          echo "zone: $(echo "$Z" | jq -c '{success, errors, r: [.result[]? | {status, plan: .plan.name, ns: .name_servers, acct: .account.id}]}')"
+          ZID=$(echo "$Z" | jq -r '.result[0].id // empty')
+          [ -z "$ZID" ] && { echo "no zone visible to token"; exit 0; }
+          echo "dns: $(api "https://api.cloudflare.com/client/v4/zones/$ZID/dns_records?per_page=50" | jq -c '{success, errors, r: [.result[]? | {type, name, content, proxied}]}')"
+          for h in manasjimaharaj.com www.manasjimaharaj.com; do
+            r=$(api -X PUT "$B/workers/domains" --data "{\"hostname\":\"$h\",\"service\":\"manas-ji-maharaj\",\"environment\":\"production\",\"zone_id\":\"$ZID\"}")
+            echo "attach $h: $(echo "$r" | jq -c '{success, errors, r: .result.hostname}')"
+          done
+          echo "domains: $(api "$B/workers/domains" | jq -c '[.result[]? | {hostname, service}]')"
