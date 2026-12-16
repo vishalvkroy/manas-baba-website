@@ -42,6 +42,8 @@ export async function Footer({ locale }: { locale: Locale }) {
       <div className="border-t border-white/15 px-4 py-4 text-center text-sm opacity-80">
         <p>© {dict.siteName}. {dict.footer.rights}.</p>
         <p className="mt-1">{dict.footer.credit} <a href="https://astrastudio.in" rel="noopener" className="font-semibold underline underline-offset-2 hover:text-gold">Astra Studio</a></p>
+        {/* For the office: opens the admin panel (login required). nofollow keeps crawlers off it. */}
+        <p className="mt-3"><Link href="/admin" rel="nofollow" className="inline-block rounded-full border border-white/30 px-3 py-1 text-xs hover:border-gold hover:text-gold">🔒 {locale === "hi" ? "कार्यालय लॉगिन" : "Office login"}</Link></p>
       </div>
     </footer>
   );
