@@ -4,7 +4,8 @@
 	"name": "manas-ji-maharaj",
 	"compatibility_date": "2026-11-20",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-	"assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+	// html_handling none: serve .html files (Search Console verification) as-is, without a redirect.
+	"assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
 	// Real domain, attached Dec 16 2026. Listed here so every deploy keeps it.
 	"workers_dev": true,
 	"preview_urls": false,
