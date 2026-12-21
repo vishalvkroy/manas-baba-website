@@ -1,4 +1,4 @@
-# run 13: googlebot sitemap: secrets + domain
+# run 14: sitemap validity: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,11 +15,21 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Sitemap as Googlebot
+      - name: Sitemap validity + zone security
         run: |
-          UA="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-          for u in https://manasjimaharaj.com/sitemap.xml https://manasjimaharaj.com/robots.txt; do
-            echo "== $u"; curl -sS -A "$UA" -D - -o /tmp/b "$u" | sed 's/^/HDR /'; echo "BODY $(head -c 300 /tmp/b)"; echo "BYTES $(wc -c < /tmp/b)"
-            xmllint --noout /tmp/b 2>&1 | head -3 | sed 's/^/XML /' || true
-          done
-          dig +short manasjimaharaj.com AAAA | sed 's/^/AAAA /'; dig +short manasjimaharaj.com A | sed 's/^/A /'
+          curl -sS https://manasjimaharaj.com/sitemap.xml -o /tmp/sm.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, re
+          raw=open('/tmp/sm.xml','rb').read()
+          print("HEAD", raw[:400].decode())
+          t=ET.fromstring(raw); ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls=t.findall('s:url',ns); print("URLS", len(urls))
+          bad=[u.find('s:loc',ns).text for u in urls if not u.find('s:loc',ns).text.startswith('https://manasjimaharaj.com')]
+          print("BAD_HOST", bad[:5])
+          lm=set(re.findall(rb'<lastmod>([^<]*)',raw)); print("LASTMOD_SAMPLE", list(lm)[:3])
+          PY
+          api() { curl -sS -H "Authorization: Bearer $T" "$@"; }
+          ZID=$(api "https://api.cloudflare.com/client/v4/zones?name=manasjimaharaj.com" | jq -r '.result[0].id')
+          for st in security_level browser_check always_use_https; do echo "SET $st: $(api https://api.cloudflare.com/client/v4/zones/$ZID/settings/$st | jq -c '{success, v: .result.value, e: .errors}')"; done
+          echo "BOT $(api https://api.cloudflare.com/client/v4/zones/$ZID/bot_management | jq -c '{success, r: .result, e: .errors}')"
+          echo "RULES $(api https://api.cloudflare.com/client/v4/zones/$ZID/rulesets | jq -c '{success, r: [.result[]? | {name, phase, kind}], e: .errors}')"
