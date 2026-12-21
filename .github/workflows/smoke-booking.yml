@@ -1,4 +1,4 @@
-# run 12: go-live check: secrets + domain
+# run 13: googlebot sitemap: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,15 +15,11 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Go-live check
+      - name: Sitemap as Googlebot
         run: |
-          D=https://manasjimaharaj.com
-          echo "ROBOTS: $(curl -sS $D/robots.txt | tr '\n' ' ')"
-          curl -sS $D/sitemap.xml -o /tmp/sm; echo "SITEMAP: urls=$(grep -c '<loc>' /tmp/sm) hosts=$(grep -o '<loc>https://[^/]*' /tmp/sm | sort | uniq -c | tr '\n' ' ')"
-          for u in / /en /katha-aayojan /about /events; do
-            curl -sS "$D$u" -o /tmp/b -w "PAGE $u %{http_code} " ; echo "robots=$(grep -o '<meta name="robots"[^>]*' /tmp/b | head -1) canonical=$(grep -o '<link rel="canonical"[^>]*' /tmp/b | head -1)"
+          UA="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          for u in https://manasjimaharaj.com/sitemap.xml https://manasjimaharaj.com/robots.txt; do
+            echo "== $u"; curl -sS -A "$UA" -D - -o /tmp/b "$u" | sed 's/^/HDR /'; echo "BODY $(head -c 300 /tmp/b)"; echo "BYTES $(wc -c < /tmp/b)"
+            xmllint --noout /tmp/b 2>&1 | head -3 | sed 's/^/XML /' || true
           done
-          for u in https://www.manasjimaharaj.com/katha?x=1 https://manas-ji-maharaj.astraverse001.workers.dev/en; do
-            echo "REDIR $u -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$u")"
-          done
-          echo "GSC $(curl -sS -o /dev/null -w '%{http_code}' $D/google8bf6351a906676c0.html)"
+          dig +short manasjimaharaj.com AAAA | sed 's/^/AAAA /'; dig +short manasjimaharaj.com A | sed 's/^/A /'
