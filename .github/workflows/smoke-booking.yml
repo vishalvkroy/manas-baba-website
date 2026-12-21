@@ -1,4 +1,4 @@
-# run 9: cache check: secrets + domain
+# run 10: gsc: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,8 +15,6 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Cache check
+      - name: GSC file
         run: |
-          for u in https://manasjimaharaj.com/ https://manasjimaharaj.com/ https://manasjimaharaj.com/events https://manasjimaharaj.com/en/gallery; do
-            echo "GET $u: $(curl -sS -D /tmp/h -o /tmp/b -w '%{http_code} %{time_total}s' "$u") cache=$(grep -i '^x-nextjs-cache\|^cf-cache-status' /tmp/h | tr -d '\r' | tr '\n' ' ') admin_link=$(grep -c 'href="/admin"' /tmp/b)"
-          done
+          for u in https://manasjimaharaj.com/google8bf6351a906676c0.html https://www.manasjimaharaj.com/google8bf6351a906676c0.html; do echo "GET $u: $(curl -sS -w ' [%{http_code}]' "$u")"; done
