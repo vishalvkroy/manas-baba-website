@@ -22,7 +22,7 @@ Home · About (biography, spiritual journey, mission) · Katha (Ram, Bhagwat, Sh
 - Hindi at `/`, English at `/en` (`src/proxy.ts` rewrites root paths to `app/[lang]`)
 - **Sanity** (free plan) for events, gallery photos, videos and contact details; everything else in `src/content/data.ts`
 - **Neon Postgres** stores booking enquiries (`db/schema.sql`); the site uses an insert-only role
-- Hosted on **Cloudflare Workers** via OpenNext (free plan; preview: https://manas-ji-maharaj.astraverse001.workers.dev, not indexed). `.github/workflows/cloudflare-deploy.yml` deploys on push; domain later
+- Hosted on **Cloudflare Workers** via OpenNext (free plan), live at https://manasjimaharaj.com since Dec 21 2026 (www and the workers.dev preview redirect there). `.github/workflows/cloudflare-deploy.yml` deploys on push
 
 ## Run it
 

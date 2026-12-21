@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exists } from "./lib/known-slugs";
+import { PRODUCTION_URL } from "./lib/site";
+
+const CANONICAL_HOST = new URL(PRODUCTION_URL).host;
 
 /**
  * Hindi is served at the root ("/katha"), English at "/en/katha".
@@ -7,6 +10,11 @@ import { exists } from "./lib/known-slugs";
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // One host for search engines: www and the workers.dev preview redirect to manasjimaharaj.com.
+  const host = request.headers.get("host") ?? "";
+  if (!process.env.NEXT_PUBLIC_NOINDEX && host !== CANONICAL_HOST && (host.startsWith("www.") || host.endsWith(".workers.dev"))) {
+    return NextResponse.redirect(new URL(pathname + request.nextUrl.search, PRODUCTION_URL), 301);
+  }
   // The office dashboard lives outside the language routes.
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return;
 

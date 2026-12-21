@@ -14,4 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github/scripts }
-      - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astraverse001.workers.dev' }}"
+      - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manasjimaharaj.com' }}"

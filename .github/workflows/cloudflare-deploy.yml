@@ -26,8 +26,8 @@ jobs:
     # The Cloudflare token is given only to the steps that deploy, never to npm install or the build,
     # so a compromised package's install script can't read it.
     env:
-      NEXT_PUBLIC_NOINDEX: "1"
-      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astraverse001.workers.dev' }}
+      # Live since Dec 21 2026: indexable, canonical host manasjimaharaj.com (www and workers.dev redirect there).
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manasjimaharaj.com' }}
       # Public site key of the "manas-ji-maharaj booking" Turnstile widget; its secret is the Worker secret TURNSTILE_SECRET_KEY.
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGyLHDXX9mU0tcMz' }}
     steps:

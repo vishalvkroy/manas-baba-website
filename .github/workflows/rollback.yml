@@ -33,4 +33,4 @@ jobs:
         run: |
           [[ -z "$VERSION" || "$VERSION" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::Not a version id"; exit 1; }
           npx --yes wrangler@4.167.0 rollback $VERSION --yes --message "${REASON:0:100}"
-      - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manas-ji-maharaj.astraverse001.workers.dev' }}"
+      - run: bash .github/scripts/health.sh "${{ vars.NEXT_PUBLIC_SITE_URL || 'https://manasjimaharaj.com' }}"
