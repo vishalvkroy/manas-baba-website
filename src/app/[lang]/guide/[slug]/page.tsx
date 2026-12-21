@@ -62,6 +62,11 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
                   {b.list.map((x) => <li key={x.hi} className="flex gap-3"><span className="mt-1 text-gold" aria-hidden>✦</span><span>{t(x, locale)}</span></li>)}
                 </ul>
               )}
+              {b.links && (
+                <ul className="mt-4 flex flex-wrap gap-2 text-base">
+                  {b.links.map((l) => <li key={l.path}><Link href={localePath(locale, l.path)} className="inline-block rounded-full border border-gold/50 bg-card px-4 py-1.5 hover:border-brand hover:text-brand">{t(l.label, locale)} →</Link></li>)}
+                </ul>
+              )}
             </section>
           ))}
           <section>

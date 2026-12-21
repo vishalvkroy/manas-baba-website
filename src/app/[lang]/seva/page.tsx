@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 import { SevaPage } from "../SevaPage";
 
 const intro = {
-  hi: "मानव सेवा, शिक्षा-संस्कार एवं सनातन धर्म प्रचार के सभी प्रकल्प।",
-  en: "All projects for human service, education and sanskar, and Sanatan Dharma prachar.",
+  hi: "बाल व्यास मानस जी महाराज के मानव सेवा, शिक्षा-संस्कार एवं सनातन धर्म प्रचार के प्रकल्प, वृंदावन अनाथाश्रम सेवा (2016–2020) सहित।",
+  en: "Bal Vyas Manas Ji Maharaj's projects for human service, education and sanskar, and Sanatan Dharma, including the Vrindavan orphanage (2016–2020).",
 };
 
 export async function generateMetadata() {

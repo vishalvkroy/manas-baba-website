@@ -6,7 +6,8 @@ import type { L10n } from "@/i18n/config";
  * out of search (noindex, left out of the sitemap) until Maharaj ji's office has read it. Flip it to
  * true only after that review. Practical guides (booking, costs, arrangements) make no scriptural claims.
  */
-export type GuideBlock = { h: L10n; p?: L10n[]; list?: L10n[] };
+/** links: internal pages that back up the block (real katha pages, other guides). */
+export type GuideBlock = { h: L10n; p?: L10n[]; list?: L10n[]; links?: { label: L10n; path: string }[] };
 export type Guide = {
   slug: string;
   title: L10n;
@@ -386,7 +387,7 @@ export const guides: Guide[] = [
       { q: { hi: "कथा वाचक का नंबर कहाँ मिलेगा?", en: "Where do I find a kathavachak's number?" }, a: { hi: "उनकी आधिकारिक वेबसाइट या आधिकारिक YouTube चैनल के विवरण में। बाल व्यास मानस जी महाराज का कार्यालय नंबर इस वेबसाइट के कथा आयोजन पेज पर है।", en: "On their official website or in the description of their official YouTube channel. Bal Vyas Manas Ji Maharaj's office number is on the booking page of this site." } },
       { q: { hi: "क्या अग्रिम राशि देनी होती है?", en: "Is an advance payment needed?" }, a: { hi: "यह कथा वाचक के कार्यालय से तय होता है। राशि केवल आधिकारिक माध्यम से और रसीद के साथ दें।", en: "That is agreed with the kathavachak's office. Pay only through official channels and get a receipt." } },
     ],
-    related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-kharcha", "ram-katha-ya-bhagwat-katha"],
+    related: ["sabse-achha-kathavachak-kaun", "bhagwat-katha-kharcha", "bhagwat-katha-ke-liye-tirth-sthan"],
   },
   {
     slug: "ram-katha-ya-bhagwat-katha",
@@ -517,6 +518,244 @@ export const guides: Guide[] = [
       { q: { hi: "आज की लाइव कथा कहाँ देखें?", en: "Where can I watch today's live katha?" }, a: { hi: "इस वेबसाइट के मुख्य पृष्ठ पर लाइव पट्टी और कथा के पेज पर लाइव लिंक दिया जाता है, और आधिकारिक YouTube चैनल पर।", en: "The live bar on this site's home page, the live link on the katha's page, and the official YouTube channel." } },
     ],
     related: ["pandal-aur-sound-vyavastha", "bhagwat-katha-vyavastha-suchi", "katha-vachak-kaise-chunen"],
+  },
+  {
+    slug: "sabse-achha-kathavachak-kaun",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-22",
+    title: { hi: "सबसे अच्छा कथावाचक कौन? भारत में सही कथावाचक की पहचान", en: "Who is the best kathavachak in India? How to tell for your katha" },
+    description: {
+      hi: "भारत के प्रसिद्ध और सबसे अच्छे कथावाचक कौन हैं? कोई आधिकारिक सूची नहीं होती। जानें कि आपकी कथा के लिए सबसे अच्छा कथावाचक किन बातों से पहचाना जाता है।",
+      en: "Who are the best and most famous kathavachaks in India? There is no official ranking. Here is what actually makes a kathavachak the best choice for your katha.",
+    },
+    summary: {
+      hi: "“सबसे अच्छा कथावाचक कौन है” यह प्रश्न बहुत लोग पूछते हैं। सच यह है कि कोई आधिकारिक सूची या रैंकिंग नहीं होती। आपके आयोजन के लिए सबसे अच्छा वही है जिसकी विद्या, परंपरा, कथा-शैली और व्यवहार आपके श्रोताओं के अनुकूल हो।",
+      en: "Many people search for the best kathavachak in India. The honest answer is that there is no official list or ranking. The best kathavachak for your event is the one whose learning, tradition, style and conduct suit your audience.",
+    },
+    blocks: [
+      {
+        h: { hi: "कोई “टॉप 10” सूची आधिकारिक क्यों नहीं होती", en: "Why no “top 10” list is official" },
+        p: [
+          { hi: "इंटरनेट पर “टॉप 10 कथावाचक” जैसी कई सूचियाँ मिलती हैं, पर वे प्रायः YouTube पर देखे जाने की संख्या या लेखक की पसंद पर बनी होती हैं। कथा कोई प्रतियोगिता नहीं है। भारत में सैकड़ों विद्वान कथावाचक हैं, जिनमें से बहुत से टीवी पर नहीं आते, फिर भी गाँव-गाँव में वर्षों से श्रद्धा से कथा कहते हैं।", en: "You will find many “top 10 kathavachak” lists online, but they are usually based on YouTube views or the writer's own taste. A katha is not a contest. India has hundreds of learned kathavachaks, many of whom never appear on TV yet have told katha with devotion in village after village for years." },
+          { hi: "पूज्य मोरारी बापू और पूज्य रमेशभाई ओझा जैसे वरिष्ठ संत दशकों से कथा परंपरा के आदर्श रहे हैं। उनके मंचों से नई पीढ़ी के अनेक कथावाचकों ने सीखा है।", en: "Senior saints such as Pujya Morari Bapu and Pujya Rameshbhai Oza have been models of the katha tradition for decades, and many younger kathavachaks have learned from their stages." },
+        ],
+      },
+      {
+        h: { hi: "सबसे अच्छे कथावाचक की 6 पहचान", en: "Six marks of a truly good kathavachak" },
+        list: [
+          { hi: "शास्त्रीय शिक्षा: गुरुकुल या संस्कृत विद्यालय में व्याकरण, पुराण और रामायण-भागवत का अध्ययन।", en: "Traditional learning: grammar, the Puranas, the Ramayana and the Bhagwat studied in a gurukul or Sanskrit school." },
+          { hi: "गुरु परंपरा: किसी गुरु के सान्निध्य में कथा कहना सीखा हो।", en: "A guru lineage: they learned to tell katha at a guru's side." },
+          { hi: "प्रमाण: पिछली कथाओं की पूरी रिकॉर्डिंग, केवल छोटे वीडियो नहीं।", en: "Evidence: full recordings of past kathas, not just short clips." },
+          { hi: "भाषा और शैली: आपके क्षेत्र की बोली समझते हों और कथा को जीवन से जोड़ते हों।", en: "Language and style: they understand your region's speech and connect the katha to daily life." },
+          { hi: "व्यवहार: आयोजकों और श्रोताओं के साथ सरलता, समय का पालन, और पैसे के विषय में पारदर्शिता।", en: "Conduct: simplicity with organisers and listeners, keeping time, and openness about money." },
+          { hi: "सेवा: कथा के साथ गौ सेवा, शिक्षा या समाज सेवा का काम।", en: "Service: work in gau seva, education or social service alongside the katha." },
+        ],
+      },
+      {
+        h: { hi: "प्रसिद्धि और गुणवत्ता एक बात नहीं", en: "Fame and quality are not the same thing" },
+        p: [{ hi: "बहुत प्रसिद्ध कथावाचकों की तिथियाँ वर्षों पहले भर जाती हैं, और बड़े आयोजन की व्यवस्था भी बड़ी होती है। छोटे गाँव या मंदिर के लिए ऐसा कथावाचक अधिक उपयुक्त हो सकता है जो आपके क्षेत्र में पहले कथा कर चुका हो, जिसकी तिथि मिल सके, और जिसकी कथा की पूरी रिकॉर्डिंग आप पहले सुन सकें।", en: "The most famous kathavachaks are booked years ahead, and their events need large arrangements. For a village or temple, a better fit may be a kathavachak who has already held kathas in your region, who has dates free, and whose full kathas you can listen to first." }],
+      },
+      {
+        h: { hi: "बाल व्यास मानस जी महाराज के बारे में तथ्य", en: "Facts about Bal Vyas Manas Ji Maharaj" },
+        p: [{ hi: "हम आपको स्वयं परखने के लिए तथ्य देते हैं, दावे नहीं:", en: "We give you facts to judge for yourself, not claims:" }],
+        list: [
+          { hi: "दिल्ली, हरिद्वार और वाराणसी के गुरुकुलों में शिक्षा; पूरी श्रीमद्भगवद्गीता कंठस्थ; शास्त्री और आचार्य की उपाधि।", en: "Educated in gurukuls in Delhi, Haridwar and Varanasi; knows the whole Bhagavad Gita by heart; Shastri and Acharya degrees." },
+          { hi: "2009 में गीता प्रवचन के लिए ब्रज के विद्वानों द्वारा “बाल व्यास” की उपाधि।", en: "Given the title “Bal Vyas” by Braj scholars in 2009 for Gita pravachan." },
+          { hi: "2021 से 32 कथाओं की दिन-प्रतिदिन रिकॉर्डिंग आधिकारिक YouTube चैनल पर: बिहार, उत्तर प्रदेश, मध्य प्रदेश, दिल्ली, हरियाणा, राजस्थान और उत्तराखंड में।", en: "Day-by-day recordings of 32 kathas since 2021 on the official YouTube channel, across Bihar, Uttar Pradesh, Madhya Pradesh, Delhi, Haryana, Rajasthan and Uttarakhand." },
+          { hi: "नीदरलैंड, इंडोनेशिया, मॉरीशस, सूरीनाम, वियतनाम और लंदन में कथा-प्रवचन।", en: "Katha and pravachan in the Netherlands, Indonesia, Mauritius, Suriname, Vietnam and London." },
+          { hi: "वृंदावन में अनाथाश्रम सेवा (2016–2020), जिसके लिए राष्ट्रपति जी ने सम्मानित किया।", en: "Ran an orphanage in Vrindavan (2016–2020), for which the President of India honoured him." },
+        ],
+        links: [
+          { label: { hi: "पूरा परिचय", en: "Full biography" }, path: "/about" },
+          { label: { hi: "सभी कथाएँ और रिकॉर्डिंग", en: "All kathas and recordings" }, path: "/events" },
+        ],
+      },
+      {
+        h: { hi: "निर्णय कैसे लें", en: "How to decide" },
+        list: [
+          { hi: "दो-तीन कथावाचकों की एक-एक पूरी दिन की कथा परिवार या समिति के साथ सुनें।", en: "Listen to one full day of katha by two or three kathavachaks with your family or committee." },
+          { hi: "आपके ज़िले में जिन्होंने कथा कराई है, उन आयोजकों से बात करें।", en: "Talk to organisers in your district who have hosted them." },
+          { hi: "केवल आधिकारिक नंबर या वेबसाइट से संपर्क करें, बिचौलियों से नहीं।", en: "Contact only through the official number or website, never through middlemen." },
+        ],
+        links: [{ label: { hi: "कथा वाचक कैसे चुनें: 7 बातें", en: "How to choose a kathavachak: 7 checks" }, path: "/guide/katha-vachak-kaise-chunen" }],
+      },
+    ],
+    faq: [
+      { q: { hi: "भारत में सबसे अच्छा कथावाचक कौन है?", en: "Who is the best kathavachak in India?" }, a: { hi: "कोई आधिकारिक रैंकिंग नहीं है। आपके आयोजन के लिए वही सबसे अच्छा है जिसकी शिक्षा, गुरु परंपरा, पिछली कथाएँ और व्यवहार आप परख सकें और जो आपके श्रोताओं की भाषा में कथा कहे।", en: "There is no official ranking. The best for your event is the one whose learning, guru lineage, past kathas and conduct you can verify, and who tells katha in your audience's language." } },
+      { q: { hi: "प्रसिद्ध कथावाचकों की सूची कहाँ मिलेगी?", en: "Where can I find a list of famous kathavachaks?" }, a: { hi: "ऑनलाइन सूचियाँ प्रायः लोकप्रियता पर आधारित होती हैं। बेहतर है कि आप जिन कथावाचकों पर विचार कर रहे हैं, उनकी आधिकारिक वेबसाइट और पूरी कथाओं की रिकॉर्डिंग देखें।", en: "Online lists are usually based on popularity. It is better to look at the official websites and full recordings of the kathavachaks you are considering." } },
+      { q: { hi: "कथावाचक का अर्थ क्या है?", en: "What does kathavachak mean in English?" }, a: { hi: "कथावाचक वह विद्वान है जो रामायण, भागवत या पुराणों की कथा श्रोताओं को सुनाता और समझाता है। व्यासपीठ पर बैठने के कारण उन्हें व्यास भी कहा जाता है।", en: "A kathavachak is a scholar who narrates and explains the stories of the Ramayana, the Bhagwat or the Puranas to an audience. Because they sit on the vyaspeeth, they are also called Vyas." } },
+      { q: { hi: "युवा कथावाचक चुनना ठीक है?", en: "Is it fine to choose a young kathavachak?" }, a: { hi: "हाँ, यदि उनकी शास्त्रीय शिक्षा और गुरु परंपरा ठोस है। “बाल व्यास” की उपाधि कम आयु में ही कथा-प्रवचन की योग्यता को दर्शाती है।", en: "Yes, if their traditional learning and guru lineage are sound. The title “Bal Vyas” itself marks someone who showed the ability to give katha at a young age." } },
+    ],
+    related: ["katha-vachak-kaise-chunen", "bal-vyas-kaun-hote-hain", "kathavachak-kaise-bane"],
+  },
+  {
+    slug: "kathavachak-kaise-bane",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-22",
+    title: { hi: "कथावाचक कैसे बनें: शिक्षा, गुरु और अभ्यास का मार्ग", en: "How to become a kathavachak: learning, guru and practice" },
+    description: {
+      hi: "भागवत या राम कथा वाचक कैसे बनें? गुरुकुल शिक्षा, संस्कृत, गुरु परंपरा, कंठस्थ अभ्यास और पहली कथा तक का मार्ग, एक कथावाचक के अपने अनुभव से।",
+      en: "How to become a Bhagwat or Ram katha vachak: gurukul study, Sanskrit, a guru, memorisation and the road to your first katha, from a kathavachak's own path.",
+    },
+    summary: {
+      hi: "कथावाचक बनना कोई कोर्स पूरा करना नहीं, वर्षों की साधना है। यहाँ वह मार्ग है जिससे पारंपरिक कथावाचक बनते हैं, और बाल व्यास मानस जी महाराज ने यह मार्ग कैसे तय किया।",
+      en: "Becoming a kathavachak is not a course you finish but years of sadhana. Here is the path traditional kathavachaks take, and how Bal Vyas Manas Ji Maharaj walked it.",
+    },
+    blocks: [
+      {
+        h: { hi: "1. संस्कृत और व्याकरण की नींव", en: "1. A foundation in Sanskrit and grammar" },
+        p: [{ hi: "कथा मूल ग्रंथ पर टिकी होती है, इसलिए श्लोकों को शुद्ध पढ़ना और समझना पहली आवश्यकता है। पारंपरिक मार्ग गुरुकुल या संस्कृत विद्यालय में प्रथमा से शुरू होता है, जहाँ पाणिनि की अष्टाध्यायी और सिद्धांत कौमुदी जैसे ग्रंथ पढ़ाए जाते हैं। आगे शास्त्री और आचार्य की उपाधियाँ संस्कृत विश्वविद्यालयों से मिलती हैं।", en: "A katha stands on its source text, so reading and understanding the verses correctly comes first. The traditional path begins at Prathama in a gurukul or Sanskrit school, with texts such as Panini's Ashtadhyayi and the Siddhanta Kaumudi. Shastri and Acharya degrees from Sanskrit universities follow." }],
+      },
+      {
+        h: { hi: "2. गुरु के सान्निध्य में ग्रंथ अध्ययन", en: "2. Studying the texts with a guru" },
+        p: [{ hi: "पुराण, वाल्मीकि रामायण, श्रीरामचरितमानस और श्रीमद्भागवत का अध्ययन गुरु से परंपरागत रूप से होता है। गुरु केवल अर्थ नहीं सिखाते, कथा कहने का ढंग, मर्यादा और व्यासपीठ का आचरण भी सिखाते हैं।", en: "The Puranas, the Valmiki Ramayana, the Ramcharitmanas and the Shrimad Bhagwat are studied with a guru in the traditional way. A guru teaches not only meaning but how to tell katha, its discipline and how to conduct oneself on the vyaspeeth." }],
+      },
+      {
+        h: { hi: "3. कंठस्थ और नित्य अभ्यास", en: "3. Memorisation and daily practice" },
+        list: [
+          { hi: "गीता, स्तुतियाँ और प्रमुख प्रसंगों के श्लोक कंठस्थ करें।", en: "Learn the Gita, the main stutis and the verses of key episodes by heart." },
+          { hi: "रोज़ ज़ोर से पाठ करें और अपनी आवाज़ रिकॉर्ड करके सुनें।", en: "Recite aloud every day and record yourself to listen back." },
+          { hi: "भजन और संगीत सीखें; संगीतमय कथा में यह आवश्यक है।", en: "Learn bhajans and music; a musical katha depends on them." },
+          { hi: "बड़े कथावाचकों की पूरी कथाएँ सुनें, केवल अंश नहीं।", en: "Listen to complete kathas by senior speakers, not just excerpts." },
+        ],
+      },
+      {
+        h: { hi: "4. छोटे मंच से शुरुआत", en: "4. Start on small stages" },
+        p: [{ hi: "पहले गीता प्रवचन, सत्संग या मंदिर की छोटी सभा में बोलें। संघर्ष के दिनों में मानस जी महाराज ने वाराणसी में साइकिल से जाकर दुर्गा पाठ किया और गीता प्रवचन से जो कथाएँ मिलीं, उनसे आगे बढ़े। 2009 में डेहरी-ऑन-सोन में वाल्मीकि रामायण पर राम कथा और चंदौली के एक गाँव में पहली भागवत कथा उनके जीवन का पहला पड़ाव बनी।", en: "Begin with Gita pravachan, satsang or a small temple gathering. In his years of struggle in Varanasi, Manas Ji Maharaj cycled across the city to recite the Durga Path and grew through the kathas his Gita pravachan brought him. In 2009 a Ram Katha on the Valmiki Ramayana at Dehri-on-Sone and his first Bhagwat Katha in a village in Chandauli became the first milestones of his life." }],
+        links: [{ label: { hi: "उनकी पूरी जीवन यात्रा", en: "His full story" }, path: "/about" }],
+      },
+      {
+        h: { hi: "5. आधुनिक शिक्षा भी साथ रखें", en: "5. Keep up modern education too" },
+        p: [{ hi: "आज का श्रोता युवा भी है और पढ़ा-लिखा भी। मानस जी महाराज ने शास्त्री-आचार्य के बाद अंग्रेज़ी में स्नातकोत्तर किया और JNU में हिंदी दर्शन का अध्ययन किया। ऐसी शिक्षा कथा को आज के जीवन से जोड़ने में मदद करती है।", en: "Today's listeners are young and educated too. After Shastri and Acharya, Manas Ji Maharaj took a postgraduate degree in English and studied Hindi philosophy at JNU. Such learning helps connect the katha to life today." }],
+      },
+      {
+        h: { hi: "क्या न करें", en: "What to avoid" },
+        list: [
+          { hi: "बिना ग्रंथ पढ़े केवल वीडियो देखकर व्यासपीठ पर न बैठें।", en: "Do not take the vyaspeeth having only watched videos, without studying the text." },
+          { hi: "प्रसिद्धि के लिए शास्त्र से हटकर बातें न कहें।", en: "Do not say things beyond the scriptures for the sake of fame." },
+          { hi: "कथा को व्यापार न बनाएँ; आयोजकों से पारदर्शी रहें।", en: "Do not turn katha into a business; be open with organisers." },
+        ],
+      },
+    ],
+    faq: [
+      { q: { hi: "कथावाचक बनने में कितना समय लगता है?", en: "How long does it take to become a kathavachak?" }, a: { hi: "पारंपरिक मार्ग में गुरुकुल शिक्षा और गुरु के साथ अध्ययन में कई वर्ष लगते हैं। कोई निश्चित अवधि नहीं; यह साधना और अभ्यास पर निर्भर है।", en: "On the traditional path, gurukul study and learning with a guru take many years. There is no fixed time; it depends on sadhana and practice." } },
+      { q: { hi: "क्या कथावाचक बनने के लिए कोई कोर्स है?", en: "Is there a course to become a kathavachak?" }, a: { hi: "संस्कृत विश्वविद्यालयों की शास्त्री और आचार्य उपाधियाँ शास्त्रीय नींव देती हैं, पर कथा कहना मूल रूप से गुरु परंपरा से ही सीखा जाता है।", en: "Shastri and Acharya degrees from Sanskrit universities give the scholarly foundation, but telling katha is learned mainly in a guru tradition." } },
+      { q: { hi: "क्या कम उम्र में कथा कह सकते हैं?", en: "Can someone tell katha at a young age?" }, a: { hi: "हाँ, यदि शिक्षा ठोस हो। “बाल व्यास” की उपाधि ऐसे ही युवा वक्ताओं को दी जाती है।", en: "Yes, if the learning is sound. The title “Bal Vyas” is given to just such young speakers." } },
+    ],
+    related: ["bal-vyas-kaun-hote-hain", "sabse-achha-kathavachak-kaun", "ram-katha-ya-bhagwat-katha"],
+  },
+  {
+    slug: "bal-vyas-kaun-hote-hain",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-22",
+    title: { hi: "बाल व्यास कौन होते हैं? उपाधि का अर्थ और परंपरा", en: "What is a Bal Vyas? Meaning of the title and the tradition" },
+    description: {
+      hi: "बाल व्यास का अर्थ क्या है, यह उपाधि किसे और क्यों दी जाती है, और व्यासपीठ की परंपरा। साथ में बाल व्यास मानस जी महाराज को यह उपाधि कैसे मिली।",
+      en: "What Bal Vyas means, who is given the title and why, and the tradition of the vyaspeeth, with how Bal Vyas Manas Ji Maharaj received it.",
+    },
+    summary: {
+      hi: "कथा जगत में बहुत से वक्ताओं के नाम के आगे “बाल व्यास” लिखा दिखता है। यह कोई जाति या पद नहीं, बल्कि कम आयु में कथा-प्रवचन की योग्यता का सम्मान है।",
+      en: "In the katha world you see “Bal Vyas” before many speakers' names. It is not a caste or a post but an honour for showing the ability to give katha at a young age.",
+    },
+    blocks: [
+      {
+        h: { hi: "शब्द का अर्थ", en: "What the words mean" },
+        p: [{ hi: "“बाल” का अर्थ है कम आयु का, और “व्यास” उस वक्ता को कहते हैं जो व्यासपीठ पर बैठकर कथा कहता है। व्यासपीठ का नाम महर्षि वेदव्यास के नाम पर है, जिन्हें परंपरा में पुराणों का रचयिता माना जाता है। इस प्रकार “बाल व्यास” का अर्थ हुआ: कम आयु में ही व्यासपीठ के योग्य वक्ता।", en: "“Bal” means young, and “Vyas” is the speaker who tells katha from the vyaspeeth. The vyaspeeth is named after Maharishi Ved Vyas, to whom tradition attributes the Puranas. So “Bal Vyas” means a speaker worthy of the vyaspeeth while still young." }],
+      },
+      {
+        h: { hi: "यह उपाधि कौन देता है", en: "Who gives the title" },
+        p: [{ hi: "यह किसी सरकारी संस्था की डिग्री नहीं है। प्रायः संतों, विद्वानों या धर्म सभा द्वारा किसी युवा वक्ता की विद्या और प्रवचन से प्रभावित होकर यह सम्मान दिया जाता है। समय के साथ यह नाम का हिस्सा बन जाता है, और वक्ता बड़े होने पर भी इसी नाम से जाने जाते हैं।", en: "It is not a degree from any official body. It is usually given by saints, scholars or a dharma sabha moved by a young speaker's learning and pravachan. Over time it becomes part of the name, and speakers keep it even as they grow older." }],
+      },
+      {
+        h: { hi: "मानस जी महाराज को यह उपाधि कैसे मिली", en: "How Manas Ji Maharaj received it" },
+        p: [{ hi: "2009 में गीता प्रवचन के लिए ब्रज क्षेत्र के विद्वानों की सभा ने खड़े होकर उन्हें माला पहनाई और घोषणा की, “यह मानस तिवारी नहीं, बाल व्यास मानस हैं।” तभी से वे बाल व्यास मानस जी महाराज के नाम से जाने जाते हैं।", en: "In 2009, after his Gita pravachan, an assembly of Braj scholars rose, garlanded him and declared, “This is not Manas Tiwari, this is Bal Vyas Manas.” He has been known as Bal Vyas Manas Ji Maharaj ever since." }],
+        links: [{ label: { hi: "उनका परिचय", en: "About him" }, path: "/about" }],
+      },
+      {
+        h: { hi: "एक बाल व्यास में क्या देखें", en: "What to look for in a Bal Vyas" },
+        list: [
+          { hi: "उपाधि के पीछे की शिक्षा: गुरुकुल, संस्कृत और ग्रंथ अध्ययन।", en: "The learning behind the title: gurukul, Sanskrit and study of the texts." },
+          { hi: "पिछली कथाओं की पूरी रिकॉर्डिंग।", en: "Full recordings of past kathas." },
+          { hi: "श्रोताओं और आयोजकों के प्रति विनम्रता।", en: "Humility towards listeners and organisers." },
+        ],
+        links: [{ label: { hi: "सबसे अच्छा कथावाचक कैसे पहचानें", en: "How to tell the best kathavachak" }, path: "/guide/sabse-achha-kathavachak-kaun" }],
+      },
+    ],
+    faq: [
+      { q: { hi: "बाल व्यास का मतलब क्या है?", en: "What does Bal Vyas mean?" }, a: { hi: "कम आयु में ही व्यासपीठ पर कथा कहने योग्य वक्ता। यह संतों या विद्वानों द्वारा दिया गया सम्मान है।", en: "A speaker fit to tell katha from the vyaspeeth while still young. It is an honour given by saints or scholars." } },
+      { q: { hi: "क्या बाल व्यास कोई डिग्री है?", en: "Is Bal Vyas a degree?" }, a: { hi: "नहीं। शास्त्री और आचार्य जैसी डिग्रियाँ अलग होती हैं; बाल व्यास एक सम्मानसूचक उपाधि है।", en: "No. Degrees such as Shastri and Acharya are separate; Bal Vyas is an honorific title." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज की कथा कहाँ देखें?", en: "Where can I watch Bal Vyas Manas Ji Maharaj's katha?" }, a: { hi: "इस वेबसाइट के कथाएँ पेज पर हर कथा की दिन-प्रतिदिन रिकॉर्डिंग है, और लाइव कथा आधिकारिक YouTube चैनल @balvyasmanasji पर आती है।", en: "Every katha's day-by-day recordings are on this site's events page, and live kathas stream on the official YouTube channel @balvyasmanasji." } },
+    ],
+    related: ["sabse-achha-kathavachak-kaun", "kathavachak-kaise-bane", "katha-ka-live-prasaran"],
+  },
+  {
+    slug: "bhagwat-katha-ke-liye-tirth-sthan",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-22",
+    title: { hi: "भागवत कथा के लिए भारत के प्रमुख तीर्थ स्थान", en: "The best places in India to hold a Bhagwat Katha" },
+    description: {
+      hi: "वृंदावन, अयोध्या, हरिद्वार, काशी, उज्जैन, विंध्याचल और नाथद्वारा जैसे तीर्थों में भागवत या राम कथा कराने की तैयारी: मौसम, भीड़, ठहरना और अनुमति।",
+      en: "Planning a Bhagwat or Ram Katha at Vrindavan, Ayodhya, Haridwar, Kashi, Ujjain, Vindhyachal or Nathdwara: seasons, crowds, stay and permissions.",
+    },
+    summary: {
+      hi: "बहुत से परिवार और समितियाँ कथा किसी तीर्थ में कराना चाहते हैं, ताकि कथा के साथ दर्शन भी हो। यहाँ प्रमुख तीर्थ और वहाँ आयोजन की व्यावहारिक बातें हैं, उन स्थानों के साथ जहाँ बाल व्यास मानस जी महाराज कथा कर चुके हैं।",
+      en: "Many families and committees want to hold a katha at a tirth, so the katha comes with darshan. Here are the main pilgrimage towns and the practical side of hosting there, with the places where Bal Vyas Manas Ji Maharaj has already given katha.",
+    },
+    blocks: [
+      {
+        h: { hi: "वृंदावन और मथुरा", en: "Vrindavan and Mathura" },
+        p: [{ hi: "श्रीकृष्ण की लीला भूमि होने से भागवत कथा के लिए वृंदावन सबसे अधिक चुना जाने वाला स्थान है। यहाँ अनेक आश्रम और धर्मशालाएँ कथा के लिए हॉल देती हैं। होली, जन्माष्टमी और कार्तिक में भीड़ बहुत रहती है, इसलिए तिथि और ठहरने की बुकिंग पहले करें। मानस जी महाराज ने 2021 की कुंभ बैठक में वृंदावन में कथा की, और 2016 से 2020 तक वहाँ अनाथाश्रम सेवा चलाई।", en: "As the land of Shri Krishna's leela, Vrindavan is the most chosen place for a Bhagwat Katha. Many ashrams and dharamshalas offer halls for katha. Holi, Janmashtami and Kartik bring very large crowds, so book dates and rooms early. Manas Ji Maharaj gave katha in Vrindavan at the 2021 Kumbh Baithak and ran an orphanage there from 2016 to 2020." }],
+        links: [{ label: { hi: "वृंदावन कुंभ बैठक 2021", en: "Vrindavan Kumbh Baithak 2021" }, path: "/events/2021-03-vrindavan-kumbh-baithak-2021-bhagwat-katha" }],
+      },
+      {
+        h: { hi: "अयोध्या", en: "Ayodhya" },
+        p: [{ hi: "श्रीराम जन्मभूमि होने से राम कथा के लिए अयोध्या का विशेष महत्व है। मंदिर दर्शन के लिए आने वाली भीड़ बहुत बढ़ी है, इसलिए रामनवमी, दीपावली और सावन के आसपास होटल और धर्मशाला महीनों पहले बुक करें, और बड़े पंडाल के लिए स्थानीय प्रशासन की अनुमति पहले ले लें।", en: "As the birthplace of Shri Ram, Ayodhya holds a special place for Ram Katha. Visitor numbers have grown sharply, so book hotels and dharamshalas months ahead around Ram Navami, Diwali and Sawan, and get local permission early for a large pandal." }],
+      },
+      {
+        h: { hi: "हरिद्वार, ऋषिकेश और देहरादून", en: "Haridwar, Rishikesh and Dehradun" },
+        p: [{ hi: "गंगा तट पर कथा और गंगा आरती का संयोग इन स्थानों को लोकप्रिय बनाता है। आश्रमों में ठहरने और भोजन की सुविधा मिल जाती है। कांवड़ यात्रा और कुंभ के समय यातायात कठिन रहता है। मानस जी महाराज ने देहरादून के श्री टपकेश्वर महादेव मंदिर में भागवत कथा की है।", en: "Katha on the banks of the Ganga together with Ganga aarti makes these towns popular, and ashrams provide stay and meals. Traffic is hard during the Kanwar Yatra and Kumbh. Manas Ji Maharaj has given Bhagwat Katha at Shri Tapkeshwar Mahadev Mandir in Dehradun." }],
+        links: [{ label: { hi: "टपकेश्वर, देहरादून 2024", en: "Tapkeshwar, Dehradun 2024" }, path: "/events/2024-05-tapkeshwar-dehradun-bhagwat-katha" }],
+      },
+      {
+        h: { hi: "काशी, विंध्याचल और प्रयागराज", en: "Kashi, Vindhyachal and Prayagraj" },
+        p: [{ hi: "काशी शास्त्र और कथा परंपरा का केंद्र है; मानस जी महाराज ने स्वयं वाराणसी के गुरुकुल में कथा परंपरा सीखी। माँ विंध्यवासिनी के धाम विंध्याचल में नवरात्र के समय भारी भीड़ होती है। वहाँ उनकी दो भागवत कथाओं की रिकॉर्डिंग इस साइट पर है।", en: "Kashi is a centre of scriptural learning and the katha tradition; Manas Ji Maharaj himself learned katha in a Varanasi gurukul. Vindhyachal, the dham of Maa Vindhyavasini, is very crowded during Navratri. Recordings of his two Bhagwat Kathas there are on this site." }],
+        links: [
+          { label: { hi: "विंध्याचल धाम 2024", en: "Vindhyachal Dham 2024" }, path: "/events/2024-01-vindhyachal-dham-bhagwat-katha" },
+          { label: { hi: "विंध्याचल 2025", en: "Vindhyachal 2025" }, path: "/events/2025-01-vindhyachal-mirzapur-bhagwat-katha" },
+        ],
+      },
+      {
+        h: { hi: "उज्जैन और नाथद्वारा", en: "Ujjain and Nathdwara" },
+        p: [{ hi: "महाकाल की नगरी उज्जैन में शिव महापुराण और भागवत कथा दोनों के लिए श्रद्धालु आते हैं; सावन और महाशिवरात्रि पर भीड़ सबसे अधिक होती है। राजस्थान का नाथद्वारा श्रीनाथजी के कारण वैष्णव श्रद्धालुओं का प्रमुख स्थान है। मानस जी महाराज ने महाकाल परिसर, उज्जैन में भागवत कथा और नाथद्वारा में राम कथा की है।", en: "Ujjain, Mahakal's city, draws devotees for both Shiv Mahapuran and Bhagwat Katha; crowds peak in Sawan and on Mahashivratri. Nathdwara in Rajasthan, home of Shrinathji, is a major place for Vaishnav devotees. Manas Ji Maharaj has given Bhagwat Katha at Mahakal Parisar in Ujjain and Ram Katha at Nathdwara." }],
+        links: [
+          { label: { hi: "महाकाल, उज्जैन 2023", en: "Mahakal, Ujjain 2023" }, path: "/events/2023-03-mahakal-ujjain-bhagwat-katha" },
+          { label: { hi: "नाथद्वारा राम कथा 2026", en: "Nathdwara Ram Katha 2026" }, path: "/events/2026-03-nathdwara-ram-katha" },
+        ],
+      },
+      {
+        h: { hi: "तीर्थ में कथा: तैयारी सूची", en: "Holding a katha at a tirth: checklist" },
+        list: [
+          { hi: "स्थान: आश्रम या धर्मशाला का हॉल, या खुले पंडाल के लिए प्रशासन की अनुमति।", en: "Venue: an ashram or dharamshala hall, or administrative permission for an open pandal." },
+          { hi: "मौसम: त्योहार और मेले के दिनों से बचें या बहुत पहले तैयारी करें।", en: "Season: avoid festival and fair days, or plan very early." },
+          { hi: "यजमान परिवार और अतिथियों के ठहरने की व्यवस्था।", en: "Stay for the host family and guests." },
+          { hi: "ध्वनि नियम: कई तीर्थों में रात में लाउडस्पीकर पर रोक होती है।", en: "Sound rules: many tirths restrict loudspeakers at night." },
+          { hi: "लाइव प्रसारण, ताकि दूर के रिश्तेदार भी जुड़ सकें।", en: "A live stream, so relatives far away can join." },
+        ],
+        links: [
+          { label: { hi: "व्यवस्था सूची", en: "Arrangements list" }, path: "/guide/bhagwat-katha-vyavastha-suchi" },
+          { label: { hi: "कथा बुक करें", en: "Book a katha" }, path: "/katha-aayojan" },
+        ],
+      },
+    ],
+    faq: [
+      { q: { hi: "भागवत कथा के लिए सबसे अच्छा स्थान कौन-सा है?", en: "What is the best place for a Bhagwat Katha?" }, a: { hi: "श्रीकृष्ण की लीला भूमि होने से वृंदावन सबसे अधिक चुना जाता है, पर कथा अपने गाँव, घर या मंदिर में भी उतनी ही फलदायी मानी जाती है। स्थान अपनी सुविधा और परिवार की उपस्थिति देखकर चुनें।", en: "Vrindavan is chosen most often as the land of Shri Krishna's leela, but a katha at your own village, home or temple is held to be just as blessed. Choose by convenience and who can attend." } },
+      { q: { hi: "क्या मानस जी महाराज तीर्थ में कथा के लिए आते हैं?", en: "Does Manas Ji Maharaj give katha at tirths?" }, a: { hi: "हाँ। वृंदावन, उज्जैन, विंध्याचल, देहरादून और नाथद्वारा में उनकी कथाएँ हो चुकी हैं। तिथि के लिए कथा आयोजन पेज से कार्यालय से संपर्क करें।", en: "Yes. He has given katha in Vrindavan, Ujjain, Vindhyachal, Dehradun and Nathdwara. Contact the office through the booking page for dates." } },
+    ],
+    related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-vyavastha-suchi", "ram-katha-ya-bhagwat-katha"],
   },
 ];
 

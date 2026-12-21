@@ -14,7 +14,8 @@ export function pageMetadata({ locale, path, title, description, image, noindex,
   const dict = getDictionary(locale);
   const url = localePath(locale, path);
   return {
-    title: title ?? { absolute: `${dict.siteName} | ${dict.tagline}` },
+    // Long titles drop the " | site name" suffix so Google shows them whole (about 60 characters).
+    title: title ? (title.length + dict.siteName.length + 3 > 62 ? { absolute: title } : title) : { absolute: `${dict.siteName} | ${dict.tagline}` },
     description,
     alternates: {
       canonical: url,
