@@ -1,4 +1,4 @@
-# run 11: gsc again: secrets + domain
+# run 12: go-live check: secrets + domain
 # Set up the new Cloudflare account: workers.dev subdomain, Turnstile widget, and (once the Worker
 # exists) its TURNSTILE_SECRET_KEY. Prints only public values; the widget secret never leaves the runner.
 name: Smoke test live site
@@ -15,6 +15,15 @@ jobs:
       T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: GSC file
+      - name: Go-live check
         run: |
-          for u in https://manasjimaharaj.com/google8bf6351a906676c0.html https://www.manasjimaharaj.com/google8bf6351a906676c0.html; do echo "GET $u: $(curl -sS -w ' [%{http_code}]' "$u")"; done
+          D=https://manasjimaharaj.com
+          echo "ROBOTS: $(curl -sS $D/robots.txt | tr '\n' ' ')"
+          curl -sS $D/sitemap.xml -o /tmp/sm; echo "SITEMAP: urls=$(grep -c '<loc>' /tmp/sm) hosts=$(grep -o '<loc>https://[^/]*' /tmp/sm | sort | uniq -c | tr '\n' ' ')"
+          for u in / /en /katha-aayojan /about /events; do
+            curl -sS "$D$u" -o /tmp/b -w "PAGE $u %{http_code} " ; echo "robots=$(grep -o '<meta name="robots"[^>]*' /tmp/b | head -1) canonical=$(grep -o '<link rel="canonical"[^>]*' /tmp/b | head -1)"
+          done
+          for u in https://www.manasjimaharaj.com/katha?x=1 https://manas-ji-maharaj.astraverse001.workers.dev/en; do
+            echo "REDIR $u -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$u")"
+          done
+          echo "GSC $(curl -sS -o /dev/null -w '%{http_code}' $D/google8bf6351a906676c0.html)"
