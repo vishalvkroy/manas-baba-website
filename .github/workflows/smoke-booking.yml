@@ -16,7 +16,4 @@ jobs:
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: India keywords
-        run: python3 .github/scripts/kw_india.py
-      - name: Crawl live
-        run: python3 .github/scripts/crawl_live.py
+      - run: bash .github/scripts/fav.sh
