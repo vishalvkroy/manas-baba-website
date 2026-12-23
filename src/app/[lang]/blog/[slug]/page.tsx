@@ -7,6 +7,7 @@ import { getProfile } from "@/lib/content";
 import { dateRange } from "@/lib/format";
 import { abs, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { AuthorBox, Byline } from "@/components/AuthorBox";
 import { PageHeader } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -49,7 +50,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
       </PageHeader>
       <article className="mx-auto max-w-3xl px-4 py-14 text-lg leading-relaxed">
         {!post.approved && <p role="note" className="mb-8 rounded-xl border border-gold bg-paper-2 p-4 text-base">This article is under review and will be published once Maharaj ji&apos;s office has confirmed it.</p>}
-        <p className="mb-10 text-sm text-ink-soft">Updated: <time dateTime={post.updated}>{dateRange(post.updated, post.updated, "en")}</time></p>
+        <Byline p={profile} locale="en">Updated: <time dateTime={post.updated}>{dateRange(post.updated, post.updated, "en")}</time></Byline>
         <div className="space-y-12">
           {post.blocks.map((b) => <PostSection key={b.h} b={b} />)}
           <section>
@@ -63,6 +64,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
               ))}
             </div>
           </section>
+          <AuthorBox p={profile} locale="en" />
         </div>
       </article>
       {related.length > 0 && (

@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { BookCta } from "@/components/BookCta";
+import { AuthorBox, Byline } from "@/components/AuthorBox";
 
 export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
 
@@ -51,7 +52,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
       </PageHeader>
       <article className="mx-auto max-w-3xl px-4 py-14 text-lg leading-relaxed">
         {!g.approved && <p role="note" className="mb-8 rounded-xl border border-gold bg-paper-2 p-4 text-base">{c.review}</p>}
-        <p className="mb-10 text-sm text-ink-soft">{c.updated}: <time dateTime={g.updated}>{dateRange(g.updated, g.updated, locale)}</time></p>
+        <Byline p={p} locale={locale}>{c.updated}: <time dateTime={g.updated}>{dateRange(g.updated, g.updated, locale)}</time></Byline>
         <div className="space-y-12">
           {g.blocks.map((b) => (
             <section key={b.h.hi}>
@@ -80,6 +81,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
               ))}
             </div>
           </section>
+          <AuthorBox p={p} locale={locale} />
         </div>
       </article>
       {related.length > 0 && (
