@@ -1,4 +1,5 @@
 import type { L10n } from "@/i18n/config";
+import { moreGuides } from "./guides-more";
 
 /**
  * Organiser guides: practical articles written from the keyword research (seo/03-*).
@@ -757,6 +758,7 @@ export const guides: Guide[] = [
     ],
     related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-vyavastha-suchi", "ram-katha-ya-bhagwat-katha"],
   },
+  ...moreGuides,
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
