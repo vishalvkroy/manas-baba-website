@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { exists } from "./lib/known-slugs";
+import { correct, exists } from "./lib/known-slugs";
 import { PRODUCTION_URL } from "./lib/site";
 
 const CANONICAL_HOST = new URL(PRODUCTION_URL).host;
@@ -27,7 +27,11 @@ export async function proxy(request: NextRequest) {
 
   const isEn = pathname === "/en" || pathname.startsWith("/en/");
   // Unknown slugs go to a path no route matches, which renders the 404 page with a 404 status.
-  if (!(await exists(isEn ? pathname.slice(3) : pathname))) {
+  const bare = isEn ? pathname.slice(3) : pathname;
+  if (!(await exists(bare))) {
+    // A mistyped address goes to the page that was meant ("/gide/..." -> "/guide/...").
+    const fixed = await correct(bare);
+    if (fixed) return NextResponse.redirect(new URL((isEn ? "/en" : "") + fixed + request.nextUrl.search, request.url), 301);
     const url = request.nextUrl.clone();
     url.pathname = `/${isEn ? "en" : "hi"}/_not-found-page`;
     return NextResponse.rewrite(url);

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { meta } from "@/content/meta";
+import { nameVariants } from "@/content/data";
 import { t } from "@/i18n/config";
 import { photos } from "@/content/photos";
 import { getDictionary } from "@/i18n/dictionary";
@@ -22,6 +23,7 @@ export default async function About() {
     <>
       <PageHeader title={t(p.name, locale)} intro={t(p.shortBio, locale)}>
         <Breadcrumbs locale={locale} items={[{ name: dict.nav.about, path: "/about" }]} />
+        <p className="mt-3 text-sm text-ink-soft">{locale === "hi" ? "अन्य नाम" : "Also known as"}: {nameVariants.slice(0, 6).join(" • ")}</p>
       </PageHeader>
       <Section id="journey" title={locale === "hi" ? "जीवन परिचय एवं आध्यात्मिक यात्रा" : "Life and spiritual journey"}>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">

@@ -1,5 +1,5 @@
 import { archive, kathaNames } from "@/content/archive";
-import { kathas, profile, states } from "@/content/data";
+import { kathas, nameVariants, profile, states } from "@/content/data";
 import { indexableGuides } from "@/content/guides";
 import { indexablePosts } from "@/content/blog";
 import { localePath } from "@/i18n/config";
@@ -23,6 +23,8 @@ export function GET() {
     `# ${en(profile.name)} (${profile.name.hi})`,
     "",
     `> ${en(profile.shortBio)}`,
+    "",
+    `Also written as: ${nameVariants.join(", ")}.`,
     "",
     "Official website. Hindi is the main language (pages at the root); English pages are under /en.",
     "",

@@ -5,6 +5,9 @@
 import type { Katha, KathaEvent, Profile, Seva, State } from "./types";
 import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangabad-2026.jpg";
 
+/** How people write his name in search, Hindi and Roman, including the spellings Google maps to it. */
+export const nameVariants = ["मानस जी महाराज", "बालव्यास मानस जी महाराज", "मानस महाराज", "Manas Ji Maharaj", "Bal Vyas Manas Ji", "Balvyas Manas Ji Maharaj", "Manasji Maharaj", "Manas Maharaj", "Manas Tiwari"];
+
 export const profile: Profile = {
   name: { hi: "बाल व्यास मानस जी महाराज", en: "Bal Vyas Manas Ji Maharaj" },
   shortBio: {

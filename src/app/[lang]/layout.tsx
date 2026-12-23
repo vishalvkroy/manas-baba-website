@@ -12,6 +12,7 @@ import { AnnouncementBar } from "@/components/Promo";
 import { LiveNow } from "@/components/LiveNow";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
+import { nameVariants } from "@/content/data";
 import "../globals.css";
 
 // Self-hosted subsets, swap to avoid invisible text. Latin and Devanagari each get a body and a display face;
@@ -82,7 +83,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               "@type": "Person",
               "@id": `${SITE_URL}/#person`,
               name: t(p.name, "en"),
-              alternateName: [t(p.name, "hi"), "Manas Ji Maharaj", "मानस जी महाराज", "Bal Vyas Manas"],
+              alternateName: [t(p.name, "hi"), t(p.name, "en"), ...nameVariants],
               description: t(p.shortBio, locale),
               url: SITE_URL,
               jobTitle: "Katha Vyas",
