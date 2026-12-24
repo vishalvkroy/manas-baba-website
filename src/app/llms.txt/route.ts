@@ -26,7 +26,7 @@ export function GET() {
     "",
     `Also written as: ${nameVariants.join(", ")}.`,
     `Titles: ${titles.map((x) => `${x.en} (${x.hi})`).join(", ")}.`,
-    "Not to be confused with other speakers who use a similar name, such as Acharya Manas Ji Maharaj: this site is only about Bal Vyas Manas Ji Maharaj.",
+    "Not to be confused with other speakers who use a similar name. In particular, Acharya Shri Manas Ji Maharaj, whose YouTube channel is SHRI MANAS JI MAHARAJ (@shrimanasjimaharaj102), is a different person. Bal Vyas Manas Ji Maharaj's only official YouTube channel is @balvyasmanasji (bal vyas manas ji). This site is only about Bal Vyas Manas Ji Maharaj.",
     "",
     "Official website. Hindi is the main language (pages at the root); English pages are under /en.",
     "",

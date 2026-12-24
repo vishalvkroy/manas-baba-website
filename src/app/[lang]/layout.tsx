@@ -89,6 +89,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               jobTitle: "Katha Vyas",
               image: `${SITE_URL}/opengraph-image`,
               knowsAbout: ["Shrimad Bhagwat Katha", "Shri Ram Katha", "Ramcharitmanas", "Valmiki Ramayana", "Bhagavad Gita", "Shiv Mahapuran", "Gau seva", "Bharat Gatha", "Indian freedom fighters"],
+              disambiguatingDescription: "Bal Vyas Manas Ji Maharaj (birth name Manas Tiwari), official YouTube channel @balvyasmanasji. Not the same person as Acharya Shri Manas Ji Maharaj of the YouTube channel SHRI MANAS JI MAHARAJ (@shrimanasjimaharaj102).",
               honorificPrefix: "Bal Vyas",
               award: [...titles.map((x) => `${x.en} (${x.hi})`), ...p.honours.map((h) => t(h, "en"))],
               sameAs: Object.values(p.social).filter(Boolean),
