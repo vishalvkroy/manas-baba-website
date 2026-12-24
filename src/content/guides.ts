@@ -187,7 +187,7 @@ export const guides: Guide[] = [
     ],
     faq: [
       { q: { hi: "भागवत कथा कराने में कितना खर्चा आता है?", en: "How much does a Bhagwat Katha cost?" }, a: { hi: "यह आयोजन के आकार, दिनों, स्थान और व्यवस्थाओं पर निर्भर करता है, इसलिए कोई एक तय राशि नहीं है। अपने आयोजन का विवरण भेजें, कार्यालय आपको जानकारी देगा।", en: "It depends on the size, days, place and arrangements, so there is no single figure. Send your event's details and the office will advise." } },
-      { q: { hi: "क्या कथा वाचक की दक्षिणा तय होती है?", en: "Is the kathavachak's dakshina fixed?" }, a: { hi: "दक्षिणा आयोजन की परिस्थिति के अनुसार कार्यालय से बातचीत में तय होती है।", en: "It is agreed with the office according to the event's circumstances." } },
+      { q: { hi: "क्या कथा वाचक की दक्षिणा तय होती है?", en: "Is the kathavachak's dakshina fixed?" }, a: { hi: "बाल व्यास मानस जी महाराज की कथा दक्षिणा और उसमें क्या शामिल है, इसकी जानकारी सीधे कार्यालय से लें।", en: "Ask the office directly about Bal Vyas Manas Ji Maharaj's katha dakshina and what it covers." } },
       { q: { hi: "ठहरने और यात्रा की व्यवस्था कौन करता है?", en: "Who arranges stay and travel?" }, a: { hi: "सामान्यतः आयोजक। आयोजन फ़ॉर्म में बताएँ कि आप कौन-सी व्यवस्था करेंगे।", en: "Usually the organisers. Say in the enquiry form which arrangements you will make." } },
     ],
     related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-vyavastha-suchi", "bhagwat-katha-kitne-din-ki-hoti-hai"],

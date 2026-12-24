@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const today = new Date().toISOString().slice(0, 10);
   const active = new Set([...archive.map((a) => a.state), ...events.map((e) => e.state)]);
   const paths: [string, number, string?][] = [
-    ["/", 1], ["/about", 0.8], ["/katha", 0.9], ["/events", 0.9], ["/gau-abhiyan", 0.8], ["/seva", 0.7], ["/media", 0.6], ["/contact", 0.8], ["/katha-aayojan", 0.95], ["/guide", 0.7],
+    ["/", 1], ["/about", 0.8], ["/katha", 0.9], ["/events", 0.9], ["/gau-abhiyan", 0.8], ["/seva", 0.7], ["/media", 0.6], ["/contact", 0.8], ["/katha-aayojan", 0.95], ["/dakshina", 0.6], ["/guide", 0.7],
     ...kathas.map((k) => [`/katha/${k.slug}`, 0.8] as [string, number]),
     ...states.filter((s) => active.has(s.slug)).map((s) => [`/events/state/${s.slug}`, 0.7] as [string, number]),
     ...districts.map((d) => [`/events/state/${d.state}/${d.slug}`, 0.7] as [string, number]),

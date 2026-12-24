@@ -37,11 +37,12 @@ async function eventSlugs(): Promise<Set<string> | null> {
 }
 
 /** Top-level sections. Anything else is certainly not a page. */
-const TOP = new Set(["about", "blog", "contact", "events", "gau-abhiyan", "guide", "katha", "katha-aayojan", "katha-abroad", "media", "seva", "teachings", "opengraph-image", "hi", "en", "_not-found-page"]);
+const TOP = new Set(["about", "blog", "contact", "dakshina", "events", "gau-abhiyan", "guide", "katha", "katha-aayojan", "katha-abroad", "media", "seva", "teachings", "opengraph-image", "hi", "en", "_not-found-page"]);
 /** Words people type for a section that has another name. */
 const ALIAS: Record<string, string> = {
   "about-us": "about", biography: "about", parichay: "about", "contact-us": "contact", sampark: "contact",
   book: "katha-aayojan", booking: "katha-aayojan", "book-katha": "katha-aayojan", aayojan: "katha-aayojan", ayojan: "katha-aayojan",
+  fee: "dakshina", fees: "dakshina", charges: "dakshina", shulk: "dakshina",
   donate: "seva", donation: "seva", daan: "seva", videos: "media", video: "media", photos: "media", gallery: "media",
   schedule: "events", programs: "events", karyakram: "events", kathas: "katha", gau: "gau-abhiyan", "gau-seva": "gau-abhiyan", guides: "guide",
 };
