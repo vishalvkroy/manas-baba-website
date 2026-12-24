@@ -5,6 +5,19 @@
 import type { Katha, KathaEvent, Profile, Seva, State } from "./types";
 import aurangabadPoster from "@/assets/events/gau-samman-bhagwat-katha-aurangabad-2026.jpg";
 
+/** Titles conferred on him, as he lists them himself (Dec 2026). */
+export const titles = [
+  { hi: "बाल व्यास", en: "Bal Vyas" },
+  { hi: "धर्म रक्षक", en: "Dharma Rakshak" },
+  { hi: "यूथ गुरु जी", en: "Youth Guru Ji" },
+  { hi: "सिंगरौली रत्न", en: "Singrauli Ratna" },
+  { hi: "व्रज रत्न", en: "Vraj Ratna" },
+  { hi: "यूथ आइकन", en: "Youth Icon" },
+  { hi: "मानस मर्मज्ञ", en: "Manas Marmagya" },
+  { hi: "भागवत रसिक", en: "Bhagwat Rasik" },
+  { hi: "भागवत भ्रमर", en: "Bhagwat Bhramar" },
+];
+
 /** How people write his name in search, Hindi and Roman, including the spellings Google maps to it. */
 export const nameVariants = ["मानस जी महाराज", "बालव्यास मानस जी महाराज", "मानस महाराज", "Manas Ji Maharaj", "Bal Vyas Manas Ji", "Balvyas Manas Ji Maharaj", "Manasji Maharaj", "Manas Maharaj", "Manas Tiwari"];
 

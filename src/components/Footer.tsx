@@ -28,6 +28,8 @@ export async function Footer({ locale }: { locale: Locale }) {
             <li><Link href={localePath(locale, "/teachings")} className="opacity-90 hover:underline">{locale === "hi" ? "शिक्षाएँ" : "Teachings"}</Link></li>
             <li><Link href={localePath(locale, "/katha-aayojan")} className="opacity-90 hover:underline">{locale === "hi" ? "कथा आयोजन" : "Book a katha"}</Link></li>
             <li><Link href={localePath(locale, "/guide")} className="opacity-90 hover:underline">{locale === "hi" ? "आयोजन मार्गदर्शिका" : "Organiser's guide"}</Link></li>
+            <li><Link href={localePath(locale, "/guide/manas-ji-maharaj-kaun-hain")} className="opacity-90 hover:underline">{locale === "hi" ? "कौन से मानस जी महाराज?" : "Which Manas Ji Maharaj?"}</Link></li>
+            <li><Link href={localePath(locale, "/guide/bharat-gatha-swatantrata-senani")} className="opacity-90 hover:underline">{locale === "hi" ? "भारत गाथा" : "Bharat Gatha"}</Link></li>
             <li><Link href="/en/katha-abroad" hrefLang="en" className="opacity-90 hover:underline">{locale === "hi" ? "विदेश में कथा (English)" : "Katha abroad"}</Link></li>
             <li><Link href="/en/blog" hrefLang="en" className="opacity-90 hover:underline">{locale === "hi" ? "लेख (English)" : "Articles"}</Link></li>
           </ul>

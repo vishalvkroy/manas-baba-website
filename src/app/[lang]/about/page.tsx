@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { meta } from "@/content/meta";
-import { nameVariants } from "@/content/data";
-import { t } from "@/i18n/config";
+import { nameVariants, titles } from "@/content/data";
+import { localePath, t } from "@/i18n/config";
 import { photos } from "@/content/photos";
 import { getDictionary } from "@/i18n/dictionary";
 import { getLocale } from "@/i18n/server";
@@ -9,6 +9,7 @@ import { getProfile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/Section";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import Link from "@/components/Link";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -23,7 +24,7 @@ export default async function About() {
     <>
       <PageHeader title={t(p.name, locale)} intro={t(p.shortBio, locale)}>
         <Breadcrumbs locale={locale} items={[{ name: dict.nav.about, path: "/about" }]} />
-        <p className="mt-3 text-sm text-ink-soft">{locale === "hi" ? "अन्य नाम" : "Also known as"}: {nameVariants.slice(0, 6).join(" • ")}</p>
+        <p className="mt-3 text-sm text-ink-soft">{locale === "hi" ? "अन्य नाम" : "Also known as"}: {nameVariants.slice(0, 6).join(" • ")}. <Link href={localePath(locale, "/guide/manas-ji-maharaj-kaun-hain")} className="underline hover:text-saffron">{locale === "hi" ? "कौन से मानस जी महाराज?" : "Which Manas Ji Maharaj?"}</Link></p>
       </PageHeader>
       <Section id="journey" title={locale === "hi" ? "जीवन परिचय एवं आध्यात्मिक यात्रा" : "Life and spiritual journey"}>
         <div className="mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
@@ -64,6 +65,13 @@ export default async function About() {
         </div>
       </Section>
       <Section id="honours" title={locale === "hi" ? "सम्मान एवं उपलब्धियाँ" : "Honours and recognition"}>
+        <div className="mx-auto mb-8 max-w-4xl text-center">
+          <h3 className="font-display text-2xl text-accent">{locale === "hi" ? "उपाधियाँ" : "Titles"}</h3>
+          <p className="mt-2 text-ink-soft">{locale === "hi" ? "बाल व्यास मानस जी महाराज के नाम के साथ जुड़ी उपाधियाँ:" : "Titles that have been conferred on Bal Vyas Manas Ji Maharaj:"}</p>
+          <ul className="mt-4 flex flex-wrap justify-center gap-2">
+            {titles.map((x) => <li key={x.en} className="rounded-full border border-gold/50 bg-card px-4 py-1.5 font-semibold text-accent">{t(x, locale)}</li>)}
+          </ul>
+        </div>
         <ul className="mx-auto grid max-w-4xl gap-4">
           {p.honours.map((h) => (
             <li key={h.hi} className="reveal flex gap-3 rounded-2xl border border-gold/40 bg-card p-5 text-lg"><span className="text-gold" aria-hidden>✦</span><span>{t(h, locale)}</span></li>

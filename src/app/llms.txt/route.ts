@@ -1,5 +1,5 @@
 import { archive, kathaNames } from "@/content/archive";
-import { kathas, nameVariants, profile, states } from "@/content/data";
+import { kathas, nameVariants, profile, states, titles } from "@/content/data";
 import { indexableGuides } from "@/content/guides";
 import { indexablePosts } from "@/content/blog";
 import { localePath } from "@/i18n/config";
@@ -25,6 +25,8 @@ export function GET() {
     `> ${en(profile.shortBio)}`,
     "",
     `Also written as: ${nameVariants.join(", ")}.`,
+    `Titles: ${titles.map((x) => `${x.en} (${x.hi})`).join(", ")}.`,
+    "Not to be confused with other speakers who use a similar name, such as Acharya Manas Ji Maharaj: this site is only about Bal Vyas Manas Ji Maharaj.",
     "",
     "Official website. Hindi is the main language (pages at the root); English pages are under /en.",
     "",

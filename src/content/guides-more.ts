@@ -961,4 +961,174 @@ export const moreGuides: Guide[] = [
     ],
     related: ["bhagwat-katha-samagri-list", "bhagwat-katha-7-din-ki-kyon", "bhagwat-katha-aayojan-kaise-karen"],
   },
+  {
+    slug: "manas-ji-maharaj-kaun-hain",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-24",
+    title: { hi: "मानस जी महाराज कौन हैं? बाल व्यास मानस जी महाराज की सही पहचान", en: "Who is Manas Ji Maharaj? Identifying Bal Vyas Manas Ji Maharaj" },
+    description: {
+      hi: "मानस जी महाराज नाम से कई वक्ता जाने जाते हैं। बाल व्यास मानस जी महाराज कौन हैं, उनकी उपाधियाँ, कथाएँ, आधिकारिक चैनल और संपर्क, ताकि आप सही व्यक्ति तक पहुँचें।",
+      en: "Several speakers are known by the name Manas Ji Maharaj. Who Bal Vyas Manas Ji Maharaj is, his titles, kathas, official channel and contact, so you reach the right person.",
+    },
+    summary: {
+      hi: "इंटरनेट पर “मानस जी महाराज” खोजने पर एक से अधिक संत और कथा वाचक दिखते हैं, जिनके नाम मिलते-जुलते हैं। यह पृष्ठ बताता है कि बाल व्यास मानस जी महाराज कौन हैं, उन्हें कैसे पहचानें, और उनसे आधिकारिक रूप से कैसे संपर्क करें। यह वेबसाइट केवल बाल व्यास मानस जी महाराज की आधिकारिक वेबसाइट है।",
+      en: "Searching for “Manas Ji Maharaj” online brings up more than one saint and kathavachak with similar names. This page explains who Bal Vyas Manas Ji Maharaj is, how to recognise him, and how to reach him officially. This is the official website of Bal Vyas Manas Ji Maharaj only.",
+    },
+    blocks: [
+      {
+        h: { hi: "एक नाम, अलग-अलग व्यक्ति", en: "One name, different people" },
+        p: [
+          { hi: "“मानस” शब्द श्रीरामचरितमानस से जुड़ा है, इसलिए कथा जगत में बहुत से संतों और वक्ताओं के नाम में यह शब्द आता है। उदाहरण के लिए, आचार्य मानस जी महाराज एक अलग व्यक्ति हैं, और बाल व्यास मानस जी महाराज अलग। दोनों के कार्य, कथाएँ और संपर्क अलग हैं। हम सभी संतों और कथा वाचकों के प्रति पूर्ण सम्मान रखते हैं; यह पृष्ठ केवल इसलिए है ताकि श्रद्धालु और आयोजक सही व्यक्ति तक पहुँच सकें।", en: "The word “Manas” comes from the Shri Ramcharitmanas, so many saints and speakers in the katha world carry it in their names. For example, Acharya Manas Ji Maharaj is a different person from Bal Vyas Manas Ji Maharaj. Their work, kathas and contacts are separate. We hold every saint and kathavachak in full respect; this page exists only so that devotees and organisers reach the right person." },
+          { hi: "यदि आप बाल व्यास मानस जी महाराज की कथा सुनना, उनकी लाइव कथा देखना या उनकी कथा अपने यहाँ कराना चाहते हैं, तो नीचे दी गई पहचान और आधिकारिक संपर्क ही उपयोग करें।", en: "If you want to hear Bal Vyas Manas Ji Maharaj, watch his live kathas or invite him for a katha, use only the identity and official contacts below." },
+        ],
+      },
+      {
+        h: { hi: "बाल व्यास मानस जी महाराज कौन हैं", en: "Who Bal Vyas Manas Ji Maharaj is" },
+        p: [{ hi: "बाल व्यास मानस जी महाराज गुरुकुल परंपरा में पले-बढ़े कथा व्यास हैं, जो श्रीमद्भागवत कथा, श्रीराम कथा, शिव महापुराण कथा और प्रवचन करते हैं। मध्य प्रदेश के एक गाँव से निकलकर उन्होंने दिल्ली, हरिद्वार और वाराणसी के गुरुकुलों में शिक्षा पाई, पूरी श्रीमद्भगवद्गीता कंठस्थ की, और शास्त्री व आचार्य की उपाधियाँ प्राप्त कीं। 2009 में गीता प्रवचन के लिए ब्रज के विद्वानों ने उन्हें “बाल व्यास” की उपाधि दी, और तभी से वे बाल व्यास मानस जी महाराज के नाम से जाने जाते हैं। उनका जन्म नाम मानस तिवारी है।", en: "Bal Vyas Manas Ji Maharaj is a katha vyas raised in the gurukul tradition, who gives Shrimad Bhagwat Katha, Shri Ram Katha, Shiv Mahapuran Katha and pravachan. From a village in Madhya Pradesh he went on to study in gurukuls in Delhi, Haridwar and Varanasi, learned the whole Bhagavad Gita by heart, and earned Shastri and Acharya degrees. In 2009 Braj scholars gave him the title “Bal Vyas” for his Gita pravachan, and he has been known as Bal Vyas Manas Ji Maharaj ever since. His birth name is Manas Tiwari." }],
+        links: [{ label: { hi: "पूरा जीवन परिचय", en: "Full biography" }, path: "/about" }],
+      },
+      {
+        h: { hi: "उनकी उपाधियाँ", en: "His titles" },
+        p: [{ hi: "बाल व्यास मानस जी महाराज के नाम के साथ कई उपाधियाँ जुड़ी हैं, जो उनकी कथा, सेवा और युवाओं से जुड़ाव को दर्शाती हैं:", en: "Several titles are attached to Bal Vyas Manas Ji Maharaj's name, reflecting his katha, his service and his bond with young people:" }],
+        list: [
+          { hi: "बाल व्यास: कम आयु में व्यासपीठ के योग्य वक्ता; 2009 में ब्रज के विद्वानों द्वारा।", en: "Bal Vyas: a speaker worthy of the vyaspeeth at a young age; given by Braj scholars in 2009." },
+          { hi: "धर्म रक्षक: अनेक संत सभाओं द्वारा दी गई उपाधि।", en: "Dharma Rakshak: a title from many assemblies of saints." },
+          { hi: "मानस मर्मज्ञ: श्रीरामचरितमानस के मर्म, यानी गहरे अर्थ को जानने वाले।", en: "Manas Marmagya: one who knows the inner meaning of the Shri Ramcharitmanas." },
+          { hi: "भागवत रसिक और भागवत भ्रमर: श्रीमद्भागवत के रस में डूबे रहने वाले, जैसे भ्रमर फूल के रस में।", en: "Bhagwat Rasik and Bhagwat Bhramar: one immersed in the Bhagwat's nectar, as a bee is drawn to a flower." },
+          { hi: "यूथ गुरु जी और यूथ आइकन: युवाओं को संस्कृति और राष्ट्रप्रेम से जोड़ने के लिए।", en: "Youth Guru Ji and Youth Icon: for bringing young people to culture and love of country." },
+          { hi: "सिंगरौली रत्न और व्रज रत्न: सिंगरौली और व्रज क्षेत्र से मिला सम्मान।", en: "Singrauli Ratna and Vraj Ratna: honours from the Singrauli and Braj regions." },
+        ],
+      },
+      {
+        h: { hi: "उन्हें कैसे पहचानें: आधिकारिक माध्यम", en: "How to recognise him: official channels" },
+        list: [
+          { hi: "आधिकारिक वेबसाइट: manasjimaharaj.com (यही वेबसाइट)।", en: "Official website: manasjimaharaj.com (this website)." },
+          { hi: "आधिकारिक YouTube चैनल: @balvyasmanasji, जहाँ उनकी कथाएँ लाइव आती हैं और पूरी रिकॉर्डिंग रहती है।", en: "Official YouTube channel: @balvyasmanasji, where his kathas stream live and full recordings are kept." },
+          { hi: "कार्यालय फ़ोन और WhatsApp: +91 62027 21229।", en: "Office phone and WhatsApp: +91 62027 21229." },
+          { hi: "कथा बुकिंग: केवल इस वेबसाइट के कथा आयोजन पेज या कार्यालय नंबर से।", en: "Katha booking: only through this site's booking page or the office number." },
+        ],
+        p: [{ hi: "यदि कोई अन्य नंबर, पेज या व्यक्ति बाल व्यास मानस जी महाराज के नाम से कथा बुकिंग या दान माँगे, तो पहले कार्यालय से पुष्टि करें।", en: "If any other number, page or person asks for katha bookings or donations in Bal Vyas Manas Ji Maharaj's name, confirm with the office first." }],
+        links: [
+          { label: { hi: "संपर्क", en: "Contact" }, path: "/contact" },
+          { label: { hi: "कथा आयोजन हेतु संपर्क", en: "Book a katha" }, path: "/katha-aayojan" },
+        ],
+      },
+      {
+        h: { hi: "उनकी कथाएँ और कार्य", en: "His kathas and work" },
+        p: [{ hi: "2021 से अब तक उनकी 32 कथाओं की दिन-प्रतिदिन रिकॉर्डिंग इस वेबसाइट पर है: बिहार, उत्तर प्रदेश, मध्य प्रदेश, दिल्ली, हरियाणा, राजस्थान और उत्तराखंड में। वृंदावन, महाकाल उज्जैन, विंध्याचल धाम, टपकेश्वर देहरादून और नाथद्वारा जैसे तीर्थों में उनकी कथाएँ हुई हैं। विदेश में वे नीदरलैंड, इंडोनेशिया, मॉरीशस, सूरीनाम, वियतनाम और लंदन में कथा-प्रवचन कर चुके हैं।", en: "Day-by-day recordings of 32 of his kathas since 2021 are on this site, across Bihar, Uttar Pradesh, Madhya Pradesh, Delhi, Haryana, Rajasthan and Uttarakhand. He has given katha at tirths such as Vrindavan, Mahakal in Ujjain, Vindhyachal Dham, Tapkeshwar in Dehradun and Nathdwara. Abroad, he has spoken in the Netherlands, Indonesia, Mauritius, Suriname, Vietnam and London." }],
+        links: [{ label: { hi: "सभी कथाएँ", en: "All kathas" }, path: "/events" }],
+      },
+      {
+        h: { hi: "भारत गाथा और सेवा", en: "Bharat Gatha and service" },
+        p: [{ hi: "कथा के साथ बाल व्यास मानस जी महाराज ने “भारत गाथा” के रूप में स्वतंत्रता सेनानियों की कथा कही, भारत की सीमाओं पर सैनिकों को सुनाई, और श्रीनगर के लाल चौक पर तिरंगा फहराया। 2016 से 2020 तक उन्होंने वृंदावन में अनाथाश्रम चलाया, जिसके लिए राष्ट्रपति जी ने उन्हें सम्मानित किया। वे गौ सेवा अभियान भी चलाते हैं।", en: "Alongside katha, Bal Vyas Manas Ji Maharaj told the stories of India's freedom fighters as “Bharat Gatha”, took them to soldiers at the borders, and raised the Tricolour at Lal Chowk in Srinagar. From 2016 to 2020 he ran an orphanage in Vrindavan, for which the President of India honoured him. He also leads a campaign for the care of cows." }],
+        links: [
+          { label: { hi: "भारत गाथा", en: "Bharat Gatha" }, path: "/guide/bharat-gatha-swatantrata-senani" },
+          { label: { hi: "गौ अभियान", en: "Gau abhiyan" }, path: "/gau-abhiyan" },
+          { label: { hi: "सेवा प्रकल्प", en: "Seva projects" }, path: "/seva" },
+        ],
+      },
+      {
+        h: { hi: "नाम लिखने के अलग-अलग तरीके", en: "Different ways people write his name" },
+        p: [{ hi: "हिंदी और अंग्रेज़ी में लोग उनका नाम कई तरह से लिखते और खोजते हैं: बाल व्यास मानस जी महाराज, बालव्यास मानस जी महाराज, मानस जी महाराज, मानस महाराज, Bal Vyas Manas Ji Maharaj, Balvyas Manas Ji Maharaj, Manasji Maharaj, Manas Maharaj या Manas Ji Maharaj। जल्दी में टाइप करते समय “Manaji Maharaj” या “Balvyas Manaji” जैसी वर्तनी भी बन जाती है। ये सभी नाम इसी पृष्ठ पर बताए गए एक ही व्यक्ति के लिए हैं, जब उनके साथ “बाल व्यास” लिखा हो या YouTube चैनल @balvyasmanasji हो। केवल “मानस जी महाराज” लिखे होने पर, खासकर “आचार्य” या किसी दूसरे उपनाम के साथ, वह कोई दूसरे वक्ता भी हो सकते हैं।", en: "In Hindi and English people write and search his name in many ways: Bal Vyas Manas Ji Maharaj, Balvyas Manas Ji Maharaj, Manas Ji Maharaj, Manas Maharaj, Manasji Maharaj, or the Hindi forms बाल व्यास मानस जी महाराज and मानस जी महाराज. Typing in a hurry also produces spellings such as “Manaji Maharaj” or “Balvyas Manaji”. All of these refer to the one person described on this page when “Bal Vyas” goes with the name or the YouTube channel is @balvyasmanasji. Where only “Manas Ji Maharaj” appears, especially with “Acharya” or another prefix, it may be a different speaker." }],
+      },
+      {
+        h: { hi: "आयोजकों के लिए जाँच सूची", en: "A checklist for organisers" },
+        p: [{ hi: "कथा का निमंत्रण देने से पहले कुछ बातें जाँच लेना हर आयोजक के लिए उपयोगी है, ताकि बाद में भ्रम न हो:", en: "Before sending a katha invitation, a few checks help every organiser avoid confusion later:" }],
+        list: [
+          { hi: "पोस्टर, बैनर और निमंत्रण पत्र पर पूरा नाम “बाल व्यास मानस जी महाराज” लिखें, केवल “मानस जी महाराज” नहीं।", en: "Write the full name “Bal Vyas Manas Ji Maharaj” on posters, banners and invitation cards, not just “Manas Ji Maharaj”." },
+          { hi: "बात केवल आधिकारिक कार्यालय नंबर पर करें, और तिथि की पुष्टि वहीं से लें।", en: "Speak only to the official office number, and confirm the dates there." },
+          { hi: "यदि आपने किसी वीडियो को देखकर संपर्क किया है, तो देख लें कि वह @balvyasmanasji चैनल का है।", en: "If you got in touch after watching a video, check that it is from the @balvyasmanasji channel." },
+          { hi: "लाइव प्रसारण के लिए भी आधिकारिक चैनल का ही लिंक साझा करें, ताकि श्रद्धालु सही कथा तक पहुँचें।", en: "For live streams, share only the official channel's link, so devotees reach the right katha." },
+          { hi: "किसी भी अग्रिम राशि या दान से पहले कार्यालय से फ़ोन पर पुष्टि करें।", en: "Confirm by phone with the office before paying any advance or donation." },
+        ],
+      },
+      {
+        h: { hi: "सम्मान के साथ अलग पहचान", en: "A separate identity, with respect" },
+        p: [{ hi: "कथा परंपरा में एक जैसे नाम होना स्वाभाविक है, क्योंकि बहुत से संत अपने नाम में भगवान, ग्रंथ या गुरु का नाम जोड़ते हैं। इसमें किसी की तुलना या किसी को छोटा-बड़ा बताने की बात नहीं है। हर वक्ता अपनी साधना और अपने श्रोताओं के साथ अपना कार्य करता है। यह पृष्ठ केवल इतना स्पष्ट करता है कि manasjimaharaj.com, YouTube चैनल @balvyasmanasji और कार्यालय नंबर +91 62027 21229 बाल व्यास मानस जी महाराज के हैं, और किसी अन्य “मानस जी महाराज” से इनका कोई संबंध नहीं है।", en: "Similar names are natural in the katha tradition, because many saints add the name of God, a scripture or their guru to their own. This is not about comparing anyone or ranking anyone above another. Every speaker does their own work with their own sadhana and listeners. This page only makes clear that manasjimaharaj.com, the YouTube channel @balvyasmanasji and the office number +91 62027 21229 belong to Bal Vyas Manas Ji Maharaj, and have no connection with any other “Manas Ji Maharaj”." }],
+      },
+    ],
+    faq: [
+      { q: { hi: "क्या आचार्य मानस जी महाराज और बाल व्यास मानस जी महाराज एक ही हैं?", en: "Are Acharya Manas Ji Maharaj and Bal Vyas Manas Ji Maharaj the same person?" }, a: { hi: "नहीं, ये दो अलग व्यक्ति हैं। यह वेबसाइट केवल बाल व्यास मानस जी महाराज की आधिकारिक वेबसाइट है।", en: "No, they are two different people. This website is the official website of Bal Vyas Manas Ji Maharaj only." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज का YouTube चैनल कौन-सा है?", en: "Which is Bal Vyas Manas Ji Maharaj's YouTube channel?" }, a: { hi: "उनका आधिकारिक चैनल @balvyasmanasji है। उनकी लाइव कथा और पुरानी कथाओं की रिकॉर्डिंग वहीं आती है।", en: "His official channel is @balvyasmanasji. His live kathas and past recordings are posted there." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज से कथा के लिए कैसे संपर्क करें?", en: "How do I contact Bal Vyas Manas Ji Maharaj for a katha?" }, a: { hi: "इस वेबसाइट के कथा आयोजन पेज पर फ़ॉर्म भरें, या कार्यालय के नंबर +91 62027 21229 पर फ़ोन या WhatsApp करें।", en: "Fill in the form on this site's booking page, or call or WhatsApp the office on +91 62027 21229." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज का असली नाम क्या है?", en: "What is Bal Vyas Manas Ji Maharaj's real name?" }, a: { hi: "उनका जन्म नाम मानस तिवारी है। 2009 में “बाल व्यास” की उपाधि मिलने के बाद से वे बाल व्यास मानस जी महाराज के नाम से जाने जाते हैं।", en: "His birth name is Manas Tiwari. Since receiving the title “Bal Vyas” in 2009 he has been known as Bal Vyas Manas Ji Maharaj." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज कौन-कौन सी कथाएँ करते हैं?", en: "Which kathas does Bal Vyas Manas Ji Maharaj give?" }, a: { hi: "वे श्रीमद्भागवत कथा, श्रीराम कथा, शिव महापुराण कथा और प्रवचन करते हैं, और स्वतंत्रता सेनानियों पर भारत गाथा भी कह चुके हैं। उनकी सभी रिकॉर्ड की गई कथाएँ इस वेबसाइट के कथा पेज पर दिन-प्रतिदिन देखी जा सकती हैं।", en: "He gives Shrimad Bhagwat Katha, Shri Ram Katha, Shiv Mahapuran Katha and pravachan, and has also told Bharat Gatha about India's freedom fighters. All his recorded kathas can be watched day by day on this website's events page, with each katha's place and dates." } },
+    ],
+    related: ["bal-vyas-kaun-hote-hain", "bharat-gatha-swatantrata-senani", "sabse-achha-kathavachak-kaun"],
+  },
+  {
+    slug: "bharat-gatha-swatantrata-senani",
+    kind: "practical",
+    approved: true,
+    updated: "2026-12-24",
+    title: { hi: "भारत गाथा: स्वतंत्रता सेनानियों की कथा, बाल व्यास मानस जी महाराज", en: "Bharat Gatha: the katha of India's freedom fighters by Bal Vyas Manas Ji Maharaj" },
+    description: {
+      hi: "भारत गाथा क्या है? बाल व्यास मानस जी महाराज द्वारा चंद्रशेखर आज़ाद, भगत सिंह, सुखदेव, राजगुरु और रामप्रसाद बिस्मिल की गाथा, कथा की शैली में। सीमा से लाल चौक तक।",
+      en: "What is Bharat Gatha? The stories of Chandrashekhar Azad, Bhagat Singh, Sukhdev, Rajguru and Ramprasad Bismil, told like a katha by Bal Vyas Manas Ji Maharaj.",
+    },
+    summary: {
+      hi: "जिस प्रकार भागवत कथा, राम कथा और शिव महापुराण की कथा होती है, उसी प्रकार बाल व्यास मानस जी महाराज ने देश के स्वतंत्रता सेनानियों के लिए “भारत गाथा” का आयोजन किया। 2019 से 2023 के बीच उन्होंने यह गाथा जगह-जगह, भारत की सीमाओं पर सैनिकों के बीच, और श्रीनगर के लाल चौक तक पहुँचाई। यह पृष्ठ भारत गाथा का परिचय और उन वीरों की संक्षिप्त कथा है।",
+      en: "Just as there are kathas of the Bhagwat, the Ramayana and the Shiv Mahapuran, Bal Vyas Manas Ji Maharaj created “Bharat Gatha” for India's freedom fighters. Between 2019 and 2023 he took it from place to place, to soldiers at India's borders and all the way to Lal Chowk in Srinagar. This page introduces Bharat Gatha and the heroes whose stories it tells.",
+    },
+    blocks: [
+      {
+        h: { hi: "भारत गाथा क्या है", en: "What Bharat Gatha is" },
+        p: [
+          { hi: "भारत गाथा स्वतंत्रता सेनानियों के जीवन, त्याग और बलिदान की कथा है, जो उसी भाव और शैली में कही जाती है जैसे भगवान की कथा: प्रसंग, भजन, देशभक्ति गीत और श्रोताओं के साथ संवाद। बाल व्यास मानस जी महाराज का लक्ष्य है कि भारत में संस्कृति, सभ्यता और राष्ट्रप्रेम की भावना प्रत्येक व्यक्ति के हृदय में सदा बनी रहे। भारत गाथा इसी लक्ष्य का एक रूप है।", en: "Bharat Gatha is the story of the lives, sacrifice and martyrdom of India's freedom fighters, told in the spirit and style of a katha of God: episodes, bhajans, patriotic songs and conversation with the audience. Bal Vyas Manas Ji Maharaj's aim is that love of culture, civilisation and country lives on in every Indian heart. Bharat Gatha is one form of that aim." },
+          { hi: "इंटरनेट पर “भारत गाथा” नाम से पुस्तकें, झाँकियाँ और गीत भी मिलते हैं। यह पृष्ठ विशेष रूप से बाल व्यास मानस जी महाराज की भारत गाथा के बारे में है।", en: "Online you will also find books, tableaux and songs named “Bharat Gatha”. This page is specifically about Bal Vyas Manas Ji Maharaj's Bharat Gatha." },
+        ],
+      },
+      {
+        h: { hi: "सीमा से लाल चौक तक", en: "From the borders to Lal Chowk" },
+        p: [{ hi: "बाल व्यास मानस जी महाराज भारत गाथा को जगह-जगह लेकर गए, और भारत की सीमाओं पर तैनात सैनिकों को भी यह गाथा सुनाई। श्रीनगर के लाल चौक पर लगभग एक हज़ार लोगों के बीच उन्होंने तिरंगा फहराकर प्रवचन किया और “वंदे मातरम्” सहित देशभक्ति गीत गाए। उनके लिए राष्ट्रसेवा और धर्मसेवा अलग नहीं हैं; दोनों एक ही संस्कार से निकलती हैं।", en: "Bal Vyas Manas Ji Maharaj took Bharat Gatha from place to place, and told it to soldiers posted at India's borders. At Lal Chowk in Srinagar, before a crowd of about a thousand, he raised the Tricolour, gave a pravachan and sang patriotic songs including “Vande Mataram”. For him, service to the nation and service to dharma are not separate; both grow from the same values." }],
+        links: [{ label: { hi: "उनका जीवन परिचय", en: "His biography" }, path: "/about" }],
+      },
+      {
+        h: { hi: "चंद्रशेखर आज़ाद", en: "Chandrashekhar Azad" },
+        p: [{ hi: "चंद्रशेखर आज़ाद का जन्म 23 जुलाई 1906 को मध्य प्रदेश के भाबरा गाँव में हुआ, जिसे आज चंद्रशेखर आज़ाद नगर कहते हैं। किशोर आयु में असहयोग आंदोलन में गिरफ़्तार होने पर उन्होंने अदालत में अपना नाम “आज़ाद” बताया, और यही नाम उनकी पहचान बन गया। वे हिंदुस्तान सोशलिस्ट रिपब्लिकन एसोसिएशन के प्रमुख नेता बने। उन्होंने प्रण लिया था कि वे कभी जीवित अंग्रेज़ों के हाथ नहीं आएँगे। 27 फ़रवरी 1931 को प्रयागराज के अल्फ़्रेड पार्क में, जो अब चंद्रशेखर आज़ाद पार्क है, घिर जाने पर उन्होंने अंतिम क्षण तक संघर्ष किया और अपना प्रण निभाया।", en: "Chandrashekhar Azad was born on 23 July 1906 in Bhabra village in Madhya Pradesh, now called Chandrashekhar Azad Nagar. Arrested as a teenager during the Non-Cooperation Movement, he gave his name in court as “Azad”, free, and the name stayed with him. He became a leading figure of the Hindustan Socialist Republican Association. He had vowed never to be taken alive by the British. On 27 February 1931, surrounded in Alfred Park in Prayagraj, now Chandrashekhar Azad Park, he fought to the last and kept his vow." }],
+      },
+      {
+        h: { hi: "भगत सिंह", en: "Bhagat Singh" },
+        p: [{ hi: "भगत सिंह का जन्म 28 सितंबर 1907 को पंजाब के लायलपुर ज़िले के बंगा गाँव में हुआ, जो अब पाकिस्तान में है। 1919 के जलियाँवाला बाग़ हत्याकांड ने बालक भगत सिंह के मन पर गहरी छाप छोड़ी। 8 अप्रैल 1929 को उन्होंने बटुकेश्वर दत्त के साथ दिल्ली की केंद्रीय विधानसभा में बम फेंककर “इंक़लाब ज़िंदाबाद” का नारा लगाया और स्वयं गिरफ़्तारी दी, ताकि अदालत को अपने विचारों का मंच बना सकें। 23 मार्च 1931 को लाहौर जेल में उन्हें सुखदेव और राजगुरु के साथ फाँसी दी गई। यह दिन आज शहीद दिवस के रूप में याद किया जाता है।", en: "Bhagat Singh was born on 28 September 1907 in Banga village in Lyallpur district of Punjab, now in Pakistan. The Jallianwala Bagh massacre of 1919 left a deep mark on the boy. On 8 April 1929, with Batukeshwar Dutt, he threw a bomb in the Central Legislative Assembly in Delhi, raised the cry “Inquilab Zindabad” and courted arrest, so that he could turn the court into a platform for his ideas. On 23 March 1931 he was hanged in Lahore jail with Sukhdev and Rajguru. The day is remembered as Shaheed Diwas, Martyrs' Day." }],
+      },
+      {
+        h: { hi: "सुखदेव और राजगुरु", en: "Sukhdev and Rajguru" },
+        p: [{ hi: "सुखदेव थापर का जन्म 15 मई 1907 को लुधियाना में हुआ। वे लाहौर में क्रांतिकारी संगठन के प्रमुख आयोजकों में थे और युवाओं को आंदोलन से जोड़ते थे। शिवराम हरि राजगुरु का जन्म 24 अगस्त 1908 को महाराष्ट्र के खेड़ में हुआ, जिसे अब राजगुरुनगर कहते हैं। दोनों भगत सिंह के अभिन्न साथी थे, और 23 मार्च 1931 को तीनों ने एक साथ हँसते हुए फाँसी का फंदा स्वीकार किया। भारत गाथा में इन तीनों की मित्रता और एक-दूसरे के लिए त्याग की कथा युवाओं को विशेष रूप से प्रेरित करती है।", en: "Sukhdev Thapar was born on 15 May 1907 in Ludhiana. He was among the key organisers of the revolutionary movement in Lahore and drew young people into it. Shivaram Hari Rajguru was born on 24 August 1908 in Khed in Maharashtra, now called Rajgurunagar. Both were inseparable comrades of Bhagat Singh, and on 23 March 1931 the three went to the gallows together, smiling. In Bharat Gatha, the story of their friendship and sacrifice for one another inspires young people especially." }],
+      },
+      {
+        h: { hi: "रामप्रसाद बिस्मिल", en: "Ramprasad Bismil" },
+        p: [{ hi: "रामप्रसाद बिस्मिल का जन्म 11 जून 1897 को उत्तर प्रदेश के शाहजहाँपुर में हुआ। वे क्रांतिकारी होने के साथ एक संवेदनशील कवि थे, और “बिस्मिल” उनका काव्य नाम था। 9 अगस्त 1925 को उन्होंने अशफ़ाक़ उल्ला ख़ाँ और साथियों के साथ काकोरी में अंग्रेज़ी ख़ज़ाने वाली ट्रेन को रोककर ख़ज़ाना अपने अधिकार में लिया, जिसे काकोरी कांड कहा जाता है। 19 दिसंबर 1927 को गोरखपुर जेल में उन्हें फाँसी दी गई। उनकी कविताएँ आज भी देशभक्ति का स्वर बनकर गाई जाती हैं।", en: "Ramprasad Bismil was born on 11 June 1897 in Shahjahanpur in Uttar Pradesh. A revolutionary and also a sensitive poet, he wrote under the pen name “Bismil”. On 9 August 1925, with Ashfaqulla Khan and comrades, he stopped a train carrying British treasury money at Kakori and seized it, in what is known as the Kakori action. He was hanged in Gorakhpur jail on 19 December 1927. His poems are still sung as the voice of patriotism." }],
+      },
+      {
+        h: { hi: "काकोरी के साथी: अशफ़ाक़ उल्ला ख़ाँ", en: "Bismil's comrade at Kakori: Ashfaqulla Khan" },
+        p: [{ hi: "रामप्रसाद बिस्मिल की कथा उनके घनिष्ठ मित्र अशफ़ाक़ उल्ला ख़ाँ के बिना अधूरी है। अशफ़ाक़ का जन्म 22 अक्टूबर 1900 को शाहजहाँपुर में हुआ। वे भी कवि थे और काकोरी कांड में बिस्मिल के साथ थे। 19 दिसंबर 1927 को, जिस दिन बिस्मिल को गोरखपुर में फाँसी हुई, उसी दिन अशफ़ाक़ को फ़ैज़ाबाद जेल में फाँसी दी गई। दो अलग धर्मों के दो मित्रों का एक ही देश के लिए एक ही दिन बलिदान, भारत की एकता की सबसे सुंदर कथाओं में से एक है।", en: "The story of Ramprasad Bismil is incomplete without his close friend Ashfaqulla Khan. Ashfaqulla was born on 22 October 1900 in Shahjahanpur. He too was a poet, and stood with Bismil in the Kakori action. On 19 December 1927, the day Bismil was hanged in Gorakhpur, Ashfaqulla was hanged in Faizabad jail. Two friends of two faiths giving their lives for one country on the same day is one of the most beautiful stories of India's unity." }],
+      },
+      {
+        h: { hi: "कथा परंपरा और राष्ट्रप्रेम", en: "The katha tradition and love of country" },
+        p: [{ hi: "रामायण और भागवत की कथाएँ धर्म की रक्षा के लिए त्याग का संदेश देती हैं: श्रीराम का वनवास, भरत का त्याग, हनुमान जी की निष्ठा। स्वतंत्रता सेनानियों का जीवन उसी भाव का आधुनिक रूप है, जहाँ व्यक्ति अपने सुख से बड़ा देश को मानता है। इसलिए एक कथा व्यास जब स्वतंत्रता सेनानियों की गाथा कहता है, तो वह कथा परंपरा से बाहर नहीं जाता, बल्कि उसी परंपरा को आज के जीवन से जोड़ता है। श्रोता समझते हैं कि धर्म केवल पूजा नहीं, कर्तव्य भी है।", en: "The kathas of the Ramayana and the Bhagwat carry the message of sacrifice to protect dharma: Shri Ram's exile, Bharat's renunciation, Hanuman ji's devotion. The lives of the freedom fighters are a modern form of the same spirit, where a person holds the country above personal comfort. So when a katha vyas tells the gatha of the freedom fighters, he does not step outside the katha tradition; he connects that tradition to life today. Listeners understand that dharma is not only worship but also duty." }],
+      },
+      {
+        h: { hi: "भारत गाथा क्यों ज़रूरी है", en: "Why Bharat Gatha matters" },
+        p: [{ hi: "आज के बच्चे और युवा स्वतंत्रता सेनानियों के नाम पाठ्यपुस्तकों में पढ़ते हैं, पर उनके जीवन की भावना तक कम पहुँच पाते हैं। कथा की शैली में कही गई गाथा इतिहास को जीवित कर देती है: श्रोता आज़ाद के प्रण, भगत सिंह के विचार और बिस्मिल की कविता को अपने भीतर अनुभव करते हैं। बाल व्यास मानस जी महाराज मानते हैं कि भारत अपनी सांस्कृतिक और गौरवशाली परंपरा के लिए जाना जाता है, और इस गौरव की रक्षा करना हर भारतीय का कर्तव्य है। भारत गाथा उसी कर्तव्य की याद दिलाती है।", en: "Children and young people today read the names of freedom fighters in textbooks but rarely reach the spirit of their lives. A gatha told in the style of a katha brings history alive: listeners feel Azad's vow, Bhagat Singh's ideas and Bismil's poetry within themselves. Bal Vyas Manas Ji Maharaj believes India is known for its cultural and glorious heritage, and that protecting this pride is every Indian's duty. Bharat Gatha is a reminder of that duty." }],
+      },
+      {
+        h: { hi: "भारत गाथा का आयोजन", en: "Hosting a Bharat Gatha" },
+        list: [
+          { hi: "अवसर: स्वतंत्रता दिवस, गणतंत्र दिवस, शहीद दिवस (23 मार्च), या किसी सेनानी की जयंती।", en: "Occasions: Independence Day, Republic Day, Shaheed Diwas (23 March), or a freedom fighter's birth anniversary." },
+          { hi: "स्थान: विद्यालय, महाविद्यालय, सैन्य या पुलिस परिसर, मंदिर प्रांगण या गाँव का सार्वजनिक स्थल।", en: "Venues: schools, colleges, army or police campuses, temple grounds or a village's public space." },
+          { hi: "श्रोता: विशेषकर बच्चे और युवा; पूर्व सैनिकों और उनके परिवारों को सम्मान से आमंत्रित करें।", en: "Audience: especially children and young people; invite ex-servicemen and their families with honour." },
+          { hi: "व्यवस्था: तिरंगा, सेनानियों के चित्र, अच्छा साउंड, और देशभक्ति गीतों के लिए संगीत मंडली।", en: "Arrangements: the Tricolour, portraits of the freedom fighters, good sound and a music group for patriotic songs." },
+        ],
+        links: [{ label: { hi: "आयोजन हेतु संपर्क", en: "Ask about hosting" }, path: "/katha-aayojan" }],
+      },
+    ],
+    faq: [
+      { q: { hi: "भारत गाथा क्या है?", en: "What is Bharat Gatha?" }, a: { hi: "स्वतंत्रता सेनानियों के जीवन और बलिदान की कथा, जिसे बाल व्यास मानस जी महाराज ने कथा की शैली में 2019 से 2023 के बीच जगह-जगह प्रस्तुत किया।", en: "The story of the lives and sacrifice of India's freedom fighters, presented in the style of a katha by Bal Vyas Manas Ji Maharaj from place to place between 2019 and 2023." } },
+      { q: { hi: "भारत गाथा में किन स्वतंत्रता सेनानियों की कथा है?", en: "Which freedom fighters does Bharat Gatha cover?" }, a: { hi: "चंद्रशेखर आज़ाद, भगत सिंह, सुखदेव, राजगुरु और रामप्रसाद बिस्मिल जैसे वीरों की।", en: "Heroes such as Chandrashekhar Azad, Bhagat Singh, Sukhdev, Rajguru and Ramprasad Bismil." } },
+      { q: { hi: "क्या विद्यालय में भारत गाथा कराई जा सकती है?", en: "Can a school host a Bharat Gatha?" }, a: { hi: "हाँ। विद्यालय और महाविद्यालय इसके लिए सबसे उपयुक्त स्थान हैं। कार्यालय से संपर्क करके तिथि और व्यवस्था पर बात करें।", en: "Yes. Schools and colleges are the most fitting venues. Contact the office to discuss dates and arrangements." } },
+      { q: { hi: "भारत गाथा के वीडियो कहाँ देखें?", en: "Where can I watch Bharat Gatha videos?" }, a: { hi: "बाल व्यास मानस जी महाराज के आधिकारिक YouTube चैनल @balvyasmanasji पर उनकी कथाएँ और प्रवचन आते हैं। किसी विशेष कार्यक्रम की रिकॉर्डिंग के लिए कार्यालय से पूछें।", en: "Bal Vyas Manas Ji Maharaj's kathas and talks are posted on his official YouTube channel, @balvyasmanasji. For the recording of a particular programme, ask the office, who can point you to the right video or tell you whether one exists." } },
+    ],
+    related: ["manas-ji-maharaj-kaun-hain", "bal-vyas-kaun-hote-hain", "kathavachak-kaise-bane"],
+  },
 ];

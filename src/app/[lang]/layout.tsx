@@ -12,7 +12,7 @@ import { AnnouncementBar } from "@/components/Promo";
 import { LiveNow } from "@/components/LiveNow";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
-import { nameVariants } from "@/content/data";
+import { nameVariants, titles } from "@/content/data";
 import "../globals.css";
 
 // Self-hosted subsets, swap to avoid invisible text. Latin and Devanagari each get a body and a display face;
@@ -88,8 +88,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               url: SITE_URL,
               jobTitle: "Katha Vyas",
               image: `${SITE_URL}/opengraph-image`,
-              knowsAbout: ["Shrimad Bhagwat Katha", "Shri Ram Katha", "Ramcharitmanas", "Bhagavad Gita", "Gau seva"],
-              award: p.honours.map((h) => t(h, "en")),
+              knowsAbout: ["Shrimad Bhagwat Katha", "Shri Ram Katha", "Ramcharitmanas", "Valmiki Ramayana", "Bhagavad Gita", "Shiv Mahapuran", "Gau seva", "Bharat Gatha", "Indian freedom fighters"],
+              honorificPrefix: "Bal Vyas",
+              award: [...titles.map((x) => `${x.en} (${x.hi})`), ...p.honours.map((h) => t(h, "en"))],
               sameAs: Object.values(p.social).filter(Boolean),
             },
           ]}
