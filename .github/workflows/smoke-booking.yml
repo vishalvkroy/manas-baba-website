@@ -16,4 +16,4 @@ jobs:
       A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/scripts/kw3.py
+      - run: bash .github/scripts/check5.sh
