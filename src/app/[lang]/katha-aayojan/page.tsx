@@ -60,14 +60,14 @@ const copy = {
 
 const faq = (locale: Locale, phone: string, where: string) => locale === "hi"
   ? [
-      ["भागवत कथा कराने का खर्च कितना है?", "कोई एक तय राशि नहीं है। खर्च दिनों, स्थान, श्रोता संख्या और व्यवस्थाओं पर निर्भर करता है। अनुरोध भेजें, कार्यालय विवरण देखकर बताएगा।"],
+      ["भागवत कथा कराने का खर्च कितना है?", "बाल व्यास मानस जी महाराज की किसी भी कथा या कार्यक्रम की दक्षिणा ₹3,00,000 (तीन लाख रुपये) है। पंडाल, साउंड, भोजन जैसी व्यवस्थाओं का खर्च दिनों, स्थान और श्रोताओं की संख्या पर निर्भर करता है; अनुरोध भेजें, कार्यालय मार्गदर्शन करेगा।"],
       ["कथा कितने दिन की होती है?", "श्रीमद् भागवत कथा परंपरागत रूप से सात दिन की होती है। श्रीराम कथा सात या नौ दिन की हो सकती है।"],
       ["क्या महाराज जी बिहार और उत्तर प्रदेश के बाहर भी कथा करते हैं?", `हाँ। अब तक इन राज्यों में कथाएँ हो चुकी हैं: ${where}।`],
       ["संपर्क नंबर क्या है?", `कार्यालय: ${prettyPhone(phone)} (फ़ोन और WhatsApp)।`],
       ["कितने समय पहले बुक करें?", "जितना जल्दी हो सके, कम से कम दो से तीन महीने पहले, क्योंकि तिथियाँ पहले भर जाती हैं।"],
     ]
   : [
-      ["What does a Bhagwat Katha cost?", "There is no single figure. It depends on the days, place, audience and arrangements. Send a request and the office will advise."],
+      ["What does a Bhagwat Katha cost?", "The dakshina for any katha or event by Bal Vyas Manas Ji Maharaj is ₹3,00,000 (three lakh rupees). Arrangements such as the pandal, sound and food depend on the days, place and audience; send a request and the office will advise."],
       ["How many days is a katha?", "Shrimad Bhagwat Katha is traditionally seven days. Shri Ram Katha can be seven or nine days."],
       ["Does Maharaj ji hold kathas outside Bihar and Uttar Pradesh?", `Yes. So far he has held kathas in ${where}.`],
       ["What is the contact number?", `Office: ${prettyPhone(phone)} (phone and WhatsApp).`],

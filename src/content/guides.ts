@@ -135,7 +135,7 @@ export const guides: Guide[] = [
     slug: "bhagwat-katha-kharcha",
     kind: "practical",
     approved: true,
-    updated: "2026-12-06",
+    updated: "2026-12-25",
     title: { hi: "भागवत कथा कराने का खर्च कैसे तय होता है?", en: "What does it cost to host a Bhagwat Katha?" },
     description: {
       hi: "भागवत कथा कराने में कितना खर्चा आता है? पंडाल, साउंड, भोजन, यात्रा और दक्षिणा: खर्च किन बातों पर निर्भर करता है और बजट कैसे बनाएँ।",
@@ -166,7 +166,7 @@ export const guides: Guide[] = [
           { hi: "पूजन सामग्री, कलश यात्रा, हवन और पूर्णाहुति", en: "Puja items, kalash yatra, havan and purnahuti" },
           { hi: "प्रसाद और भंडारा", en: "Prasad and bhandara" },
           { hi: "प्रचार: पोस्टर, निमंत्रण पत्र, बैनर", en: "Publicity: posters, invitations, banners" },
-          { hi: "दक्षिणा, जो कथा वाचक के कार्यालय से आपसी बातचीत में तय होती है", en: "Dakshina, agreed in conversation with the kathavachak's office" },
+          { hi: "कथा वाचक की दक्षिणा", en: "The kathavachak's dakshina" },
         ],
       },
       {
@@ -186,8 +186,8 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
-      { q: { hi: "भागवत कथा कराने में कितना खर्चा आता है?", en: "How much does a Bhagwat Katha cost?" }, a: { hi: "यह आयोजन के आकार, दिनों, स्थान और व्यवस्थाओं पर निर्भर करता है, इसलिए कोई एक तय राशि नहीं है। अपने आयोजन का विवरण भेजें, कार्यालय आपको जानकारी देगा।", en: "It depends on the size, days, place and arrangements, so there is no single figure. Send your event's details and the office will advise." } },
-      { q: { hi: "क्या कथा वाचक की दक्षिणा तय होती है?", en: "Is the kathavachak's dakshina fixed?" }, a: { hi: "बाल व्यास मानस जी महाराज की कथा दक्षिणा और उसमें क्या शामिल है, इसकी जानकारी सीधे कार्यालय से लें।", en: "Ask the office directly about Bal Vyas Manas Ji Maharaj's katha dakshina and what it covers." } },
+      { q: { hi: "भागवत कथा कराने में कितना खर्चा आता है?", en: "How much does a Bhagwat Katha cost?" }, a: { hi: "बाल व्यास मानस जी महाराज की दक्षिणा किसी भी कथा या कार्यक्रम के लिए ₹3,00,000 (तीन लाख रुपये) है। इसके अलावा पंडाल, साउंड, भोजन, यात्रा जैसी व्यवस्थाओं का खर्च आयोजन के आकार, दिनों और स्थान पर निर्भर करता है। अपने आयोजन का विवरण भेजें, कार्यालय आपको जानकारी देगा।", en: "Bal Vyas Manas Ji Maharaj's dakshina is ₹3,00,000 (three lakh rupees) for any katha or event. On top of that, arrangements such as the pandal, sound, food and travel depend on the size, days and place. Send your event's details and the office will advise." } },
+      { q: { hi: "बाल व्यास मानस जी महाराज की दक्षिणा कितनी है?", en: "What is Bal Vyas Manas Ji Maharaj's dakshina (fee)?" }, a: { hi: "बाल व्यास मानस जी महाराज की किसी भी कथा या कार्यक्रम की दक्षिणा ₹3,00,000 (तीन लाख रुपये) है। पंडाल, साउंड, भोजन जैसी आयोजन की व्यवस्थाएँ इससे अलग हैं; विवरण कार्यालय से पुष्टि करें।", en: "The dakshina for any katha or event by Bal Vyas Manas Ji Maharaj is ₹3,00,000 (three lakh rupees). Event arrangements such as the pandal, sound and food are separate; confirm the details with the office." } },
       { q: { hi: "ठहरने और यात्रा की व्यवस्था कौन करता है?", en: "Who arranges stay and travel?" }, a: { hi: "सामान्यतः आयोजक। आयोजन फ़ॉर्म में बताएँ कि आप कौन-सी व्यवस्था करेंगे।", en: "Usually the organisers. Say in the enquiry form which arrangements you will make." } },
     ],
     related: ["bhagwat-katha-aayojan-kaise-karen", "bhagwat-katha-vyavastha-suchi", "bhagwat-katha-kitne-din-ki-hoti-hai"],
